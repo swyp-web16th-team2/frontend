@@ -29,7 +29,7 @@ export const LetterPaper = ({ ref, spaceHost, spaceName, spacePromiseSchedule, c
                             취향 수집을 시작해 보세요!
                         </dd>
                     </dl>
-                    <div className="relative isolate [--fold-offset:clamp(52px,calc(12dvh-16px),80px)] h-[calc(100dvh-184px)]">
+                    <div className="relative isolate [--fold-offset:clamp(52px,calc(12dvh-16px),80px)] h-[calc(100dvh-216px)] mt-[32px]">
                         <div ref={ref}>
                             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[clamp(112px,22dvh,176px)] bottom-0 -z-10 rounded-t-3xl bg-[#B1D0F7]" />
                             {/* 편지지 */}
