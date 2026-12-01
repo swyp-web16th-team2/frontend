@@ -32,7 +32,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
 
     const letterPaperRef = useSharedLetterStore(state => state.letterPaperRef);
 
-    const shareUrl = `${window.location.origin}/space/invitation/${roomId}`;
+    const shareUrl = `${window.location.origin}/frontend/space/invitation/${roomId}`;
 
     function Connect(userId : string){
         socket.current?.emit("kakao:share:subscribe",userId)
