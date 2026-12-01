@@ -1,7 +1,7 @@
 import { FormSpaceMyTaste } from "@/widgets/Form/Form.MyTaste"
 import { HeaderMyTasteForm } from "@/widgets/Form/Header.MyTasteForm"
 
-const MyTasteSpaceFormPage = () => {
+const MyTasteSpaceFormPageView = () => {
 
     return (
         <>
@@ -16,4 +16,4 @@ const MyTasteSpaceFormPage = () => {
     )
 }
 
-export default MyTasteSpaceFormPage
+export default MyTasteSpaceFormPageView

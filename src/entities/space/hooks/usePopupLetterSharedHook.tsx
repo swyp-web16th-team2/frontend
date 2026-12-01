@@ -32,6 +32,8 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
 
     const letterPaperRef = useSharedLetterStore(state => state.letterPaperRef);
 
+    const shareUrl = `${window.location.origin}/space/invitation/${roomId}`;
+
     function Connect(userId : string){
         socket.current?.emit("kakao:share:subscribe",userId)
     }
@@ -72,7 +74,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
         });
 
         const { url, width, height } = response.infos.original;
-        
+
         window.Kakao.Share.sendDefault({
             objectType: "feed",
             content: {
@@ -84,8 +86,8 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
                 imageWidth: width,
                 imageHeight: height,
                 link: {
-                    mobileWebUrl: window.location.href,
-                    webUrl: window.location.href,
+                    mobileWebUrl: shareUrl,
+                    webUrl: shareUrl,
                 },
             },
             serverCallbackArgs: {
@@ -95,7 +97,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
     }
 
     function OnClickUrlCopyCallback() {
-        navigator.clipboard.writeText(`${window.location.origin}/space/room/${roomId}`)
+        navigator.clipboard.writeText(shareUrl)
         .then(() => {
             SetSharedSuccessText("URL을 복사했어요!");
             successCallback();

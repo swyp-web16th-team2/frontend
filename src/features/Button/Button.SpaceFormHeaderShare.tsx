@@ -9,15 +9,22 @@ import { FormatPromiseSchedule } from "@/entities/space/util/formatPromiseSchedu
 
 import { SvgShared } from "@/shared/icon/svg.shared"
 import { LetterPaper } from "@/entities/space/ui/LetterPaper";
+import { useSpaceInfoHook } from "@/entities/space/hooks/useSpaceInfoHook";
+import { useMyProfileHook } from "@/entities/space/hooks/useMyProfileHook";
 
-export const BtnSpaceFormHeaderShare = ({ className } : CLASS_APPEND_COMPONENT) => {
+export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_COMPONENT) => {
 
     const { roomId } = useParams();
 
     const [ isPopup, SetIsPopup ] = useState(false);
 
     const [isCapturing, setIsCapturing] = useState(false);
+    
     const letterPaperRef = useRef<HTMLDivElement>(null);
+
+    const { spaceInfo } = useSpaceInfoHook();
+
+    const { profile } = useMyProfileHook();
 
     const { popupElement, Connect, Disconnect, SnackbarElement } = usePopupLetterSharedHook({
         popupHideCallback : () => SetIsPopup(false),
@@ -49,17 +56,17 @@ export const BtnSpaceFormHeaderShare = ({ className } : CLASS_APPEND_COMPONENT) 
             <SnackbarElement />
             {isCapturing && (
                 <div className="pointer-events-none opacity-0" aria-hidden="true">
+                    {children}
                     <LetterPaper
                         ref={letterPaperRef}
-                        spaceHost="모임장"
-                        spaceName="모임이름"
-                        spacePromiseSchedule={FormatPromiseSchedule(new Date().toISOString())}
+                        title="모임을 만들었어요!"
+                        subText={`함께 하고 싶은 멤버에게 초대장을 보내고\n취향 수집을 시작해 보세요!`}
+                        spaceHost={profile?.nickname??""}
+                        spaceName={spaceInfo?.spaceName??""}
+                        spacePromiseSchedule={FormatPromiseSchedule(spaceInfo?.spaceSchedule??"")}
                     />
                 </div>
             )}
-            {/* {
-                sharedSuccessText && <SnackBar className="absolute bottom-[64px]" icon={<SvgCircleCheckedBrandDefault/>} contents={sharedSuccessText}/>
-            } */}
         </>
     )
 }

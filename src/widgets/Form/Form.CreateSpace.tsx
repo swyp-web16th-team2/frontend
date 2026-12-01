@@ -43,7 +43,7 @@ export const FormCreateSpace = () => {
                         </SlideItem>
                     </>
                 </CarouselSlide>
-                <div className="w-full h-[68px] mt-[16px] text-center">
+                <div className="w-full h-[68px] mt-[16px]">
                     { currentIdx === 0 && <BtnSubmitMyProfile/> }
                     { currentIdx === 1 && <BtnSubmitSpaceInfo /> }
                 </div>

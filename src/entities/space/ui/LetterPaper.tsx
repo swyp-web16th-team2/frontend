@@ -3,6 +3,11 @@ import type { ComponentPropsWithRef } from "react";
 type INHERIT = ComponentPropsWithRef<"div"> & LAYOUT_CHILD;
 
 interface LETTER_PAPER extends INHERIT {
+    /** 메인 타이틀 */
+    title : string,
+
+    /** 메인 타이틀 서브 텍스트 */
+    subText : string,
     
     /** 모임 장 */
     spaceHost : string,
@@ -15,7 +20,7 @@ interface LETTER_PAPER extends INHERIT {
 
 }
 
-export const LetterPaper = ({ ref, spaceHost, spaceName, spacePromiseSchedule, children } : LETTER_PAPER) => {
+export const LetterPaper = ({ ref, title, subText, spaceHost, spaceName, spacePromiseSchedule, children } : LETTER_PAPER) => {
 
     return (
         <section className="fixed inset-0 text-center z-5 bg-bg-canvas">
@@ -23,10 +28,9 @@ export const LetterPaper = ({ ref, spaceHost, spaceName, spacePromiseSchedule, c
             <div className="max-w-[390px] h-full mx-auto pt-[68px] bg-brand50">
                 <div className="flex flex-col w-full mt-[32px]">
                     <dl className="h-[96px]">
-                        <dt className="text-text-primary text-title-b">모임을 만들었어요!</dt>
-                        <dd className="mt-[12px] text-text-secondary text-body">
-                            함께 하고 싶은 멤버에게 초대장을 보내고<br />
-                            취향 수집을 시작해 보세요!
+                        <dt className="text-text-primary text-title-b">{title}</dt>
+                        <dd className="mt-[12px] text-text-secondary text-body whitespace-pre-line">
+                            {subText}
                         </dd>
                     </dl>
                     <div className="relative isolate [--fold-offset:clamp(52px,calc(12dvh-16px),80px)] h-[calc(100dvh-216px)] mt-[32px]">

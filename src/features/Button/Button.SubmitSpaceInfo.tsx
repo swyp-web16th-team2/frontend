@@ -47,7 +47,7 @@ export const BtnSubmitSpaceInfo = () => {
         // mockup.spaces.push(space);
 
         // console.log(`${location.pathname}/space-1/profile-1/complete`)
-        navigation(`${location.pathname}/complete/space-1/profile-1`)
+        navigation(`${location.pathname}/space-1/profile-1/complete`)
     }
 
     return (

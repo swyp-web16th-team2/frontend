@@ -3,14 +3,19 @@ import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginati
 
 import { Button } from "@/shared/ui/Button";
 
-export const BtnSubmitStartingPoint = () => {
+interface BTN_SUBMIT_STARTING_POINT {
+    isInvitation? : boolean
+}
+
+export const BtnSubmitStartingPoint = ({ isInvitation } : BTN_SUBMIT_STARTING_POINT) => {
 
     const { isStartingPoint } = useSpaceFormValidataHook();
 
     const SetCurrentIdx = useSpaceFormPaginationStore(state => state.SetCurrentIdx);
 
     function OnClickSubmitCallback() {
-        if(isStartingPoint) SetCurrentIdx(3);
+        console.log(isInvitation,"GG")
+        if(isStartingPoint) SetCurrentIdx(isInvitation ? 2 : 3);
     }
 
     return (

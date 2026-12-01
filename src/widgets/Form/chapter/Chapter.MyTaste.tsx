@@ -8,16 +8,19 @@ import { BtnClearRecommendReplace } from "@/features/Button/Button.ClearRecommen
 
 import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
 import { SnackBar } from "@/shared/ui/SnackBar";
+import { useSpaceInfoHook } from "@/entities/space/hooks/useSpaceInfoHook";
 
 export const ChapterMyTaste = () => {
 
     const [ isSnackBar, SetIsSnackBar ] = useState(false);
 
+    const { spaceInfo } = useSpaceInfoHook();
+
     const { control } = useFormContext<SPACE_INFO_ITEM & SPACE_TASTE_COLLECTION>();
 
-    const [ spaceName, tasteCollections, recommendPlace ] = useWatch({
+    const [ tasteCollections, recommendPlace ] = useWatch({
         control,
-        name : ["spaceName", "tasteCollections", "recommendPlace"]
+        name : ["tasteCollections", "recommendPlace"]
     });
 
     useEffect(() => {
@@ -35,7 +38,7 @@ export const ChapterMyTaste = () => {
     return (
         <section className="flex flex-col h-full">
             <h2 className="text-title-b">
-                <span className="block mb-[4px] text-text-secondary text-body">{spaceName}</span>
+                <span className="block mb-[4px] text-text-secondary text-body">{spaceInfo?.spaceName??""}</span>
                 마지막으로 이번 약속에<br/>
                 내 취향 한 스푼 담아볼까요?
             </h2>

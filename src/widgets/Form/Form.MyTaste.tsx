@@ -13,18 +13,21 @@ import { ChapterMyStartingPoint } from "./chapter/Chapter.MyStartingPoint";
 import { ChapterMyTaste } from "./chapter/Chapter.MyTaste";
 import { BtnSubmitStartingPoint } from "@/features/Button/Button.SubmitMyStartingPoint";
 import { BtnSubmitMyTaste } from "@/features/Button/Button.SubmitMyTaste";
+import { useSpaceInfoHook } from "@/entities/space/hooks/useSpaceInfoHook";
 
 export const FormSpaceMyTaste = () => {
 
     // const { roomId, userId } = useParams();
 
-    const method = useForm<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM & SPACE_TASTE_COLLECTION & SPACE_STARTING_POINT_ITEM>({
+    const { spaceInfo } = useSpaceInfoHook();
+
+    const method = useForm<SPACE_INFO_ITEM & SPACE_TASTE_COLLECTION & SPACE_STARTING_POINT_ITEM>({
         defaultValues : {
-            myNickname : "모임장",
-            myPassword : "1234",
-            spaceName : "모임명",
-            spacePromiseSchedule : new Date().toISOString(),
-            spaceExpectMembers : 2,
+            // myNickname : "모임장",
+            // myPassword : "1234",
+            spaceName : spaceInfo?.spaceName??"",
+            spacePromiseSchedule : spaceInfo?.spaceSchedule??"",
+            spaceExpectMembers : spaceInfo?.member??0,
             tasteCollections : [],
             startingPoint : "",
             inputStartingPoint : "",

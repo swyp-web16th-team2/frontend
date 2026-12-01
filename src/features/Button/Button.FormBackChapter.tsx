@@ -30,3 +30,23 @@ export const BtnBackChapterFormCreateSpace = () => {
         </button>
     )
 }
+
+export const BtnBackChapterFormInvitationUser = () => {
+
+    const { currentIdx, SetCurrendIdx } = useSpaceFormPaginationStore(useShallow(state => ({
+        currentIdx : state.currentIdx,
+        SetCurrendIdx : state.SetCurrentIdx
+    })));
+
+    function OnClickBackCallback() {
+        if(currentIdx === 0) return 
+
+        SetCurrendIdx(currentIdx-1);
+    }
+
+    return (
+        <button type="button" aria-label="뒤로가기" onClick={OnClickBackCallback}>
+            <SvgArrowLeft/>
+        </button>
+    )
+}
