@@ -14,9 +14,6 @@ export const BtnSubmitStartingPoint = () => {
     }
 
     return (
-        <div className="relative">
-            <div id="portal-snackbar"></div>
-            <Button onClick={OnClickSubmitCallback} type="button" disabled={!isStartingPoint} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>여기서 출발해요</Button>   
-        </div>
+        <Button onClick={OnClickSubmitCallback} type="button" disabled={!isStartingPoint} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>여기서 출발해요</Button>   
     )
 }

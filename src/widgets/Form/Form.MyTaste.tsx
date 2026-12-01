@@ -9,10 +9,10 @@ import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginati
 
 import { CarouselSlide, SlideItem } from "@/shared/ui/CarouselSlide";
 
-// import { ChapterMyProfile } from "./chapter/Chapter.MyProfile";
-// import { ChapterSpaceInfo } from "./chapter/Chapter.SpaceInfo";
 import { ChapterMyStartingPoint } from "./chapter/Chapter.MyStartingPoint";
 import { ChapterMyTaste } from "./chapter/Chapter.MyTaste";
+import { BtnSubmitStartingPoint } from "@/features/Button/Button.SubmitMyStartingPoint";
+import { BtnSubmitMyTaste } from "@/features/Button/Button.SubmitMyTaste";
 
 export const FormSpaceMyTaste = () => {
 
@@ -43,23 +43,24 @@ export const FormSpaceMyTaste = () => {
     return (
         <FormProvider {...method}>
             <form>
-                <CarouselSlide slideIdx={currentIdx}>
+                <CarouselSlide className="min-h-[calc(100dvh-116px)]" slideIdx={currentIdx}>
                     <>
-                    <SlideItem>
-                        {/* <ChapterMyProfile isEdit={false}/> */}
-                    </SlideItem>
-                    <SlideItem>
-                        {/* <ChapterSpaceInfo isEdit={false} /> */}
-                    </SlideItem>
-                    <SlideItem>
-                        <ChapterMyStartingPoint />
-                    </SlideItem>
-                    <SlideItem>
-                        <ChapterMyTaste/>
-                    </SlideItem>
+                        <SlideItem></SlideItem>
+                        <SlideItem></SlideItem>
+                        <SlideItem>
+                            <ChapterMyStartingPoint />
+                        </SlideItem>
+                        <SlideItem>
+                            <ChapterMyTaste/>
+                        </SlideItem>
                     </>
                 </CarouselSlide>
+                <div className="h-[68px]">
+                    { currentIdx === 2 && <BtnSubmitStartingPoint/> }
+                    { currentIdx === 3 && <BtnSubmitMyTaste/> }
+                </div>
             </form>
+            <div id="portal-snackbar"></div>
         </FormProvider>
     )
 }

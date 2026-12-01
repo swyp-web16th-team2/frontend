@@ -3,7 +3,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 
 import { Input } from "@/shared/ui/Input";
 
-export const InputProfileImgBox = ({ isEdit } : { isEdit : boolean }) => {
+export const InputProfileImgBox = () => {
 
     const { control } = useFormContext<SPACE_MY_PROFILE_ITEM>();
 
@@ -31,11 +31,11 @@ export const InputProfileImgBox = ({ isEdit } : { isEdit : boolean }) => {
     return (
         <>
             <div>
-                <label className={`relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border-border-default rounded-[16px] overflow-hidden${isEdit ? " cursor-pointer" : ""}`} htmlFor="inputProfileImg">
+                <label className={`relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border-border-default rounded-[16px] overflow-hidden cursor-pointer`} htmlFor="inputProfileImg">
                     <span className="h-[48px]">{currentNickname[0]??""}</span>
                     {imgInfo && <img className="absolute top-0 left-0 w-full h-full object-cover" src={imgInfo.src} alt={imgInfo.alt} />}
                 </label>
-                <Input onChange={OnChangeInputCallback} id="inputProfileImg" type="file" disabled={!isEdit} hidden />
+                <Input onChange={OnChangeInputCallback} id="inputProfileImg" type="file" hidden />
             </div>
         </>
     )

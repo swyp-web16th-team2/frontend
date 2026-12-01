@@ -9,6 +9,8 @@ import { CarouselSlide, SlideItem } from "@/shared/ui/CarouselSlide";
 
 import { ChapterMyProfile } from "./chapter/Chapter.MyProfile";
 import { ChapterSpaceInfo } from "./chapter/Chapter.SpaceInfo";
+import { BtnSubmitMyProfile } from "@/features/Button/Button.SubmitMyProfile";
+import { BtnSubmitSpaceInfo } from "@/features/Button/Button.SubmitSpaceInfo";
 
 export const FormCreateSpace = () => {
     const method = useForm<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>({
@@ -31,7 +33,7 @@ export const FormCreateSpace = () => {
     return (
         <FormProvider {...method}>
             <form>
-                <CarouselSlide slideIdx={currentIdx}>
+                <CarouselSlide className="min-h-[calc(100dvh-132px)]" slideIdx={currentIdx}>
                     <>
                         <SlideItem>
                             <ChapterMyProfile/>
@@ -41,13 +43,10 @@ export const FormCreateSpace = () => {
                         </SlideItem>
                     </>
                 </CarouselSlide>
-                {/* <div className="w-full h-[68px] mt-[16px] text-center">
-                    { currentIdx === 0 && <div className="flex flex-col gap-[16px]">
-                        <BtnSetNickName/>
-                        <BtnSubmitMyProfile/>
-                    </div> }
+                <div className="w-full h-[68px] mt-[16px] text-center">
+                    { currentIdx === 0 && <BtnSubmitMyProfile/> }
                     { currentIdx === 1 && <BtnSubmitSpaceInfo /> }
-                </div> */}
+                </div>
             </form>
         </FormProvider>
     )

@@ -32,6 +32,7 @@ export const BtnSubmitMyTaste = () => {
 
     return (
         <>
+            
             <Button onClick={OnClickSubmitCallback} type="button" disabled={!isTasteCollection} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>이렇게 할게요</Button>   
 
             {

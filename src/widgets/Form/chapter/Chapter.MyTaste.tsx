@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form"
 
 import { BtnRecommendPlace } from "@/features/Button/Button.RecommendPlace";
-import { BtnSubmitMyTaste } from "@/features/Button/Button.SubmitMyTaste";
 import { ListTasteCollection } from "@/features/List/List.TasteCollection";
 import { BtnClearRecommendReplace } from "@/features/Button/Button.ClearRecommendReplace";
 
@@ -34,7 +33,7 @@ export const ChapterMyTaste = () => {
     },[recommendPlace])
 
     return (
-        <section>
+        <section className="flex flex-col h-full">
             <h2 className="text-title-b">
                 <span className="block mb-[4px] text-text-secondary text-body">{spaceName}</span>
                 마지막으로 이번 약속에<br/>
@@ -64,19 +63,17 @@ export const ChapterMyTaste = () => {
                     : 
                     <>
                         <BtnRecommendPlace/>
-                        <ul className="h-[42px] mt-[12px] mb-[117px] text-text-secondary text-label [&>li]:relative [&>li]:pl-[19px] [&>li]:break-keep [&>li:before]:content-[''] [&>li:before]:absolute [&>li:before]:top-[8px] [&>li:before]:left-[9px] [&>li:before]:inline-block [&>li:before]:size-[3px] [&>li:before]:bg-text-secondary [&>li:before]:rounded-full">
+                        <ul className="h-[42px] mt-[12px] mb-[30px] text-text-secondary text-label [&>li]:relative [&>li]:pl-[19px] [&>li]:break-keep [&>li:before]:content-[''] [&>li:before]:absolute [&>li:before]:top-[8px] [&>li:before]:left-[9px] [&>li:before]:inline-block [&>li:before]:size-[3px] [&>li:before]:bg-text-secondary [&>li:before]:rounded-full">
                             <li>지하철역, 장소 또는 시/도 지역으로 추천할 수 있어요.</li>
                             <li>추천한 장소는 투표 후보로 함께 보여요.</li>
                         </ul>                    
                     </>
-
-                }
-                {
-                    isSnackBar &&
-                    <SnackBar icon={<SvgCircleCheckedBrandDefault/>} className="absolute bottom-[104px]" contents="추천 장소를 추가했어요!"/>
                 }
             </article>
-            <BtnSubmitMyTaste/>
+            {
+                isSnackBar &&
+                <SnackBar icon={<SvgCircleCheckedBrandDefault/>} className="fixed bottom-[78px]" contents="추천 장소를 추가했어요!"/>
+            }
         </section>
     )
 }

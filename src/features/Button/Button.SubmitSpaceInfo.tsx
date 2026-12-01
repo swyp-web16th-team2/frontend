@@ -8,13 +8,8 @@ import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormVal
 import { Button } from "@/shared/ui/Button"
 import { Alert } from "@/shared/ui/Alert"
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer"
-import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginationStore"
 
-interface BTN_SUBMIT_SPACE_INFO {
-    isEdit : boolean
-}
-
-export const BtnSubmitSpaceInfo = ({ isEdit } : BTN_SUBMIT_SPACE_INFO) => {
+export const BtnSubmitSpaceInfo = () => {
 
     // const { getValues } = useFormContext<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>();
 
@@ -24,18 +19,11 @@ export const BtnSubmitSpaceInfo = ({ isEdit } : BTN_SUBMIT_SPACE_INFO) => {
 
     const location = useLocation();
 
-    const SetCurrentIdx = useSpaceFormPaginationStore(state => state.SetCurrentIdx);
-
     const { isNextSpaceInfo } = useSpaceFormValidataHook();
 
     function OnClickSubmitCallback() {
 
-        if(isEdit) {
-            if(isNextSpaceInfo) SetIsComplete(true);
-        }
-        else {
-            SetCurrentIdx(2)
-        }
+        if(isNextSpaceInfo) SetIsComplete(true);
     }
 
     function OnClickAlertSubmitCallback() {
@@ -64,7 +52,7 @@ export const BtnSubmitSpaceInfo = ({ isEdit } : BTN_SUBMIT_SPACE_INFO) => {
     return (
         <>
         {
-            <Button onClick={OnClickSubmitCallback} type="button" disabled={!isNextSpaceInfo} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>{isEdit ? "모임 만들기" : "다음"}</Button>  
+            <Button onClick={OnClickSubmitCallback} type="button" disabled={!isNextSpaceInfo} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>모임 만들기</Button>  
         }
 
 

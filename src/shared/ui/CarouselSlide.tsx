@@ -8,7 +8,7 @@ export const SlideItem = ({ children, className }:SLIDE_ITEM) => {
 
     
     return (
-        <li className={twMerge("shrink-0 w-full", className??"")}>
+        <li className={twMerge("shrink-0 w-full h-full", className??"")}>
             {children}
         </li>
     )

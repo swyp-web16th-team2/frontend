@@ -6,6 +6,6 @@ export const BtnSetNickNameLayer = () => {
     const ToggleSetNicknameLayer = useNicknameLayerStore(state => state.ToggleSetNicknameLayer);
 
     return (
-        <Button onClick={ToggleSetNicknameLayer} type="button" className={`w-full h-[48px] text-text-primary border-border-default`}>닉네임 변경하기</Button>
+        <Button onClick={ToggleSetNicknameLayer} type="button" className={`w-full h-[48px] mt-auto text-text-primary border-border-default`}>닉네임 변경하기</Button>
     )
 }

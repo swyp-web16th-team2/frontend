@@ -98,7 +98,7 @@ export const InputNicknameLayer = () => {
         const timer = setTimeout(() => {
             SetIsMount(true);
 
-            document.body.style.overflow = "hidden"
+            // document.body.style.overflow = "hidden"
 
             clearTimeout(timer);
         }, 250);
@@ -122,7 +122,7 @@ export const InputNicknameLayer = () => {
                     >
                         <>{ !errorMessage && <span>{currentUserNickNameLength??0}/8</span>}</>
                     </InputText>
-                    <Button onClick={OnClickNicknameSubmitCallback} className="w-full mt-[20px] text-text-on-brand bg-brand600" type="button">이걸로 할래요</Button>
+                    <Button disabled={!inputRef.current?.value} onClick={OnClickNicknameSubmitCallback} className="w-full mt-[20px] text-text-on-brand bg-brand600" type="button">이걸로 할래요</Button>
                 </article>
             </BackgroundLayer>
         </Portal>
