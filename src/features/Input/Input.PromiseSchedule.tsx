@@ -66,6 +66,7 @@ export const InputPromiseSchedule = () => {
                     portalId="promise-schedule-picker"
                     popperModifiers={[shift({ padding: 12 })]}
                     selected={selected}
+                    minDate={new Date()}
                     onChange={(date: Date | null) => {
                         field.onChange(date?.toISOString() ?? "");
                         if (date) clearErrors(field.name);
