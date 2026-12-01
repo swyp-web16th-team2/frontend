@@ -18,7 +18,7 @@ interface LETTER_PAPER extends INHERIT {
 export const LetterPaper = ({ ref, spaceHost, spaceName, spacePromiseSchedule, children } : LETTER_PAPER) => {
 
     return (
-        <section className="fixed inset-0 pt-[68px] text-center z-5 bg-brand50">
+        <section className="fixed inset-0 pt-[68px] text-center z-5 bg-bg-canvas">
             <h2 className="sr-only">{spaceName} 모임 초대장</h2>
             <dl className="h-[96px]">
                 <dt className="text-text-primary text-title-b">모임을 만들었어요!</dt>
@@ -50,7 +50,7 @@ export const LetterPaper = ({ ref, spaceHost, spaceName, spacePromiseSchedule, c
                         <div className="relative flex min-h-[clamp(96px,calc(30dvh-92px),160px)] items-end px-5 pb-[max(20px,env(safe-area-inset-bottom))]">
                             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[calc(-1*var(--fold-offset))] bottom-0 bg-[#D8E6FA] [clip-path:polygon(0_0,50%_104px,100%_0,100%_100%,0_100%)]" >
                             </div>
-                            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-5 bottom-0 bg-[#BAD7FA] [clip-path:polygon(0_58px,45%_2px,50%_0,55%_2px,100%_58px,100%_100%,0_100%)]" ></div>
+                            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-5 bottom-0 bg-[#B1D0F7] [clip-path:polygon(0_58px,45%_2px,50%_0,55%_2px,100%_58px,100%_100%,0_100%)]" ></div>
                         </div>
                     </div>
                     
