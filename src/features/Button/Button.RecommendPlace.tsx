@@ -8,11 +8,14 @@ import { Portal } from "@/shared/ui/Portal";
 import { SvgArrowLeft } from "@/shared/icon/svg.arrow.left";
 import { SearchBar } from "@/shared/components/SearchBar";
 import { SvgCircleCheckedBrand } from "@/shared/icon/svg.circle.checked";
+import { Alert } from "@/shared/ui/Alert";
+import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 
 export const BtnRecommendPlace = () => {
 
     const [ isRecommendOpen, SetIsRecommendOpen ] = useState(false);
     const [ isRecommendMounted, setIsRecommendMounted ] = useState(false);
+    const [ isSelectedSubmit, SetIsSelectedSubmit ] = useState(false);
 
     const [ selectedPlace, SetSelectedPlace ] = useState("");
 
@@ -81,12 +84,15 @@ export const BtnRecommendPlace = () => {
             }} className="w-full mt-[20px] border border-border-default" type="button">장소 추천하기</Button>
             {
                 isRecommendMounted &&
-                <Portal>
+                <Portal portalId="replace-search-portal">
                     <div className="pointer-events-none fixed inset-0 z-50 mx-auto max-w-[390px] px-[20px]">
                         <div className="relative h-full overflow-hidden">
                             <section onTransitionEnd={OnTransitionEndCallback} className={`pointer-events-auto absolute inset-0 flex flex-col bg-white starting:-translate-x-full transition-transform duration-200 ease-out ${isRecommendOpen ? "translate-x-0" : "-translate-x-full"}`}>
                                 <div className="flex items-center h-[48px]">
-                                    <button type="button" onClick={() => SetIsRecommendOpen(false)}>
+                                    <button type="button" onClick={() => {
+                                        SetSelectedPlace("");
+                                        SetIsRecommendOpen(false)
+                                    }}>
                                         <SvgArrowLeft/>
                                     </button>
                                 </div>
@@ -131,13 +137,28 @@ export const BtnRecommendPlace = () => {
                                     }
                                 </ol>
                                 <div className="h-[68px] mt-auto">
-                                    <Button type="button" disabled={!selectedPlace} onClick={() => SetIsRecommendOpen(false)} className="w-full h-[48px] text-white bg-brand600 rounded-full">이 장소 제안할래요</Button>
+                                    <Button type="button" disabled={!selectedPlace} onClick={() => SetIsSelectedSubmit(true)} className="w-full h-[48px] text-white bg-brand600 rounded-full">이 장소 제안할래요</Button>
                                 </div>
                             </section>
                         </div>
                     </div>
                 </Portal>
+            }
 
+            {
+                isSelectedSubmit && <Portal>
+                    <BackgroundLayer>
+                        <Alert 
+                            title="이 장소를 추천할까요?" 
+                            contents={`장소 추천은 최대 1개까지 가능해요.\n추천한 장소는 투표 후보로 함께 보여요.`}
+                            cancelBtnText="취소"
+                            submitBtnText="장소 추천"
+                            cancenCallback={() => SetIsSelectedSubmit(false)}
+                            submitCallback={() => SetIsRecommendOpen(false)}
+                        />
+                    </BackgroundLayer>
+
+                </Portal>
             }
         </>
     )

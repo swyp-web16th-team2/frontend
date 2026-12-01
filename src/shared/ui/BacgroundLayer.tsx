@@ -34,7 +34,7 @@ export const BackgroundLayer = ({ onClick, children } : BACKGROUND_LAYER) => {
 
     return (
         <Portal>
-            <div className="fixed inset-0 z-5">
+            <div className="fixed inset-0 z-999">
                 <div
                     aria-hidden="true"
                     className="absolute inset-0 bg-[rgba(16,16,16,0.4)]"

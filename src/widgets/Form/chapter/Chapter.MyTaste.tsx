@@ -77,6 +77,7 @@ export const ChapterMyTaste = () => {
                 isSnackBar &&
                 <SnackBar icon={<SvgCircleCheckedBrandDefault/>} className="fixed bottom-[78px]" contents="추천 장소를 추가했어요!"/>
             }
+            <div id="replace-search-portal"></div>
         </section>
     )
 }
