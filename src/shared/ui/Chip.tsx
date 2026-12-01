@@ -1,14 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react"
 
-import { extendTailwindMerge } from "tailwind-merge"
-
-const twMerge = extendTailwindMerge({
-    extend: {
-        classGroups: {
-            "font-size": [{ text: ["button-label"] }]
-        }
-    }
-})
+import { twMerge } from "@/shared/util/twMerge"
 
 interface CHIP extends ComponentPropsWithoutRef<"button"> {
     variants?: "default" | "selected" | "disabled", 
@@ -16,9 +8,10 @@ interface CHIP extends ComponentPropsWithoutRef<"button"> {
 } 
 
 const styled = {
-    "default" : "text-[#0F172A] border-[#E2E8F0]",
-    "selected" : "text-[#1D4ED8] bg-[#EFF6FF] border-[#2563EB]",
-    "disabled" : "text-[#475569] bg-[#F1F5F9] border-[#E2E8F0]"
+    
+    "default" : "text-text-primary border-border-default",
+    "selected" : "text-text-brand bg-bg-selected border-border-brand",
+    "disabled" : "text-text-disabled bg-bg-subtle border-border-default"
 };
 
 export const Chip = ({ variants = "default", disabled = false, type = "button", className, ...props } : CHIP) => {
@@ -30,7 +23,7 @@ export const Chip = ({ variants = "default", disabled = false, type = "button", 
             type={type}
             disabled={isDisabled}
             aria-pressed={variants === "selected"}
-            className={twMerge(`inline-flex justify-center items-center w-[120px] h-[40px] leading-button-label text-button-label font-button-label border rounded-[999px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-default ${styled[state]}`, className??"")}
+            className={twMerge(`inline-flex justify-center items-center w-[120px] h-[40px] border rounded-[100px] ${styled[state]}`, className??"")}
             {...props}
         />
     )

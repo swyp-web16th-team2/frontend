@@ -18,7 +18,8 @@ export const QueryProvider = ({ children } : LAYOUT_CHILD) => {
     return (
         <QueryClientProvider client={queryclient}>
             {children}
-            <ReactQueryDevtools initialIsOpen={import.meta.env.DEV} />
+            {/* <ReactQueryDevtools initialIsOpen={import.meta.env.DEV} /> */}
+            <ReactQueryDevtools initialIsOpen={false} />
         </QueryClientProvider>
     )
 }

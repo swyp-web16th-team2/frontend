@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Chip } from "../../src/shared/ui/Chip"
 
 const meta = {
-    title: "shared/ui/Chip",
+    title: "ui/Chip",
     component: Chip,
     parameters: {
         layout: "centered",
@@ -30,19 +30,10 @@ type CHIP = StoryObj<typeof meta>;
 export const AllStates: CHIP = {
     name : "Chip",
     render : (args) => (
-        <ul className="space-y-[30px] [&_p]:mb-[10px]">
-            <li>
-                <p className="text-button-label">Default</p>
-                <Chip {...args} variants="default" disabled={false} />
-            </li>
-            <li>
-                <p className="text-button-label">Selected</p>
-                <Chip {...args} variants="selected" disabled={false} />
-            </li>
-            <li>
-                <p className="text-button-label">Disabled</p>
-                <Chip {...args} variants="disabled" />
-            </li>
-        </ul>
+        <div className="space-x-[30px]">
+            <Chip {...args} variants="default" disabled={false} />
+            <Chip {...args} variants="selected" disabled={false} />
+            <Chip {...args} variants="disabled" />
+        </div>
     )
 }

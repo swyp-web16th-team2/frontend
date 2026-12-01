@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Input } from "../../src/shared/ui/Input"
 
 const meta = {
-    title: "shared/ui/Input",
+    title: "ui/Input",
     component: Input,
     parameters: {
         layout: "centered",

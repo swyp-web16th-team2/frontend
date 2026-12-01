@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Card } from "../../src/shared/ui/Card"
 
 const meta = {
-    title: "shared/ui/Card",
+    title: "ui/Card",
     component: Card,
     parameters: {
         layout: "centered",

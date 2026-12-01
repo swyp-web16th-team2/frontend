@@ -1,4 +1,3 @@
-import type { ComponentPropsWithoutRef } from "react"
 
 // interface CARD extends ComponentPropsWithoutRef<"div"> {
 //     variants : "default" | "selected", 

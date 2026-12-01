@@ -1,74 +1,117 @@
 @import "tailwindcss";
 
+@font-face {
+    font-family: "swyp02";
+    src: url("../font/SUIT-Variable.ttf");
+}
+
 @theme {
-    /* 제목 크기 24px */
-    --text-title : 1.5rem;  
 
-    /* 제목 굵기 */
-    --font-weight-title : 700; 
+    /* Title B : 폰트 사이즈 24px */
+    --text-title-b : 1.5rem;
+    --text-title-b--font-weight : 700; 
+    --text-title-b--letter-spacing : -2.5%;
 
-    /* 제목 행간 */
-    --leading-title-leading : 34px; 
+    /* Title M : 폰트 사이즈 24px */
+    --text-title-m : 1.5rem;
+    --text-title-m--font-weight : 500; 
+    --text-title-m--letter-spacing : -2.5%;
 
-    /* 섹션 제목 크기 18px */
-    --text-section-title : 1.125rem; 
+    /* Sub Title : 폰트 사이즈 20px */
+    --text-sub-title : 1.25rem; 
+    --text-sub-title--font-weight : 600; 
+    --text-sub-title--letter-spacing : -2.5%;
 
-    /* 섹션 제목 굵기 */
-    --font-weight-section-title : 700; 
+    /* Section : 폰트 사이즈 18px */
+    --text-section : 1.125rem; 
+    --text-section--font-weight : 600; 
+    --text-section--letter-spacing : -2.5%;
 
-    /* 섹션 제목 행간 */
-    --leading-section-title : 28px; 
+    /* Body : 폰트 사이즈 16px */
+    --text-body : 1rem; 
+    --text-body--font-weight : 500; 
+    --text-body--letter-spacing : -2.5%;
 
+    /* Label : 폰트 사이즈 14px */
+    --text-label : 0.875rem; 
+    --text-label--font-weight : 500; 
+    --text-label--letter-spacing : -2.5%;
 
-    /* 본문 크기 16px */
-    --text-contents : 1rem; 
+    /* Caption : 폰트 사이즈 12px */
+    --text-caption : 0.75rem;
+    --text-caption--font-weight : 500;
+    --text-caption--letter-spacing : -2.5%;
 
-    /* 본문 굵기 */
-    --font-weight-contents : 400; 
+    --color-white : #ffffff;
+    --color-block : #2F2F2F;
+    --color-gray50 : #F9FAFB;
+    --color-gray100 : #F2F4F6;
+    --color-gray200 : #EAECEE;
+    --color-gray400 : #DADEE3;
+    --color-gray500 : #B1BAC6;
+    --color-gray600 : #929BA7;
+    --color-gray700 : #808790;
+    --color-gray900 : #2F2F2F;
 
-    /* 본문 행간 */
-    --leading-contents : 24px; 
+    --color-brand50 : #EFF6FF;
+    --color-brand100 : #DBEAFE;
+    --color-brand200 : #BFDBFE;
+    --color-brand600 : #2563EB;
+    --color-brand700 : #1D4ED8;
+    --color-brand800 : #1E40AF;
 
+    --color-red50 : #FFF5F5;
+    --color-red700 : #E23939;
 
-    /* 버튼/라벨 크기 14px */
-    --text-button-label : 0.875rem; 
+    /* background-color */
+    --color-bg-canvas : var(--color-gray50);
+    --color-bg-surface : var(--color-white);
+    --color-bg-subtle : var(--color-gray100);
+    --color-bg-selected : var(--color-brand50);
+    --color-bg-disabled : #E2E6F0;
+    --color-bg-error : var(--color-red50);
 
-    /* 버튼/라벨 굵기 */
-    --font-weight-button-label : 500; 
+    /* text color */
+    --color-text-primary : var(--color-gray900);
+    --color-text-secondary : var(--color-gray500);
+    --color-text-on-brand : var(--color-white);
+    --color-text-brand : var(--color-brand700);
+    --color-text-disabled : var(--color-gray500);
+    --color-text-error : var(--color-red700);
 
-    /* 버튼/라벨 행간 */
-    --leading-button-label : 20px; 
+    /* border color */
+    --color-border-default : var(--color-gray200);
+    --color-border-strong : var(--color-gray400);
+    --color-border-focus : var(--color-gray700);
+    --color-border-error : var(--color-red700);
+    --color-border-brand : var(--color-brand700);
 
+   
 
-    /* 보조 문구 크기 12px */
-    --text-sub-contents : 0.75rem; 
+}
 
-    /* 보조 문구 굵기 */
-    --font-weight-sub-contents : 400; 
-
-    /* 버튼/라벨 행간 */
-    --leading-sub-contents : 18px; 
-
-    /* 버튼 hover 색상 */
-    --color-button-hover-bg : #1D4ED8; 
-
-    /* 버튼 press 색상 */
-    --color-button-pressed-bg : #1E40AF; 
-
-    /* 버튼 disabled 색상 */
-    --color-disabled-bg : #E2E8F0; 
-
-    /* 버튼 disabled 텍스트 색상 */
-    --color-disabled-color : #475569; 
-
-    /* input focus border 색상 */
-    --color-input-focus-color : #2563EB;
-
-    /* input error border 색상 */
-    --color-input-error-color : #B91C1C;
-
+body {
+    font-family: "swyp02";
 }
 
 button {
     cursor: pointer;
+}
+
+.unknownBox {
+    width: 24px;
+    height: 24px;
+    border: 3px dotted #000;
+    border-radius: 5px;
+}
+
+@keyframes input-error-shake {
+  0%, 50%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+
+.unscrollbar::-webkit-scrollbar {
+    display: none;
 }

@@ -1,15 +1,22 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "../../src/shared/ui/Button"
+import { Button } from "@/shared/ui/Button"
+import { SvgShape } from "@/shared/icon/svg.shape"
 
 const meta = {
-    title: "shared/ui/Button",
+    title: "ui/Button",
     component: Button,
     parameters: {
         layout: "centered",
     },
     args: {
-        children: "버튼",
+        children: (
+            <>
+                <SvgShape aria-hidden="true" className="[&_path]:fill-current" />
+                버튼
+                <SvgShape aria-hidden="true" className="[&_path]:fill-current" />
+            </>
+        ),
         disabled: false,
     },
     argTypes: {
@@ -25,15 +32,25 @@ type STORY = StoryObj<typeof meta>;
 export const AllStates: STORY = {
     name: "Button",
     render: (args) => (
-        <ul className=" space-y-[30px] [&_p]:mb-[10px]">
-            <li>
-                <p className="text-button-label">Default / Hover / Pressed</p>
-                <Button {...args} />
-            </li>
-            <li>
-                <p className="text-button-label">Disabled</p>
-                <Button {...args} disabled>사용할 수 없는 버튼</Button>
-            </li>
-        </ul>
+        <div className="[&>div]:space-y-[32px] [&>div]:space-x-[32px] [&_button]:w-[220px] [&_button]:gap-[8px]">
+            <div>
+                <Button className="text-text-on-brand bg-brand600" {...args} />
+                <Button className="text-text-on-brand bg-brand700" {...args} />
+                <Button className="text-text-on-brand bg-brand800" {...args} />
+                <Button className="text-text-disabled bg-bg-disabled" {...args} disabled />
+            </div>
+            <div className="[&>div]:space-y-[32px] [&>div]:space-x-[32px] [&_button]:gap-[8px]">
+                <Button className="text-text-primary border-border-default" {...args} />
+                <Button className="text-text-primary bg-bg-canvas border-border-default" {...args} />
+                <Button className="text-text-primary bg-gray100 border-border-default" {...args} />
+                <Button className="text-text-disabled bg-bg-canvas border-border-default" {...args} disabled />
+            </div>
+            <div className="[&>div]:space-y-[32px] [&>div]:space-x-[32px] [&_button]:gap-[8px]">
+                <Button className="text-text-primary border-none" {...args} />
+                <Button className="text-text-primary border-none" {...args} />
+                <Button className="text-text-secondary border-none" {...args} />
+                <Button className="text-text-disabled border-none" {...args} disabled />
+            </div>
+        </div>
     ),
 }

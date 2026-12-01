@@ -1,0 +1,54 @@
+import { useLayoutEffect } from "react";
+import { useShallow } from "zustand/shallow";
+
+import { FormProvider, useForm } from "react-hook-form"
+
+import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginationStore";
+
+import { CarouselSlide, SlideItem } from "@/shared/ui/CarouselSlide";
+
+import { ChapterMyProfile } from "./chapter/Chapter.MyProfile";
+import { ChapterSpaceInfo } from "./chapter/Chapter.SpaceInfo";
+
+export const FormCreateSpace = () => {
+    const method = useForm<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>({
+        defaultValues : {
+            myNickname : "",
+            myPassword : "",
+            spaceName : "",
+            spacePromiseSchedule : "",
+            spaceExpectMembers : 2,
+        }
+    });
+
+    const { currentIdx, SetCurrentIdx } = useSpaceFormPaginationStore(useShallow(state => ({
+        currentIdx : state.currentIdx,
+        SetCurrentIdx : state.SetCurrentIdx
+    })));
+
+    useLayoutEffect(() => SetCurrentIdx(0),[]);
+
+    return (
+        <FormProvider {...method}>
+            <form>
+                <CarouselSlide slideIdx={currentIdx}>
+                    <>
+                        <SlideItem>
+                            <ChapterMyProfile/>
+                        </SlideItem>
+                        <SlideItem>
+                            <ChapterSpaceInfo/>
+                        </SlideItem>
+                    </>
+                </CarouselSlide>
+                {/* <div className="w-full h-[68px] mt-[16px] text-center">
+                    { currentIdx === 0 && <div className="flex flex-col gap-[16px]">
+                        <BtnSetNickName/>
+                        <BtnSubmitMyProfile/>
+                    </div> }
+                    { currentIdx === 1 && <BtnSubmitSpaceInfo /> }
+                </div> */}
+            </form>
+        </FormProvider>
+    )
+}
