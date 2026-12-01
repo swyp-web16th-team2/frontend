@@ -19,13 +19,16 @@ export const LetterPaper = ({ ref, spaceHost, spaceName, spacePromiseSchedule, c
 
     return (
         <section className="fixed inset-0 pt-[68px] text-center z-5 bg-brand50">
-            <h2 className="text-text-primary text-title-b">모임을 만들었어요!</h2>
-            <p className="mt-[12px] text-text-secondary text-body">
-                함께 하고 싶은 멤버에게 초대장을 보내고<br />
-                취향 수집을 시작해 보세요!
-            </p>
-            <div className="mx-auto w-full max-w-[390px] mt-[32px]">
-                <div className="relative isolate [--fold-offset:clamp(52px,calc(12dvh-16px),80px)]">
+            <h2 className="sr-only">{spaceName} 모임 초대장</h2>
+            <dl className="h-[96px]">
+                <dt className="text-text-primary text-title-b">모임을 만들었어요!</dt>
+                <dd className="mt-[12px] text-text-secondary text-body">
+                    함께 하고 싶은 멤버에게 초대장을 보내고<br />
+                    취향 수집을 시작해 보세요!
+                </dd>
+            </dl>
+            <div className="flex flex-col max-w-[390px] h-[calc(100dvh-184px)] mt-[32px] mx-auto">
+                <div className="relative isolate [--fold-offset:clamp(52px,calc(12dvh-16px),80px)] h-full">
                     <div ref={ref}>
                         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[clamp(112px,22dvh,176px)] bottom-0 -z-10 rounded-t-3xl bg-[#B1D0F7]" />
                         {/* 편지지 */}
@@ -55,6 +58,10 @@ export const LetterPaper = ({ ref, spaceHost, spaceName, spacePromiseSchedule, c
                         <div id="portal-snackbar"></div>
                         {children}
                     </div>
+                    {/* <div className="mt-auto">
+                        <div id="portal-snackbar"></div>
+                        {children}
+                    </div> */}
                 </div>
             </div>
         </section>

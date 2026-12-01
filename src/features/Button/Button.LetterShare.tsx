@@ -31,7 +31,7 @@ export const BtnLetterShare = () => {
         <>
             {
                 isShared ? 
-                <div className="relative flex justify-between gap-[8px] [&>*]:w-[171px]">
+                <div className="relative flex justify-between gap-[8px] mt-auto [&>*]:w-[171px]">
                     <Button onClick={OnClickKakaoShareCallback} className="text-text-brand bg-brand50">초대장 공유하기</Button> 
                     <Button as={Link} to={`/space/room/${roomId}/${userId}/mytaste`} className="text-text-on-brand bg-brand600">다음</Button>
                 </div>

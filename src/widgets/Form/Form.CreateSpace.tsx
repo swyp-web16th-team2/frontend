@@ -28,7 +28,7 @@ export const FormCreateSpace = () => {
         SetCurrentIdx : state.SetCurrentIdx
     })));
 
-    useLayoutEffect(() => SetCurrentIdx(0),[]);
+    useLayoutEffect(() => SetCurrentIdx(1),[]);
 
     return (
         <FormProvider {...method}>

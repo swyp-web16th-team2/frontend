@@ -1,69 +1,82 @@
 import { useRef } from "react"
 
-import { useFormContext, useWatch } from "react-hook-form"
+import { useController, useFormContext } from "react-hook-form"
+import { shift } from "@floating-ui/dom"
+import DatePicker from "react-datepicker"
+
+import "react-datepicker/dist/react-datepicker.css"
 
 import { Label } from "@/shared/ui/Label"
 import { TextField } from "@/shared/components/TextField"
 import { InputText } from "@/shared/ui/InputText"
 
+const scheduleFormatter = new Intl.DateTimeFormat("ko-KR", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+});
+
 export const InputPromiseSchedule = () => {
+    const { control, resetField, clearErrors } = useFormContext<SPACE_CREATE_ITEM>();
+    const { field, fieldState: { error } } = useController({ control, name: "spacePromiseSchedule" });
+    const datePickerRef = useRef<DatePicker>(null);
+    const selected = field.value ? new Date(field.value) : null;
+    const scheduleText = selected ? scheduleFormatter.format(selected) : "";
 
-    const { control, register, resetField, formState : { errors }, clearErrors } = useFormContext<SPACE_CREATE_ITEM>();
-
-    const dateTimeRef = useRef<HTMLInputElement>(null);
-
-    const { ref: formRef, onChange, ...scheduleField } = register("spacePromiseSchedule");
-    const schedule = useWatch({ control, name: "spacePromiseSchedule" });
-    const scheduleText = schedule?.replaceAll("-", ".").replace("T", " ") ?? "";
-    const today = new Date();
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const day = String(today.getDate()).padStart(2, "0");
-    const minSchedule = `${today.getFullYear()}-${month}-${day}T00:00`;
-
-    /** 클릭시 datePicker 활성화 */
-    function OnClickLabelCallback(e : React.MouseEvent<HTMLLabelElement, MouseEvent>) {
-        const input = e.currentTarget.control;
-        if (input instanceof HTMLInputElement && input.showPicker) {
-            e.preventDefault();
-            input.showPicker();
-        }
+    function openDatePicker() {
+        datePickerRef.current?.setOpen(true);
     }
 
-    /** text field 클릭시 dataPicker 활성화 */
-    function OnClickTextFieldCallback() {
-        dateTimeRef.current?.showPicker?.()
+    function OnClickLabelCallback(e: React.MouseEvent<HTMLLabelElement>) {
+        e.preventDefault();
+        openDatePicker();
     }
 
-    /** textfield x버튼 클릭 시 date picker 초기화 */
-    function OnclickDatePickerResetCallback() {
-        resetField("spacePromiseSchedule");
-    }
-
-    function OnChageDateCallback() {
-        if(errors.spacePromiseSchedule) {
-            clearErrors("spacePromiseSchedule");
-        }
-    }
-    
     return (
         <>
-            <Label htmlFor="promise-schedule" required onClick={OnClickLabelCallback}
-            >약속 일정</Label>
-            <TextField 
-                readOnly 
-                value={scheduleText}
-                cancelButtonCallback={OnclickDatePickerResetCallback} 
-                className={`${errors?.spacePromiseSchedule?.message && "border-border-error!"} caret-transparent focus:border-border-default`} 
-                placeholder="약속 일정을 입력해 주세요" 
-                onClick={OnClickTextFieldCallback} />
-                <InputText 
-                    errorText={errors.spacePromiseSchedule?.message??""}
+            <Label htmlFor="promise-schedule" required onClick={OnClickLabelCallback}>약속 일정</Label>
+            <div className="relative">
+                <TextField
+                    id="promise-schedule"
+                    ref={field.ref}
+                    readOnly
+                    aria-invalid={Boolean(error)}
+                    value={scheduleText}
+                    cancelButtonCallback={() => resetField(field.name)}
+                    className={`${error ? "border-border-error!" : ""} caret-transparent focus:border-border-default`}
+                    placeholder="약속 일정을 입력해 주세요"
+                    onBlur={field.onBlur}
+                    onClick={openDatePicker}
+                    onKeyDown={e => {
+                        if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
+                            e.preventDefault();
+                            openDatePicker();
+                        }
+                    }}
                 />
-            <input min={minSchedule} id="promise-schedule" {...scheduleField} onChange={OnChageDateCallback} onInput={onChange} ref={element => {
-                dateTimeRef.current = element;
-                formRef(element)
-            }} className="absolute opacity-0 w-0 h-0 z-[-999]" type="datetime-local" />
-
+                <DatePicker
+                    ref={datePickerRef}
+                    wrapperClassName="absolute inset-0 pointer-events-none opacity-0"
+                    tabIndex={-1}
+                    customInput={<input aria-hidden="true" inputMode="none" />}
+                    preventOpenOnFocus
+                    portalId="promise-schedule-picker"
+                    popperModifiers={[shift({ padding: 12 })]}
+                    selected={selected}
+                    onChange={(date: Date | null) => {
+                        field.onChange(date?.toISOString() ?? "");
+                        if (date) clearErrors(field.name);
+                    }}
+                    showTimeSelect
+                    timeIntervals={30}
+                    timeFormat="HH:mm"
+                    dateFormat="yyyy-MM-dd HH:mm"
+                />
+            </div>
+            <InputText errorText={error?.message ?? ""} />
         </>
     )
 }
