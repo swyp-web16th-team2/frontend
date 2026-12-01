@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 
-import { useFormContext } from "react-hook-form"
+// import { useFormContext } from "react-hook-form"
 
 import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormValidataHook"
 
@@ -11,7 +11,7 @@ import { BackgroundLayer } from "@/shared/ui/BacgroundLayer"
 
 export const BtnSubmitSpaceInfo = () => {
 
-    const { getValues } = useFormContext<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>();
+    // const { getValues } = useFormContext<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>();
 
     const [ isComplete, SetIsComplete ] = useState(false);
 
