@@ -12,6 +12,10 @@ export default defineConfig({
     tailwindcss(),
   ],
 
+  preview : {
+    allowedHosts : ["moit.seoul.kr"]
+  },
+
   resolve : {
     alias : {
       "@" : path.resolve(import.meta.dirname, "src")
