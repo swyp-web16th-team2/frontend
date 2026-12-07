@@ -4,16 +4,23 @@ import "./css/globals.css"
 
 import { LayoutWrapper } from './ui/LayoutWrapper'
 
-import IndexPageView from '../pages/IndexPageView'
-import CreateSpaceFormPageView from '../pages/CreateSpaceFormPageView'
-import SpacePageRoomView from '@/pages/SpacePageRoomView'
+// import { LoaderSpaceInfo } from './loader/loader.space.info'
+// import { LoaderMyProfile } from './loader/loader.my.profile'
+// import { LoaderRecommandPlaceCollection } from './loader/loader.recommand.place.collection'
+
+import IndexPageView from '@/pages/IndexPageView'
+import CreateSpaceFormPageView from '@/pages/CreateSpaceFormPageView'
+import SpaceVotingPageView from '@/pages/SpaceVotingPageView'
 import CreateSpaceCompletePageView from '@/pages/CreateSpaceCompletePageView'
 import MyTasteSpaceFormPageView from '@/pages/MyTasteSpaceFormPageView'
 import SpaceInvitationPageView from '@/pages/SpaceInvitationPageView'
 import SpaceInvitationFormPageView from '@/pages/SpaceInvitationFormPageView'
-
-import { LoaderSpaceInfo } from './loader/loader.space.info'
-import { LoaderMyProfile } from './loader/loader.my.profile'
+import LoopCreateSpaceFormPageView from '@/pages/LoopCreateSpaceFormPageView'
+import LoopMyTasteSpaceFormPageView from '@/pages/LoopMyTasteSpaceFormPageView'
+import MyTasteSavedPageView from '@/pages/MyTasteSavedPageView'
+import SpaceVotingWatingPageView from '@/pages/SpaceVotingWatingPageView'
+import SpaceVotingEntrancePageView from '@/pages/SpaceVotingEntrancePageView'
+import SpaceVotingProgressPageView from '@/pages/SpaceVotingProgressPageView'
 
 const App = () => {
     return (
@@ -41,34 +48,76 @@ const App = () => {
                                         element : <CreateSpaceFormPageView/>, 
                                     },
                                     {
-                                        path : ":roomId/:userId",
-                                        loader : async ({ params }) => {
-                                            await Promise.all([
-                                                LoaderMyProfile(params.userId as string),
-                                                LoaderSpaceInfo(params.roomId as string),
-                                            ])
-                                        },
-                                        errorElement : <>error</>,
+                                        path : ":userId",
+                                        // path : ":roomId/:userId",
+                                        // loader : async ({ params }) => LoaderMyProfile(params.userId as string),
+                                        // errorElement : <>error</>,
                                         children : [
-                                            /** 모임 생성 완료 */
+                                            /** 모임 초기 생성 */
                                             {
-                                                path : "complete",
-                                                element : <CreateSpaceCompletePageView/>
+                                                path : ":roomId",
+                                                // loader : async ({params}) => LoaderSpaceInfo(params.roomId as string),
+                                                children : [
+                                                    /** 모임 생성 완료 */
+                                                    {
+                                                        path : "complete",
+                                                        element : <CreateSpaceCompletePageView/>
+                                                    },
+                                                    /** 모임 생성 후 내 취향 입력 */
+                                                    {
+                                                        path : "mytaste",
+                                                        children : [
+                                                            {
+                                                                index : true,
+                                                                element : <MyTasteSpaceFormPageView/>,
+                                                            },
+                                                            {
+                                                                path : "saved",
+                                                                element : <MyTasteSavedPageView/>
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
                                             },
-                                            /** 모임 생성 후 내 취향 입력 */
+                                            /** 모임 생성 반복 */
                                             {
-                                                path : "mytaste",
-                                                element : <MyTasteSpaceFormPageView/>
+                                                path : "loop",
+                                                children : [
+                                                    /** 모임 정보 입력 */
+                                                    {
+                                                        index : true,
+                                                        element : <LoopCreateSpaceFormPageView/>
+                                                    },
+                                                    /** 모임 반복 생성 완료 */
+                                                    {
+                                                        path : ":roomId",
+                                                        // loader : async ({params}) => LoaderSpaceInfo(params.roomId as string),
+                                                        children : [
+                                                            {
+                                                                path : "complete",
+                                                                element : <CreateSpaceCompletePageView/>,
+                                                            },
+                                                            {
+                                                                path : "mytaste",
+                                                                children : [
+                                                                    {
+                                                                        index : true,
+                                                                        element : <LoopMyTasteSpaceFormPageView/>
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
                                             }
                                         ]
-                                    }
-
+                                    },
                                 ]
                             },
                             /** 모임 초대장 관련 */
                             {
                                 path : "invitation/:roomId",
-                                loader : async ({ params }) => LoaderSpaceInfo(params.roomId as string),
+                                // loader : async ({ params }) => LoaderSpaceInfo(params.roomId as string),
                                 children : [
                                     /** 초대장 페이지 */
                                     {
@@ -78,7 +127,35 @@ const App = () => {
                                     /** 초대 받은 유저가 프로필 정보 및 취향 입력하는 form 페이지 */
                                     {
                                         path : "myinfo",
-                                        element : <SpaceInvitationFormPageView/>
+                                        element : <SpaceInvitationFormPageView/>,
+                                    }
+                                ]
+                            },
+                            /** 투표 관련 */
+                            {
+                                path : "voting/:roomId/:userId",
+                                // loader : async ({params}) => {
+                                //     await Promise.all([
+                                //         LoaderSpaceInfo(params.roomId as string),
+                                //         LoaderMyProfile(params.userId as string),
+                                //     ])
+                                // },
+                                children : [
+                                    /** 대기방 */
+                                    {
+                                        path : "wating",
+                                        element : <SpaceVotingWatingPageView/>,
+                                    },
+                                    /** 투표 참여하기 (추천 장소 목록) */
+                                    {
+                                        path : "entrance",
+                                        // loader : async ({params}) => LoaderRecommandPlaceCollection(params.roomId as string),
+                                        element : <SpaceVotingEntrancePageView/>
+                                    },
+                                    /** 약속 장소 후보 투표 */
+                                    {
+                                        path : "progress",
+                                        element : <SpaceVotingProgressPageView/>
                                     }
                                 ]
                             },
@@ -89,13 +166,36 @@ const App = () => {
                                     {
                                         /** 모임 방 */
                                         path : ":roomId/:userId",
-                                        loader : async ({ params }) => LoaderSpaceInfo(params.roomId as string),
-                                        element : <SpacePageRoomView/>,
+                                        // loader : async ({ params }) => LoaderSpaceInfo(params.roomId as string),
+                                        children : [
+                                            {
+                                                index : true,
+                                                element : <SpaceVotingPageView/>,
+                                            },
+                                            {
+                                                path : "voting",
+                                                element : <SpaceVotingPageView/>
+                                            }
+                                        ]
                                     }
                                 ]
                             },
                         ]
                     },
+                    /** 에러 페이지 */
+                    {
+                       path : "error",
+                       children : [
+                            {
+                                path : "room",
+                                element : <>모임 방 없음</>
+                            },
+                            {
+                                path : "profile",
+                                element : <>프로필 정보 없음</>
+                            },
+                       ] 
+                    }
                 ]
             }
         ], { basename: import.meta.env.BASE_URL })} 

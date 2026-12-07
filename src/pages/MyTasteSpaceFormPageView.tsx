@@ -1,5 +1,5 @@
 import { FormSpaceMyTaste } from "@/widgets/Form/Form.MyTaste"
-import { HeaderMyTasteForm } from "@/widgets/Form/Header.MyTasteForm"
+import { HeaderMyTasteForm } from "@/widgets/Header/Header.MyTasteForm"
 
 const MyTasteSpaceFormPageView = () => {
 

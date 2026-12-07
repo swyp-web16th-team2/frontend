@@ -1,16 +1,16 @@
 import { InputSearchMyPlace } from "@/features/Input/Input.searchPlace";
 import { ListStartingPointSearch } from "@/features/List/List.StartingPointSearch";
 
-import { useSpaceInfoHook } from "@/entities/space/hooks/useSpaceInfoHook";
+import { useSpaceHook } from "@/entities/space/hooks/useSpaceHook";
 
 export const ChapterMyStartingPoint = () => {
 
-    const { spaceInfo } = useSpaceInfoHook();
+    const { spaceInfo } = useSpaceHook();
 
     return (
         <section>
             <h2 className="text-title-b">
-                <span className="block mb-[4px] text-text-secondary text-body">{spaceInfo?.spaceName??""}</span>
+                <span className="block mb-[4px] text-text-secondary text-body">{spaceInfo?.name??""}</span>
                 <span className="whitespace-pre-line">
                     약속 당일 어디서 <br/>
                     출발하시는지 알려주세요

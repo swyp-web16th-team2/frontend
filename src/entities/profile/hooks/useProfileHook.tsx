@@ -1,16 +1,16 @@
 import { useQuery } from "@tanstack/react-query"
 import { useParams } from "react-router-dom"
 
-import { API_GET_MY_PROFILE } from "../api/api.my.profile"
+import { API_GET_PROFILE } from "../api/api.get.profile"
 
 
-export const useMyProfileHook = () => {
+export const useProfileHook = () => {
 
     const { userId } = useParams();
 
     const { data, isLoading } = useQuery({
-        queryKey : [import.meta.env.VITE_MY_PROFILE_QUERY_KEY, userId],
-        queryFn : () => API_GET_MY_PROFILE(userId as string)
+        queryKey : [import.meta.env.VITE_PROFILE_QUERY_KEY, userId],
+        queryFn : () => API_GET_PROFILE(userId as string)
     })    
 
     return {

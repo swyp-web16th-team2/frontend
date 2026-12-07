@@ -15,11 +15,11 @@ import { BtnSubmitSpaceInfo } from "@/features/Button/Button.SubmitSpaceInfo";
 export const FormCreateSpace = () => {
     const method = useForm<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>({
         defaultValues : {
-            myNickname : "",
-            myPassword : "",
-            spaceName : "",
-            spacePromiseSchedule : "",
-            spaceExpectMembers : 2,
+            myNickname : "먹짱등짱",
+            myPassword : "1234",
+            spaceName : "돼지꿀꿀모여라",
+            spacePromiseSchedule : new Date("2027-01-02 10:00").toISOString(),
+            spaceExpectMembers : 3,
         }
     });
 

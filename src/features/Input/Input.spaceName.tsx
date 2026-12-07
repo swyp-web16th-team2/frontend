@@ -13,7 +13,7 @@ export const InputSpaceName = () => {
 
     return (
         <>
-            <Label htmlFor="spaceName" required>모임 이름</Label>
+            <Label htmlFor="spaceName" required>약속 이름</Label>
             <TextField maxLength={8} onInput={OnValueLimit} className={`${errors?.spaceName?.message && "border-border-error!"}`} {...register("spaceName")} id="spaceName" placeholder="스페이스 이름을 입력해주세요." cancelButtonCallback={() => resetField("spaceName")} />
             <InputText
                 text="최대 8자까지 입력할 수 있어요"

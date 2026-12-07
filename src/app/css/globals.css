@@ -92,6 +92,7 @@
 
 body {
     font-family: "swyp02";
+    font-style: normal;
 }
 
 button {
@@ -111,6 +112,14 @@ button {
   75% { transform: translateX(4px); }
 }
 
+.custom-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-gray200);
+    border-radius: 999px;
+}
 
 .unscrollbar::-webkit-scrollbar {
     display: none;

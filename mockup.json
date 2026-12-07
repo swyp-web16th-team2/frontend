@@ -1,0 +1,59 @@
+{
+  "spaces": [
+    {
+      "name": "돼지꿀꿀모여라",
+      "expectedMembers": 6,
+      "schedule": "2027-01-02T01:00:00.000Z",
+      "ownerProfileId": "fbRcjAQLLRM",
+      "createdAt": "2026-12-05T12:30:13.732Z",
+      "profiles": [
+        "fbRcjAQLLRM"
+      ],
+      "id": "LPtZW6Okhq8"
+    }
+  ],
+  "profile": [
+    {
+      "nickname": "먹짱등짱",
+      "password": "1234",
+      "photoUrl": "",
+      "roll": "HOST",
+      "createdAt": "2026-12-01T12:30:13.714Z",
+      "id": "fbRcjAQLLRM"
+    },
+    {
+      "nickname": "멤버1",
+      "password": "5678",
+      "photoUrl": "",
+      "roll": "MEMBER",
+      "createdAt": "2026-12-03T12:30:13.714Z",
+      "id": "hbRcjAQLLRM"
+    }
+  ],
+  "tasts" : [
+    {
+      "id" : "asda",
+      "profileId" : "fbRcjAQLLRM",
+      "spaceId" : "LPtZW6Okhq8",
+      "startingPoint" : {
+        "pointname" : "서울숲",
+        "district" : "성동구",
+        "area" : "성수동",
+        "subwayLine" : 2,
+        "NearbySubway" : "강남역",
+        "x" : "127.037617759165",
+        "y" : "37.5443222301513"
+      },
+      "collection" : ["독서", "산책", "전시"],
+      "recommandPlace" : {
+        "placename" : "서울숲",
+        "subwayLine" : 2,
+        "address" : "성동구 성수동",
+        "x" : "127.037617759165",
+        "y" : "37.5443222301513",
+        "totalRecommend" : 2 
+      }
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

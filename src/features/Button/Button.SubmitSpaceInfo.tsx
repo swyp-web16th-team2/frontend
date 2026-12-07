@@ -8,8 +8,14 @@ import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormVal
 import { Button } from "@/shared/ui/Button"
 import { Alert } from "@/shared/ui/Alert"
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer"
+// import { useProfileMutation } from "@/entities/profile/hooks/useProfileMutation"
+// import { useSpaceMutation } from "@/entities/space/hooks/useSpaceMutation"
 
 export const BtnSubmitSpaceInfo = () => {
+
+    // const { CreateProfile } = useProfileMutation();
+
+    // const { CreateSpace } = useSpaceMutation();
 
     // const { getValues } = useFormContext<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>();
 
@@ -22,32 +28,34 @@ export const BtnSubmitSpaceInfo = () => {
     const { isNextSpaceInfo } = useSpaceFormValidataHook();
 
     function OnClickSubmitCallback() {
-
         if(isNextSpaceInfo) SetIsComplete(true);
     }
 
-    function OnClickAlertSubmitCallback() {
+    async function OnClickAlertSubmitCallback() {
+        
+        try {
+            // const profileData : PROFILE_ITEM_PARAM = {
+            //     ...getValues(),
+            //     myRoll : "HOST"
+            // }
 
-        // const { myNickname, myPassword, spaceName, spacePromiseSchedule } = getValues();
+            // const newProfile = await CreateProfile(profileData) as PROFILE_ITEM;
 
-        // const profile = {
-        //     id : `profile-${mockup.profiles.length}`,
-        //     nickname : myNickname,
-        //     password : myPassword,
-        // }
+            // const space : SPACE_ITEM_PARAM = {
+            //     ...getValues(),
+            //     ownerId : newProfile.id,
+            //     members : [newProfile.id]
+            // }
 
-        // const space = {
-        //     id : `space-${mockup.profiles.length}`,
-        //     title : spaceName,
-        //     schedule : spacePromiseSchedule,
-        //     members : [ profile.id ]
-        // }
+            // const newSpace = await CreateSpace(space) as SPACE_ITEM;
+            
+           navigation(`${location.pathname}/프로필아이디/모임방아이디/complete`); 
+        }
+        catch(err) {
 
-        // mockup.profiles.push(profile);
-        // mockup.spaces.push(space);
+        }
 
-        // console.log(`${location.pathname}/space-1/profile-1/complete`)
-        navigation(`${location.pathname}/space-1/profile-1/complete`)
+        // navigation(`${location.pathname}/profile-1/space-1/complete`);
     }
 
     return (
@@ -61,7 +69,7 @@ export const BtnSubmitSpaceInfo = () => {
                 isComplete && 
                 <BackgroundLayer>
                     <Alert
-                        title="이 모임을 만들까요?"
+                        title="이 약속을 만들까요?"
                         contents="장소 추천은 최대 1개까지 가능하며, 추천한 장소는 투표 후보로 함께 보여요!"
                         cancenCallback={() => SetIsComplete(false)}
                         submitCallback={OnClickAlertSubmitCallback}

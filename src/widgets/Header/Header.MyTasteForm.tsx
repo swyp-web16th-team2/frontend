@@ -2,17 +2,24 @@ import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginati
 
 import { BtnSpaceFormHeaderShare } from "@/features/Button/Button.SpaceFormHeaderShare";
 import { Pagination } from "@/shared/ui/Pagination";
+import { BtnBackChapterFormMytaste } from "@/features/Button/Button.FormBackChapter";
 
 export const HeaderMyTasteForm = () => {
 
     const currentIdx = useSpaceFormPaginationStore(state => state.currentIdx);
 
     return (
-        <header className="sticky top-0 flex justify-end items-center w-full h-[48px] bg-[#fff] z-1">
-            <BtnSpaceFormHeaderShare/>
+        <header className="sticky top-0 flex justify-between items-center w-full h-[48px] bg-[#fff] z-1">
+            
+            <div>
+                <BtnBackChapterFormMytaste/>
+            </div>
+            
             <div className="absolute top-1/2 left-1/2 -translate-1/2">
                 <Pagination length={4} idx={currentIdx} />
             </div>
+            
+            <BtnSpaceFormHeaderShare/>
         </header>
     )
 }

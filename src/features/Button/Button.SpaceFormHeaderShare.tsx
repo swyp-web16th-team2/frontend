@@ -9,8 +9,8 @@ import { FormatPromiseSchedule } from "@/entities/space/util/formatPromiseSchedu
 
 import { SvgShared } from "@/shared/icon/svg.shared"
 import { LetterPaper } from "@/entities/space/ui/LetterPaper";
-import { useSpaceInfoHook } from "@/entities/space/hooks/useSpaceInfoHook";
-import { useMyProfileHook } from "@/entities/space/hooks/useMyProfileHook";
+// import { useSpaceHook } from "@/entities/space/hooks/useSpaceHook";
+// import { useProfileHook } from "@/entities/profile/hooks/useProfileHook";
 
 export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_COMPONENT) => {
 
@@ -22,9 +22,9 @@ export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_C
     
     const letterPaperRef = useRef<HTMLDivElement>(null);
 
-    const { spaceInfo } = useSpaceInfoHook();
+    // const { spaceInfo } = useSpaceHook();
 
-    const { profile } = useMyProfileHook();
+    // const { profile } = useProfileHook();
 
     const { popupElement, Connect, Disconnect, SnackbarElement } = usePopupLetterSharedHook({
         popupHideCallback : () => SetIsPopup(false),
@@ -61,9 +61,9 @@ export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_C
                         ref={letterPaperRef}
                         title="모임을 만들었어요!"
                         subText={`함께 하고 싶은 멤버에게 초대장을 보내고\n취향 수집을 시작해 보세요!`}
-                        spaceHost={profile?.nickname??""}
-                        spaceName={spaceInfo?.spaceName??""}
-                        spacePromiseSchedule={FormatPromiseSchedule(spaceInfo?.spaceSchedule??"")}
+                        spaceHost={"먹짱등짱"}
+                        spaceName={"돼지꿀꿀모여라"}
+                        spacePromiseSchedule={FormatPromiseSchedule(new Date().toISOString())}
                     />
                 </div>
             )}

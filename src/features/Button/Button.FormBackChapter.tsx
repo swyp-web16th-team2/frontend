@@ -31,7 +31,7 @@ export const BtnBackChapterFormCreateSpace = () => {
     )
 }
 
-export const BtnBackChapterFormInvitationUser = () => {
+export const BtnBackChapterFormMytaste = () => {
 
     const { currentIdx, SetCurrendIdx } = useSpaceFormPaginationStore(useShallow(state => ({
         currentIdx : state.currentIdx,
@@ -39,9 +39,37 @@ export const BtnBackChapterFormInvitationUser = () => {
     })));
 
     function OnClickBackCallback() {
-        if(currentIdx === 0) return 
 
         SetCurrendIdx(currentIdx-1);
+    }
+
+    if(currentIdx === 2) return <></>
+
+    return (
+        
+        <button type="button" aria-label="뒤로가기" onClick={OnClickBackCallback}>
+            <SvgArrowLeft/>
+        </button>
+    )
+}
+
+export const BtnBackChapterFormInvitationUser = () => {
+
+    const navigation = useNavigate();
+
+    const { currentIdx, SetCurrendIdx } = useSpaceFormPaginationStore(useShallow(state => ({
+        currentIdx : state.currentIdx,
+        SetCurrendIdx : state.SetCurrentIdx
+    })));
+
+    function OnClickBackCallback() {
+
+        if(currentIdx === 0) {
+            window.history.length > 1 ? navigation(-1) : navigation("/");
+        }
+        else {
+            SetCurrendIdx(currentIdx-1);
+        }
     }
 
     return (

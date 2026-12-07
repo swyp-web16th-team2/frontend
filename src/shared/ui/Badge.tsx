@@ -8,6 +8,6 @@ interface BADGE {
 
 export const Badge = ({ contents, className } : BADGE) => {
     return (
-        <span className={twMerge("size-[22px] text-text-on-brand rounded-full", className??"")}>{contents}</span>
+        <span className={twMerge("inline-flex justify-center items-center size-[22px] text-text-on-brand text-label rounded-full", className??"")}>{contents}</span>
     )
 }

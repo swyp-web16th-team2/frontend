@@ -1,5 +1,5 @@
 import { FormInvitationUser } from "@/widgets/Form/Form.InvitationUser"
-import { HeaderInvitationUserForm } from "@/widgets/Form/Header.InvitationUserForm"
+import { HeaderInvitationUserForm } from "@/widgets/Header/Header.InvitationUserForm"
 
 const SpaceInvitationFormPageView = () => {
     

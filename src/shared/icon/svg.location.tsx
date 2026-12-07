@@ -6,7 +6,6 @@ export const SvgLocation = (props: SVGProps<SVGSVGElement>) => {
             width="24"
             height="24"
             viewBox="0 0 24 24"
-            fill="none"
             xmlns="http://www.w3.org/2000/svg"
             {...props}
         >
@@ -21,6 +20,26 @@ export const SvgLocation = (props: SVGProps<SVGSVGElement>) => {
                 fillRule="evenodd"
                 clipRule="evenodd"
                 fill="#808790"
+            />
+        </svg>
+    );
+};
+
+export const SvgLocation2 = (props: SVGProps<SVGSVGElement>) => {
+    return (
+        <svg
+            width="14"
+            height="17"
+            viewBox="0 0 14 17"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            {...props}
+        >
+            <path
+                d="M8.44532 15.8117C9.04991 15.3275 9.85816 14.6294 10.669 13.775C12.2574 12.1011 13.9999 9.67733 13.9999 6.99999C13.9999 3.13401 10.866 0 6.99999 0C3.13399 0 0 3.13401 0 6.99999C0 9.67733 1.74257 12.1011 3.33095 13.775C4.14177 14.6294 4.95001 15.3275 5.55466 15.8117C5.88716 16.0779 6.22557 16.3396 6.57832 16.579C6.82841 16.7482 7.16974 16.7489 7.42016 16.58C7.77341 16.3404 8.11232 16.0782 8.44532 15.8117ZM9.29174 6.99991C9.29174 8.26557 8.26574 9.29157 7.00007 9.29157C5.73441 9.29157 4.70842 8.26557 4.70842 6.99991C4.70842 5.73427 5.73441 4.70825 7.00007 4.70825C8.26574 4.70825 9.29174 5.73427 9.29174 6.99991Z"
+                fillRule="evenodd"
+                clipRule="evenodd"
+                fill="#B1BAC6"
             />
         </svg>
     );

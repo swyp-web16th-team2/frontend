@@ -8,13 +8,13 @@ import { BtnClearRecommendReplace } from "@/features/Button/Button.ClearRecommen
 
 import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
 import { SnackBar } from "@/shared/ui/SnackBar";
-import { useSpaceInfoHook } from "@/entities/space/hooks/useSpaceInfoHook";
+import { useSpaceHook } from "@/entities/space/hooks/useSpaceHook";
 
 export const ChapterMyTaste = () => {
 
     const [ isSnackBar, SetIsSnackBar ] = useState(false);
 
-    const { spaceInfo } = useSpaceInfoHook();
+    const { spaceInfo } = useSpaceHook();
 
     const { control } = useFormContext<SPACE_INFO_ITEM & SPACE_TASTE_COLLECTION>();
 
@@ -36,9 +36,9 @@ export const ChapterMyTaste = () => {
     },[recommendPlace])
 
     return (
-        <section className="flex flex-col h-full">
+        <section className="flex flex-col w-full h-full">
             <h2 className="text-title-b">
-                <span className="block mb-[4px] text-text-secondary text-body">{spaceInfo?.spaceName??""}</span>
+                <span className="block mb-[4px] text-text-secondary text-body">{spaceInfo?.name??""}</span>
                 마지막으로 이번 약속에<br/>
                 내 취향 한 스푼 담아볼까요?
             </h2>
@@ -77,7 +77,7 @@ export const ChapterMyTaste = () => {
                 isSnackBar &&
                 <SnackBar icon={<SvgCircleCheckedBrandDefault/>} className="fixed bottom-[78px]" contents="추천 장소를 추가했어요!"/>
             }
-            <div id="replace-search-portal"></div>
+            <div id="replace-search-portal" className="w-full"></div>
         </section>
     )
 }

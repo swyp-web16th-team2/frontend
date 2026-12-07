@@ -1,4 +1,4 @@
-import { HeaderCreateSpaceForm } from "@/widgets/Form/Header.CreateSpaceForm"
+import { HeaderCreateSpaceForm } from "@/widgets/Header/Header.CreateSpaceForm"
 import { FormCreateSpace } from "@/widgets/Form/Form.CreateSpace"
 
 const CreateSpaceFormPageView = () => {

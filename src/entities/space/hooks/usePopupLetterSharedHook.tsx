@@ -109,7 +109,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
             }, 2000);
         })
         .catch(err => {
-            console.log("usePopupLetterSharedHook line : 104 : clipboard 공유 실패", err)
+            console.log("usePopupLetterSharedHook : clipboard 공유 실패", err)
             popupHideCallback()
         })
     }

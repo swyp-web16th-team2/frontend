@@ -1,8 +1,8 @@
 import ky from "ky"
 
 export const CLIENT_API = ky.create({
-
-    credentials : "include",
+    prefix : "http://localhost:8888",
+    // credentials : "include",
     timeout : 10000,
     hooks : {
         beforeRequest : [

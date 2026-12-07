@@ -12,15 +12,15 @@ import { ChapterMyProfile } from "./chapter/Chapter.MyProfile";
 import { BtnSubmitStartingPoint } from "@/features/Button/Button.SubmitMyStartingPoint";
 import { BtnSubmitMyTaste } from "@/features/Button/Button.SubmitMyTaste";
 import { BtnSubmitMyProfile } from "@/features/Button/Button.SubmitMyProfile";
-import { useSpaceInfoHook } from "@/entities/space/hooks/useSpaceInfoHook";
+// import { useSpaceHook } from "@/entities/space/hooks/useSpaceHook";
 
 export const FormInvitationUser = () => {
 
-    const { spaceInfo } = useSpaceInfoHook();
+    // const { spaceInfo } = useSpaceHook();
 
     const method = useForm<SPACE_MY_PROFILE_ITEM & SPACE_TASTE_COLLECTION & SPACE_STARTING_POINT_ITEM & { spaceName : SPACE_INFO_ITEM["spaceName"] }>({
         defaultValues : {
-            spaceName : spaceInfo?.spaceName??"",
+            spaceName : "돼지꿀꿀모여라",
             myNickname : "",
             myPassword : "",
             tasteCollections : [],
@@ -44,7 +44,7 @@ export const FormInvitationUser = () => {
                 <CarouselSlide className="min-h-[calc(100dvh-116px)] pb-[16px]" slideIdx={currentIdx}>
                     <>
                         <SlideItem>
-                            <ChapterMyProfile spaceName={spaceInfo?.spaceName??""}/>
+                            <ChapterMyProfile spaceName={"돼지꿀꿀모여라"}/>
                         </SlideItem>
                         <SlideItem>
                             <ChapterMyStartingPoint/>

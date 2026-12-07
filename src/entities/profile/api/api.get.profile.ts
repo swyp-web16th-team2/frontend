@@ -1,0 +1,18 @@
+import { CLIENT_API } from "@/shared/api/instance";
+
+export async function API_GET_PROFILE(userId : string) {
+    try {
+
+        const api = await CLIENT_API.get(`profile/${userId}`);
+
+        if(!api.ok) return null
+
+        const result = await api.json<PROFILE_ITEM>();
+
+        return result
+    }
+    catch(err) { 
+        console.log("API_GET_PROFILE error",err);
+        throw err;
+    }
+}

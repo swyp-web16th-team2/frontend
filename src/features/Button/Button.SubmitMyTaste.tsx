@@ -4,7 +4,7 @@ import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormVal
 import { Alert } from "@/shared/ui/Alert";
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export const BtnSubmitMyTaste = () => {
 
@@ -13,6 +13,8 @@ export const BtnSubmitMyTaste = () => {
     const [ isComplete, SetIsComplete ] = useState(false);
 
     const { isTasteCollection } = useSpaceFormValidataHook();
+
+    const location = useLocation();
 
     // const { getValues } = useFormContext<SPACE_STARTING_POINT_ITEM & SPACE_TASTE_COLLECTION>();
 
@@ -23,11 +25,7 @@ export const BtnSubmitMyTaste = () => {
 
     /** 저장하기 버튼 이벤트 */
     function OnClickSetMyTaste() {
-        navigation({
-            pathname : "/space/room/space-1/profile-1"
-        }, {
-            state: { isComplete: true },
-        })
+        navigation(`${location.pathname}/saved`);
     }
 
     return (

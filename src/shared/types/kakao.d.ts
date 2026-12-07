@@ -28,6 +28,7 @@ declare global {
                         disableDoubleClickZoom?: boolean;
                         minLevel?: number;
                         maxLevel?: number;
+                        draggable? : boolean
                     }
                 ) => kakao.maps.Map;
                 Marker: new (options: {
@@ -44,12 +45,18 @@ declare global {
                 CustomOverlay: new (options: {
                     position: kakao.maps.LatLng;
                     content: HTMLElement | string;
+                    clickable?: boolean;
                     yAnchor?: number;
                     xAnchor?: number;
                     zIndex?: number;
                 }) => kakao.maps.CustomOverlay;
                 event: {
                     addListener: (
+                        target: kakao.maps.Map,
+                        type: string,
+                        handler: () => void
+                    ) => void;
+                    removeListener: (
                         target: kakao.maps.Map,
                         type: string,
                         handler: () => void
@@ -85,6 +92,7 @@ declare global {
             getNorthEast(): LatLng;
         }
         class Map {
+            panTo(position: LatLng): void;
             getBounds(): LatLngBounds;
             getLevel(): number;
             setLevel(level: number): void;
@@ -107,6 +115,7 @@ declare global {
             constructor(options: {
                 position: LatLng;
                 content: HTMLElement | string;
+                clickable?: boolean;
                 yAnchor?: number;
                 xAnchor?: number;
                 zIndex?: number;
