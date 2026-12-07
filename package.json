@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 9999",
     "build-storybook": "storybook build",
-    "mockup-server": "npx json-server --watch ./mockup.json --port 8888",
+    "mockup-server": "npx json-server --watch ./mockup.json --port 8888"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",
