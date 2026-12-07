@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "start": "pm2 start ecosystem.config.cjs --env production",
+    "reload": "pm2 reload ecosystem.config.cjs",
     "storybook": "storybook dev -p 9999",
     "build-storybook": "storybook build",
     "mockup-server": "npx json-server --watch ./mockup.json --port 8888"
