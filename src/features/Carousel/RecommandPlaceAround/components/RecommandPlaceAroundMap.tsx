@@ -29,17 +29,9 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
     const listRef = useRef<HTMLUListElement>(null);
     const listScrollTop = useRef(0);
 
-    const sheetRef = useRef<{
-        currentHeight : number,
-        isDown : boolean,
-        sheet : HTMLElement | null,
-        button : HTMLButtonElement | null,
-    }>({
-        currentHeight : 352,
-        isDown : false,
-        sheet : null,
-        button : null
-    });
+    const sheetRef = useRef<HTMLDivElement>(null);
+    const sheetHeight = useRef(352);
+    const sheetDrag = useRef<{ pointerId: number; lastY: number } | null>(null);
 
     const { recommandPlaceAround } = useRecommandPlaceAroundHook(place, category);
 
@@ -77,37 +69,33 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
         }
     }, [selectedPlace]);
 
-    function OnStartSheetCallback(e : React.MouseEvent<HTMLElement>) {
+    function OnStartSheetCallback(e: React.PointerEvent<HTMLButtonElement>) {
+        if (e.button !== 0 || sheetDrag.current) return;
 
-        const button = sheetRef.current.button;
-
-        if(!button) return
-
-        if(!button.contains(e.target as HTMLElement)) return
-
-        sheetRef.current.isDown = true;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        sheetDrag.current = { pointerId: e.pointerId, lastY: e.clientY };
     }
 
-    function OnMoveSheetCallback(e : React.MouseEvent<HTMLElement>) {
-
+    function OnMoveSheetCallback(e: React.PointerEvent<HTMLButtonElement>) {
+        const drag = sheetDrag.current;
         const sheet = sheetRef.current;
-
-        if(!sheet.sheet) return
-        if(!sheet.isDown) return
+        if (!sheet || !drag || drag.pointerId !== e.pointerId) return;
 
         const minHeight = 352;
-        const maxHeight = innerHeight-(innerHeight/8.9);
-        const nextHeight = sheet.currentHeight - e.movementY;
-        
-        sheet.currentHeight = Math.max(minHeight, Math.min(maxHeight, nextHeight));
+        const maxHeight = window.innerHeight - window.innerHeight / 8.9;
+        const nextHeight = sheetHeight.current - (e.clientY - drag.lastY);
+        drag.lastY = e.clientY;
 
-        sheet.sheet.style.height = `${sheet.currentHeight}px`;
+        sheetHeight.current = Math.max(minHeight, Math.min(maxHeight, nextHeight));
+        sheet.style.height = `${sheetHeight.current}px`;
     }
 
-    function OnEndSheetCallback() {
-        if(sheetRef.current.isDown) sheetRef.current.isDown = false;
+    function OnEndSheetCallback(e: React.PointerEvent<HTMLButtonElement>) {
+        if (sheetDrag.current?.pointerId === e.pointerId) {
+            sheetDrag.current = null;
+        }
     }
-    
+
     return (
         <AnimatePresence mode="wait">
             <motion.section
@@ -115,10 +103,6 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
                 animate={{opacity : 1, scale : 1}}
                 exit={{opacity : 0}}
                 transition={{duration : 0.25}}
-                onMouseDown={OnStartSheetCallback}
-                onMouseMove={OnMoveSheetCallback}
-                onMouseUp={OnEndSheetCallback}
-                onMouseLeave={OnEndSheetCallback}
                 className="relative w-full h-full z-2"
             >
                 <h2 className="absolute top-[28px] left-1/2 -translate-x-1/2 inline-flex justify-center items-center h-[40px] px-[16px] text-label bg-bg-surface border border-border-default rounded-full shadow-[3px_3px_3px_rgba(0,0,0,0.2)] z-2">{place} 둘러보기</h2>
@@ -127,13 +111,18 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
                 </button>
                 <div ref={mapRef} className="h-full w-full" aria-label={`${place} 주변 지도`} />
    
-                <div ref={el => {if(el) sheetRef.current.sheet = el}}
+                <div ref={sheetRef}
                 className="absolute bottom-0 left-0 flex flex-col w-full h-[352px] px-[20px] bg-[#fff] rounded-[20px_20px_0_0] z-2">
                     <button
-                    ref={el => {
-                        if(el) sheetRef.current.button = el;
-                    }}
-                    className="w-full mb-[32px]">
+                        type="button"
+                        aria-label="장소 목록 높이 조절"
+                        onPointerDown={OnStartSheetCallback}
+                        onPointerMove={OnMoveSheetCallback}
+                        onPointerUp={OnEndSheetCallback}
+                        onPointerCancel={OnEndSheetCallback}
+                        onLostPointerCapture={OnEndSheetCallback}
+                        className="w-full mb-[32px] touch-none cursor-ns-resize"
+                    >
                         <span className="inline-block w-[60px] h-[4px] bg-bg-disabled rounded-[16px]"></span>
                     </button>
                     {selectedPlace ? (
