@@ -8,12 +8,10 @@ import { CarouselRecoomandPlaceAround } from '@/features/Carousel/RecommandPlace
 export const VotingEntrance = () => {
     
     useLayoutEffect(() => {
-        const brand50 = getComputedStyle(document.documentElement).getPropertyValue('--color-brand50').trim();
-
-        document.body.style.backgroundColor = brand50;
+        document.body.setAttribute("class","brand50");
 
         return () => {
-            document.body.style.backgroundColor = "";
+            document.body.setAttribute("class","");
         }
     },[])
 

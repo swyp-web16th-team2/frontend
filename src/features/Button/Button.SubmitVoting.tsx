@@ -1,18 +1,27 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import { SvgInfo } from "@/shared/icon/svg.info"
 import { Button } from "@/shared/ui/Button"
 
 import { useVotingProgressStore } from "@/entities/space/store/useVotingProgressStore"
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
-import { useState } from "react";
+
 import { Alert } from "@/shared/ui/Alert";
 
 export const ButtonSubmitVoting = () => {
+
+    const navigation = useNavigate();
 
     const totalVoting = 5;
 
     const currentVotingLength = useVotingProgressStore(state => state.currentVoting.size);
 
     const [ isSubmit, SetIsSubmit ] = useState(false);
+
+    function OnClickSubmitCallback() {
+        navigation(`/space/voting/모임방아이디/프로필아이디/complete`)
+    }
     
     return (
         <>
@@ -33,7 +42,7 @@ export const ButtonSubmitVoting = () => {
                         cancelBtnText="다시 고르기"
                         submitBtnText="투표하기"
                         cancenCallback={() => SetIsSubmit(false)}
-                        submitCallback={() => alert("f")}
+                        submitCallback={OnClickSubmitCallback}
                     />
                 </BackgroundLayer>
             }

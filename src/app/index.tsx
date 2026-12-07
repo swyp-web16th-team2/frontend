@@ -21,6 +21,9 @@ import MyTasteSavedPageView from '@/pages/MyTasteSavedPageView'
 import SpaceVotingWatingPageView from '@/pages/SpaceVotingWatingPageView'
 import SpaceVotingEntrancePageView from '@/pages/SpaceVotingEntrancePageView'
 import SpaceVotingProgressPageView from '@/pages/SpaceVotingProgressPageView'
+import SpaceVotingCompletePageView from '@/pages/SpaceVotingCompletePageView'
+import SpaceVotingCompleteWatingPageView from '@/pages/SpaceVotingCompleteWatingPageView'
+import SpaceVotingCompleteResultPageView from '@/pages/SpaceVotingCompleteResultPageView'
 
 const App = () => {
     return (
@@ -156,29 +159,31 @@ const App = () => {
                                     {
                                         path : "progress",
                                         element : <SpaceVotingProgressPageView/>
+                                    },
+                                    /** 투표 완료 페이지 */
+                                    {
+                                        path : "complete",
+                                        children : [
+                                            {
+                                                index : true,
+                                                element : <SpaceVotingCompletePageView/>,
+                                            },
+                                            {
+                                                path : "wating",
+                                                element : <SpaceVotingCompleteWatingPageView/>
+                                            },
+                                            {
+                                                path : "result",
+                                                element : <SpaceVotingCompleteResultPageView/>
+                                            }
+                                        ]
                                     }
                                 ]
                             },
                             /** 모임 방 관련 */
                             {
-                                path : "room",
-                                children : [
-                                    {
-                                        /** 모임 방 */
-                                        path : ":roomId/:userId",
-                                        // loader : async ({ params }) => LoaderSpaceInfo(params.roomId as string),
-                                        children : [
-                                            {
-                                                index : true,
-                                                element : <SpaceVotingPageView/>,
-                                            },
-                                            {
-                                                path : "voting",
-                                                element : <SpaceVotingPageView/>
-                                            }
-                                        ]
-                                    }
-                                ]
+                                path : "room/:roomId/:userId",
+                                element : <SpaceVotingPageView/>,
                             },
                         ]
                     },
