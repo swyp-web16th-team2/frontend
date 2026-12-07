@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 9999",
     "build-storybook": "storybook build",
-    "mockup-server": "npx json-server --watch ./mockup.json --port 8888"
+    "mockup-server": "npx json-server --watch ./mockup.json --port 8888",
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",
@@ -20,6 +20,7 @@
     "html-to-image": "^1.11.13",
     "ky": "^2.2.0",
     "motion": "^15.0.1",
+    "pm2": "^7.1.4",
     "react": "^19.3.1",
     "react-datepicker": "^9.1.0",
     "react-dom": "^19.3.1",
