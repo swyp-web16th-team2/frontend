@@ -7,7 +7,8 @@ export const BtnClearRecommendReplace = () => {
     const { setValue } = useFormContext<SPACE_TASTE_COLLECTION>();
 
     function OnClickClearRecommendReplaceCallback() {
-        setValue("recommendPlace", "");
+        setValue("recommendPlace", undefined);
+        setValue("selectedRecommandPlace", undefined);
     }
 
     return (

@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 import { useParams } from "react-router-dom"
 
-import { API_GET_SPACE } from "@/entities/space/api/api.get.space";
+import { API_GET_SPACE } from "@/entities/space/(get)/api/api.get.space";
 
-export const useSpaceHook = () => {
+export const useSpaceInqueryHook = () => {
 
     const { roomId } = useParams();
 
@@ -13,7 +13,7 @@ export const useSpaceHook = () => {
     });
 
     return {
-        spaceInfo : data,
+        spaceInquery : data,
         isLoading
     }
 }

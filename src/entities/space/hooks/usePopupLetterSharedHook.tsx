@@ -15,6 +15,7 @@ import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 import { Portal } from "@/shared/ui/Portal";
 import { SnackBar } from "@/shared/ui/SnackBar";
 import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
+import { useSpaceInqueryHook } from "../(get)/hooks/useSpaceInqueryHook";
 
 interface USE_POPUP_LETTER_SHARED_HOOK {
     popupHideCallback : () => void
@@ -30,12 +31,14 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
 
     const { roomId } = useParams();
 
+    const { spaceInquery } = useSpaceInqueryHook();
+
     const letterPaperRef = useSharedLetterStore(state => state.letterPaperRef);
 
     const shareUrl = `${window.location.origin}/frontend/space/invitation/${roomId}`;
 
-    function Connect(userId : string){
-        socket.current?.emit("kakao:share:subscribe",userId)
+    function Connect(roomId : string){
+        socket.current?.emit("kakao:share:subscribe",roomId)
     }
 
     const Disconnect = useCallback(() => {
@@ -78,9 +81,9 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
         window.Kakao.Share.sendDefault({
             objectType: "feed",
             content: {
-                title: `${"모임이름"}에 초대합니다`,
+                title: `${spaceInquery?.meeting.name??""}에 초대합니다`,
                 description: `
-                    ${FormatPromiseSchedule(new Date().toISOString())}\n우리 함께 하지 않을래요?
+                    ${FormatPromiseSchedule(spaceInquery?.meeting.scheduledAt??"")}\n우리 함께 하지 않을래요?
                 `,
                 imageUrl: url,
                 imageWidth: width,

@@ -4,9 +4,9 @@ export async function API_GET_SPACE(roomId : string) {
     try {
         const api = await CLIENT_API.get(`spaces/${roomId}`);
 
-        if(!api.ok) return null
+        if(!api.ok) throw api.statusText
 
-        const result = await api.json() as SPACE_ITEM;
+        const result = await api.json<SPACE_INQUERY>();
 
         return result
     }

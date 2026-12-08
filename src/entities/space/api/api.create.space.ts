@@ -1,26 +1,18 @@
 import { CLIENT_API } from "@/shared/api/instance";
 
-export async function API_POST_SPACE_CREATE(param : SPACE_ITEM_PARAM) {
+export async function API_POST_SPACE_CREATE(param : API_POST_SPACE_CREATE_PARAMS) {
     try {
-        const api = await CLIENT_API.post("spaces", {
-            json : {
-                name : param.spaceName,
-                expectedMembers : param.spaceExpectMembers,
-                schedule : param.spacePromiseSchedule,
-                ownerProfileId : param.ownerId,
-                createdAt : new Date().toISOString(),
-                profiles : param.members                
-            }
-        })
-        
-        if(!api.ok) return 
 
-        const result = await api.json();
+        const api = await CLIENT_API.post("spaces", {
+            json : param
+        })
+
+        const result = await api.json<SUCCESS_API_POST_SPACE_CREATE>();
 
         return result
     }
     catch(err) { 
-        console.log(err);
+        console.log(err, "FDSF");
         throw err;
     }
 }

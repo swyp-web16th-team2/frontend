@@ -1,8 +1,8 @@
 import ky from "ky"
 
 export const CLIENT_API = ky.create({
-    prefix : "http://localhost:8888",
-    // credentials : "include",
+    prefix : import.meta.env.VITE_BACKEND_URL,
+    credentials : "include",
     timeout : 10000,
     hooks : {
         beforeRequest : [

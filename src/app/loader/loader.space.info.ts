@@ -1,7 +1,7 @@
 import { redirect } from "react-router-dom";
 import { queryclient } from "../provider/QueryProvider";
 
-import { API_GET_SPACE } from "@/entities/space/api/api.get.space";
+import { API_GET_SPACE } from "@/entities/space/(get)/api/api.get.space";
 
 export async function LoaderSpaceInfo(roomId : string) {
     try {

@@ -9,6 +9,7 @@ import { FormatPromiseSchedule } from "@/entities/space/util/formatPromiseSchedu
 
 import { SvgShared } from "@/shared/icon/svg.shared"
 import { LetterPaper } from "@/entities/space/ui/LetterPaper";
+import { useSpaceInqueryHook } from "@/entities/space/(get)/hooks/useSpaceInqueryHook";
 // import { useSpaceHook } from "@/entities/space/hooks/useSpaceHook";
 // import { useProfileHook } from "@/entities/profile/hooks/useProfileHook";
 
@@ -21,6 +22,8 @@ export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_C
     const [isCapturing, setIsCapturing] = useState(false);
     
     const letterPaperRef = useRef<HTMLDivElement>(null);
+
+    const { spaceInquery } = useSpaceInqueryHook();
 
     // const { spaceInfo } = useSpaceHook();
 
@@ -61,9 +64,9 @@ export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_C
                         ref={letterPaperRef}
                         title="모임을 만들었어요!"
                         subText={`함께 하고 싶은 멤버에게 초대장을 보내고\n취향 수집을 시작해 보세요!`}
-                        spaceHost={"먹짱등짱"}
-                        spaceName={"돼지꿀꿀모여라"}
-                        spacePromiseSchedule={FormatPromiseSchedule(new Date().toISOString())}
+                        spaceHost={spaceInquery?.hostNickname??""}
+                        spaceName={spaceInquery?.meeting.name??""}
+                        spacePromiseSchedule={FormatPromiseSchedule(spaceInquery?.meeting.scheduledAt??"")}
                     />
                 </div>
             )}

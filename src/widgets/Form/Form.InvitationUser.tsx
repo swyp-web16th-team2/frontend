@@ -24,10 +24,9 @@ export const FormInvitationUser = () => {
             myNickname : "",
             myPassword : "",
             tasteCollections : [],
-            startingPoint : "",
+            // startingPoint : "",
             inputStartingPoint : "",
-            inputRecommendPlace : "",
-            recommendPlace : ""
+            inputRecommendPlace : ""
         }
     });
 

@@ -5,7 +5,9 @@ const MyProfileSchemaModel = {
 
   myPassword : z.string().trim().regex(/^[0-9]{4}$/, "숫자 4자리 비밀번호를 입력해주세요."),
 
-  myNickNameLength : z.number().optional()
+  myNickNameLength : z.number().optional(),
+
+  myProfileImg : z.instanceof(FormData).optional()
 }
 
 const SpaceInfoSchemaModel = {
@@ -24,7 +26,13 @@ const SpaceInfoSchemaModel = {
 /** 출발 지점 입력 챕터 모델 */
 const StartingPointModel = {
   /** 출발 지점 */
-  startingPoint : z.string().trim().min(1, "출발 지점을 선택해 주세요."),
+  startingPoint : z.object({
+    externalPlaceId : z.string(),
+    name : z.string(),
+    address : z.string(),
+    latitude : z.number(),
+    longitude : z.number()
+  }),
   
   /** 출발 지점 input value */
   inputStartingPoint : z.string().optional()
@@ -36,10 +44,28 @@ const SpaceTasteCollectionModel = {
   tasteCollections : z.string().array().length(3, "취향을 3개 선택해주세요."),
 
   /** 함께 방문하고 싶은 장소 */
-  recommendPlace : z.string().optional(),
+  recommendPlace : z.object({
+    externalPlaceId : z.string(),
+    name : z.string(),
+    address : z.string(),
+    latitude : z.number(),
+    longitude : z.number(),
+    district : z.string(),
+    subwayLine : z.string().nullable()
+  }).optional(),
 
   /** * 함께 방문하고 싶은 장소 value */
-  inputRecommendPlace : z.string().optional()
+  inputRecommendPlace : z.string().optional(),
+
+  selectedRecommandPlace : z.object({
+    externalPlaceId : z.string(),
+    name : z.string(),
+    address : z.string(),
+    latitude : z.number(),
+    longitude : z.number(),
+    district : z.string(),
+    subwayLine : z.string().nullable()
+  }).optional()
 }
 
 /** 프로필 정보 폼 챕터 스키마 */

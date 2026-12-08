@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { useShallow } from "zustand/shallow";
 
 import { FormProvider, useForm } from "react-hook-form"
@@ -11,17 +11,27 @@ import { ChapterMyProfile } from "./chapter/Chapter.MyProfile";
 import { ChapterSpaceInfo } from "./chapter/Chapter.SpaceInfo";
 import { BtnSubmitMyProfile } from "@/features/Button/Button.SubmitMyProfile";
 import { BtnSubmitSpaceInfo } from "@/features/Button/Button.SubmitSpaceInfo";
+import { useRandomNicknameHook } from "@/entities/nicknames/hooks/useRandomNicknameHook";
 
 export const FormCreateSpace = () => {
+
+    const { nickname } = useRandomNicknameHook();
+
     const method = useForm<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>({
         defaultValues : {
-            myNickname : "먹짱등짱",
-            myPassword : "1234",
-            spaceName : "돼지꿀꿀모여라",
-            spacePromiseSchedule : new Date("2027-01-02 10:00").toISOString(),
-            spaceExpectMembers : 3,
+            myNickname : nickname??"",
+            myPassword : "",
+            spaceName : "",
+            spacePromiseSchedule : "",
+            spaceExpectMembers : 2,
         }
     });
+
+    useEffect(() => {
+        if (nickname && !method.getValues("myNickname")) {
+            method.setValue("myNickname", nickname);
+        }
+    }, [nickname, method]);
 
     const { currentIdx, SetCurrentIdx } = useSpaceFormPaginationStore(useShallow(state => ({
         currentIdx : state.currentIdx,

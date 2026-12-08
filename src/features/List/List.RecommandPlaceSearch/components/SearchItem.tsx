@@ -1,0 +1,34 @@
+import { useFormContext } from "react-hook-form";
+
+import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormValidataHook";
+import { SvgCircleCheckedBrand } from "@/shared/icon/svg.circle.checked"
+
+interface STARTING_POINT_SEARCH_ITEM {
+    item : SEARCH_PLACE_ITEM
+}
+export const RecommandPlaceSearchItem = ({ item } : STARTING_POINT_SEARCH_ITEM) => {
+
+    const { setValue } = useFormContext<SPACE_TASTE_COLLECTION>();
+
+    const { isSelectedRecommandPlace } = useSpaceFormValidataHook()
+
+    function OnClickRegisterCallback() {
+        setValue("selectedRecommandPlace", item)
+    }
+
+    return (
+        <li>
+            <div 
+            onClick={OnClickRegisterCallback}
+            className={`flex justify-between items-center w-full h-[73px] px-[16px]`}>
+                <dl className="text-left">
+                    <dt className="text-primary text-body">{item.name}</dt>
+                    <dd className="text-text-secondary text-label">{item.district} {item.subwayLine? ` | ${item.subwayLine}` : ""}</dd>
+                </dl>
+                {
+                    isSelectedRecommandPlace?.externalPlaceId === item.externalPlaceId && <SvgCircleCheckedBrand />
+                }
+            </div>
+        </li>
+    )
+}

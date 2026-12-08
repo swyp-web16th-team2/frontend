@@ -5,11 +5,14 @@ import { Link } from "react-router-dom"
 
 import { SvgCircleCheckedBrand } from "@/shared/icon/svg.circle.checked"
 import { Button } from "@/shared/ui/Button";
+import { useSpaceInqueryHook } from "@/entities/space/(get)/hooks/useSpaceInqueryHook";
 
 export const LayerMyTasteSave = () => {
 
     // const { profile } = useProfileHook();
     // const { spaceInfo } = useSpaceHook();
+
+    const { spaceInquery } = useSpaceInqueryHook();
 
     return (
         <>
@@ -22,7 +25,7 @@ export const LayerMyTasteSave = () => {
                 </p>
             </section>        
             <div className="h-[80px] pt-[12px]">  
-                <Button as={Link} to={`/space/voting/모임방아이디/프로필아이디/wating`} className="w-full text-text-on-brand text-label bg-brand600">확인</Button>
+                <Button as={Link} to={`/space/voting/${spaceInquery?.spaceId}`} className="w-full text-text-on-brand text-label bg-brand600">확인</Button>
             </div>
         </>
 

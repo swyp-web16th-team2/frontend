@@ -1,9 +1,11 @@
 import { CLIENT_API } from "@/shared/api/instance";
 
-export async function API_GET_PROFILE(userId : string) {
+export async function API_GET_PROFILE() {
     try {
 
-        const api = await CLIENT_API.get(`profile/${userId}`);
+        const api = await CLIENT_API(`me`, {
+            method : "get"
+        });
 
         if(!api.ok) return null
 

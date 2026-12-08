@@ -8,13 +8,11 @@ import { Input } from "@/shared/ui/Input";
 import { Label } from "@/shared/ui/Label";
 import { InputText } from "@/shared/ui/InputText";
 
-import { OnValueLimit } from "@/shared/util/onValueLimit";
-
 export const InputPassword = () => {
 
     const { register, formState : { errors } } = useFormContext<SPACE_MY_PROFILE_ITEM>();
 
-    const { ref : passwordRef } = register("myPassword");
+    const { ref : passwordRef, onChange : onPasswordChange, ...passwordField } = register("myPassword");
 
     const [ isVisible, SetIsVisible ] = useState(true);
 
@@ -31,7 +29,7 @@ export const InputPassword = () => {
             <Label required>비밀번호</Label>
             <div className="relative">
                 <Input
-                    {...register("myPassword")}
+                    {...passwordField}
                     className={errors.myPassword ? "border-border-error focus:border-border-error" : ""}
                     autoComplete="false"
                     ref={element => {
@@ -41,11 +39,15 @@ export const InputPassword = () => {
                     type={isVisible ? "text" : "password"}     
                     inputMode="numeric"
                     maxLength={4}
-                    onInput={OnValueLimit}
-                    onBeforeInput={(event) => {
-                        if (event.data && /[^0-9]/.test(event.data)) {
-                            event.preventDefault();
+                    onChange={(event) => {
+                        const input = event.currentTarget;
+                        const digits = input.value.replace(/[^0-9]/g, "").slice(0, 4);
+
+                        if (input.value !== digits) {
+                            input.value = digits;
                         }
+
+                        void onPasswordChange(event);
                     }}
                     onPaste={(event) => {
                         if (/[^0-9]/.test(event.clipboardData.getData("text"))) {

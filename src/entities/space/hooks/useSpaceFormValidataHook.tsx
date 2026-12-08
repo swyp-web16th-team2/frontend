@@ -19,8 +19,8 @@ export const useSpaceFormValidataHook = () => {
         name : "startingPoint"
     });
 
-    const [ tasteCollections, recommendPlace ] = useWatch<SPACE_TASTE_COLLECTION>({
-        name : ["tasteCollections", "recommendPlace"]
+    const [ tasteCollections, recommendPlace, selectedRecommandPlace ] = useWatch<SPACE_TASTE_COLLECTION>({
+        name : ["tasteCollections", "recommendPlace", "selectedRecommandPlace"]
     });
 
     /** 프로필 정보 입력 완료 여부 */
@@ -35,19 +35,23 @@ export const useSpaceFormValidataHook = () => {
 
     /** 출발 지점 입력 완료 여부 */
     const isStartingPoint = useMemo(() => {
-        return SpaceStartingPointSchema.safeParse({ startingPoint }).success;
+        return SpaceStartingPointSchema.safeParse({ startingPoint }).data?.startingPoint;
     },[startingPoint]);
 
     /** 취향 선택 완료 여부 */
-    const isTasteCollection = useMemo(() => {
-        return SpaceTasteCollectionShema.safeParse({ tasteCollections }).success;
+    const tasteCollectionLength = useMemo(() => {
+        return SpaceTasteCollectionShema.safeParse({ tasteCollections }).data?.tasteCollections.length;
     },[tasteCollections]);
 
     /** 함께 방문하고 싶은 장소 입력 완료 여부 */
     const isRecommendPlace = useMemo(() => {
-        return typeof recommendPlace === "string" && recommendPlace.trim().length > 0;
-    },[recommendPlace])
+        return SpaceTasteCollectionShema.shape.recommendPlace.safeParse(recommendPlace).data;
+    },[recommendPlace]);
+
+    const isSelectedRecommandPlace = useMemo(() => {
+        return SpaceTasteCollectionShema.shape.selectedRecommandPlace.safeParse(selectedRecommandPlace).data;
+    },[selectedRecommandPlace])
 
 
-    return { isNextMyProfile, isNextSpaceInfo, isStartingPoint, isTasteCollection, isRecommendPlace }
+    return { isNextMyProfile, isNextSpaceInfo, isStartingPoint, tasteCollectionLength, isRecommendPlace, isSelectedRecommandPlace }
 }
