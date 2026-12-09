@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { io } from "socket.io-client";
 import type { Socket } from "socket.io-client"
 
-import { useParams } from "react-router-dom"
+import { useHref, useParams } from "react-router-dom"
 
 import { toPng } from "html-to-image";
 
@@ -35,7 +35,8 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
 
     const letterPaperRef = useSharedLetterStore(state => state.letterPaperRef);
 
-    const shareUrl = `${window.location.origin}/space/invitation/${roomId}`;
+    const invitationPath = useHref(`/space/invitation/${roomId}`);
+    const shareUrl = new URL(invitationPath, window.location.origin).href;
 
     function Connect(roomId : string){
         socket.current?.emit("kakao:share:subscribe",roomId, (ack: { subscribed: boolean; spaceId?: string }) => {
