@@ -3,11 +3,6 @@ name: CI
 on:
   pull_request:
     branches: [master]
-  workflow_call:
-    inputs:
-      build_for_pages:
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -15,9 +10,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -28,23 +20,6 @@ jobs:
           node-version: '24'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Read GitHub Pages base path
-        if: inputs.build_for_pages
-        id: pages
-        uses: actions/configure-pages@v5
       - name: Build
-        env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          VITE_KAKAO_SDK_URL: ${{ vars.VITE_KAKAO_SDK_URL }}
-          VITE_KAKAO_KEY: ${{ vars.VITE_KAKAO_KEY }}
-          VITE_LETTER_SHARED_SOCKET_URL: ${{ vars.VITE_LETTER_SHARED_SOCKET_URL }}
-        run: pnpm build --base "${PAGES_BASE_PATH:-/}"
-      - name: Prepare SPA fallback
-        if: inputs.build_for_pages
-        run: cp dist/index.html dist/404.html
-      - name: Upload GitHub Pages artifact
-        if: inputs.build_for_pages
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
+        run: pnpm build
 
