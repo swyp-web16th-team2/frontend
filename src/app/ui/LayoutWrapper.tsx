@@ -10,13 +10,11 @@ export const LayoutWrapper = () => {
             <KakaoMapInitializer />
             <KakaoShareInitializer/>
             
-            <div className="relative max-w-[390px] mx-auto px-[20px]">
-                <QueryProvider>
-                    <Outlet/>
-                </QueryProvider>
-            </div>
-
-            <div id="portal-root"></div>
+            <QueryProvider>
+                <Outlet/>
+            </QueryProvider>
+            
+            <div id="portal-root"/>
         </>
     )
 }

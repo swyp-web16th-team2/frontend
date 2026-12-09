@@ -12,7 +12,7 @@ export const ListTasteCollection = () => {
 
     const arr = useMemo(() => GetSuffleQuestion(fixedTaste, fixedTaste.length), []);
 
-    const { setValue, control } = useFormContext<SPACE_TASTE_COLLECTION & SPACE_INFO_ITEM>();
+    const { setValue, control } = useFormContext<FORM.SPACE_TASTE_COLLECTION & FORM.SPACE_INFO_ITEM>();
 
     const selectedTaste = useWatch({ control, name : "tasteCollections" });
 

@@ -1,6 +1,8 @@
 declare global {
-    interface API_GET_RANDOM_NICKNAME {
-        nickname : string
+    namespace API_SUCCESS {
+        interface API_GET_RANDOM_NICKNAME {
+            nickname : string
+        }   
     }
 }
 

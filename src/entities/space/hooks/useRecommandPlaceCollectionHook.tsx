@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { useParams } from "react-router-dom"
 
-import { API_GET_RECOMMAND_PLACE_COLLECTION } from "../api/api.recommand.place"
+import { API_GET_RECOMMAND_PLACE_COLLECTION } from "../api/api.get.recommand.place"
 
 export const useRecommandPlaceCollectionHook = () => {
 

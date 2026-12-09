@@ -11,7 +11,7 @@ import { BackgroundLayer } from "@/shared/ui/BacgroundLayer"
 
 export const BtnLoopSubmitSpaceInfo = () => {
 
-    // const { getValues } = useFormContext<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>();
+    // const { getValues } = useFormContext<SPACE_MY_PROFILE_ITEM & FORM.SPACE_INFO_ITEM>();
 
     const [ isComplete, SetIsComplete ] = useState(false);
 

@@ -8,13 +8,13 @@ import { useInterSectionObserver } from "@/shared/hooks/useInterSectionObserver"
 
 export const ListStartingPointSearch = () => {
 
-    const { control } = useFormContext<SPACE_STARTING_POINT_ITEM>();
+    const { control } = useFormContext<FORM.SPACE_STARTING_POINT_ITEM>();
 
-    const [inputStartingPoint] = useWatch({ control, name: ["inputStartingPoint"] as const });
+    const inputStartingPoint = useWatch({ control, name: "inputStartingPoint" });
 
     const { ref, isView } = useInterSectionObserver({threshold : 0});
 
-    const { list, isFetching, fetchNextPage, isLoading, hasNextPage } = useSearchPlaceHook(inputStartingPoint ?? "");
+    const { list, isFetching, fetchNextPage, isLoading, hasNextPage, total } = useSearchPlaceHook(inputStartingPoint ?? "");
 
     useEffect(() => {
         if(!isView) return
@@ -23,7 +23,7 @@ export const ListStartingPointSearch = () => {
         if(!hasNextPage) return
 
         fetchNextPage()
-    },[isView])
+    },[isView]);
 
     return (
         <>
@@ -37,6 +37,10 @@ export const ListStartingPointSearch = () => {
                             )
                         })
                     })
+                }
+
+                {
+                    total === 0 && <li className="mt-[70px] text-text-secondary text-center text-body">검색결과가 없습니다.</li>
                 }
 
                 <li className="h-[1px]" ref={ref}></li>

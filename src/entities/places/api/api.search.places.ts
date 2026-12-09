@@ -9,7 +9,7 @@ export async function API_GET_SEARCH_PLACE(q : string, page : number, size = 15)
 
         if(!api.ok) return 
 
-        const result = await api.json<API_GET_SEARCH_PLACE>();
+        const result = await api.json<API_SUCCESS.API_GET_SEARCH_PLACE>();
 
         return result
     }

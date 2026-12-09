@@ -4,11 +4,11 @@ import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormVal
 import { SvgCircleCheckedBrand } from "@/shared/icon/svg.circle.checked"
 
 interface STARTING_POINT_SEARCH_ITEM {
-    item : SEARCH_PLACE_ITEM
+    item : ITEM.SEARCH_PLACE
 }
 export const RecommandPlaceSearchItem = ({ item } : STARTING_POINT_SEARCH_ITEM) => {
 
-    const { setValue } = useFormContext<SPACE_TASTE_COLLECTION>();
+    const { setValue } = useFormContext<FORM.SPACE_TASTE_COLLECTION>();
 
     const { isSelectedRecommandPlace } = useSpaceFormValidataHook()
 

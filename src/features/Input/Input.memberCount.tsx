@@ -6,7 +6,7 @@ import { Label } from "@/shared/ui/Label"
 
 export const ImputMemberCount = () => {
 
-    const { control ,register, setValue } = useFormContext<SPACE_INFO_ITEM>();
+    const { control ,register, setValue } = useFormContext<FORM.SPACE_INFO_ITEM>();
 
     const currentMembers = useWatch({ control, name : "spaceExpectMembers" })
 

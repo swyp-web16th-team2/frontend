@@ -1,3 +1,6 @@
+import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
+import { Inner } from "@/shared/ui/Inner"
+
 import { LayerMyTasteSave } from "@/widgets/Layer.MyTasteSave"
 
 const MyTasteSavedPageView = () => {
@@ -5,9 +8,13 @@ const MyTasteSavedPageView = () => {
     return (
         <>
             <h1 className="sr-only">내 출발장소 및 취향 저장 완료</h1>
-            <main>
-                <LayerMyTasteSave/>
-            </main>
+            <BackgroundWrapper className="bg-bg-canvas">
+                <Inner className="bg-[#fff]">
+                    <main>
+                        <LayerMyTasteSave/>
+                    </main>
+                </Inner>
+            </BackgroundWrapper>
         </>
     )
 }

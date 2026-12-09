@@ -18,7 +18,7 @@ export const InputNicknameLayer = () => {
 
     const [ isMount, SetIsMount ] = useState(false);
 
-    const { setValue,  control, clearErrors } = useFormContext<SPACE_MY_PROFILE_ITEM>();
+    const { setValue,  control, clearErrors } = useFormContext<FORM.SPACE_MY_PROFILE_ITEM>();
 
     const inputRef = useRef<HTMLInputElement>(null);
 

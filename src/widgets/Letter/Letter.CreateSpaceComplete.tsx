@@ -3,7 +3,7 @@ import { useSharedLetterStore } from "@/entities/space/store/useSharedLetterStor
 import { LetterPaper } from "@/entities/space/ui/LetterPaper"
 import { BtnLetterShare } from "@/features/Button/Button.LetterShare";
 import { FormatPromiseSchedule } from "@/entities/space/util/formatPromiseSchedule";
-import { useSpaceInqueryHook } from "@/entities/space/(get)/hooks/useSpaceInqueryHook";
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 
 export const LetterCreateSpaceComplete = () => {
 

@@ -5,7 +5,7 @@ import { Input } from "@/shared/ui/Input";
 
 export const InputProfileImgBox = () => {
 
-    const { control, setValue } = useFormContext<SPACE_MY_PROFILE_ITEM>();
+    const { control, setValue } = useFormContext<FORM.SPACE_MY_PROFILE_ITEM>();
 
     const [ imgInfo, SetImgFile ] = useState<{src : string,alt : string} | null>(null);
 
@@ -37,10 +37,12 @@ export const InputProfileImgBox = () => {
         <>
             <div>
                 <label className={`relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border-border-default rounded-[16px] overflow-hidden cursor-pointer`} htmlFor="inputProfileImg">
-                    <span className="h-[48px]">{currentNickname?.charAt(0)}</span>
-                    {imgInfo && <img className="absolute top-0 left-0 w-full h-full object-cover" src={imgInfo.src} alt={imgInfo.alt} />}
+                    {
+                        imgInfo && <img className="absolute top-0 left-0 w-full h-full" src={imgInfo.src} alt={imgInfo.alt} />
+                    }
+                    <span>{currentNickname?.charAt(0)}</span>
                 </label>
-                <Input onChange={OnChangeInputCallback} id="inputProfileImg" type="file" hidden />
+                <Input onChange={OnChangeInputCallback} id="inputProfileImg" type="file" accept="image/*" hidden />
             </div>
         </>
     )

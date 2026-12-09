@@ -5,11 +5,11 @@ const DB_NAME = String(import.meta.env.VITE_INDEXED_DB_NAME);
 const VERSION = Number(import.meta.env.VITE_INDEXED_DB_VERSION);
 const STORE_NAME = String(import.meta.env.VITE_INDEXED_DB_STORE_NAME);
 
-type SpaceMeeting = SPACE_ITEM["meeting"];
+type SpaceMeeting = ITEM.SPACE_INFO["meeting"];
 
 type SpaceHistoryRecord = {
-    spaceId: SPACE_ITEM["spaceId"];
-    profile: SPACE_ITEM["profile"];
+    spaceId: ITEM.SPACE_INFO["spaceId"];
+    profile: ITEM.SPACE_INFO["profile"];
     metting?: SpaceMeeting | SpaceMeeting[];
     meeting?: SpaceMeeting;
     createdAt: string;
@@ -41,7 +41,7 @@ export const useIndexedDBHook = () => {
         return latest ? { ...latest, metting: GetMeetings(latest) } : null;
     }
 
-    const AddSpaceHistory = useCallback(async (item : SPACE_ITEM) => {
+    const AddSpaceHistory = useCallback(async (item : ITEM.SPACE_INFO) => {
 
         if(!item) return console.log("item undefined",item);
 

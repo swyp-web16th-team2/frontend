@@ -7,7 +7,7 @@ import { OnValueLimit } from "@/shared/util/onValueLimit"
 
 export const InputSpaceName = () => {
 
-    const { register, resetField, control, formState : { errors } } = useFormContext<SPACE_CREATE_ITEM>();
+    const { register, resetField, control, formState : { errors } } = useFormContext<FORM.SPACE_CREATE_ITEM>();
 
     const currentValue = useWatch({ control, name : "spaceName" });
 

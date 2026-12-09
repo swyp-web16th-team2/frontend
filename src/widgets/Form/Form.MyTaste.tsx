@@ -11,13 +11,13 @@ import { CarouselSlide, SlideItem } from "@/shared/ui/CarouselSlide";
 
 import { ChapterMyStartingPoint } from "./chapter/Chapter.MyStartingPoint";
 import { ChapterMyTaste } from "./chapter/Chapter.MyTaste";
-import { BtnSubmitStartingPoint } from "@/features/Button/Button.SubmitMyStartingPoint";
-import { BtnSubmitMyTaste } from "@/features/Button/Button.SubmitMyTaste";
+import { BtnSubmitStartingPoint } from "@/features/Button/submit/Button.SubmitMyStartingPoint";
+import { BtnSubmitMyTaste } from "@/features/Button/submit/Button.SubmitMyTaste";
 
 export const FormSpaceMyTaste = () => {
 
 
-    const method = useForm<SPACE_INFO_ITEM & SPACE_TASTE_COLLECTION & SPACE_STARTING_POINT_ITEM>({
+    const method = useForm<FORM.SPACE_INFO_ITEM & FORM.SPACE_TASTE_COLLECTION & FORM.SPACE_STARTING_POINT_ITEM>({
         defaultValues : {
             startingPoint : undefined,
             tasteCollections : [],
@@ -55,7 +55,7 @@ export const FormSpaceMyTaste = () => {
                     { currentIdx === 3 && <BtnSubmitMyTaste/> }
                 </div>
             </form>
-            <div id="portal-snackbar"></div>
+            {/* <div id="portal-snackbar"></div> */}
         </FormProvider>
     )
 }

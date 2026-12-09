@@ -6,7 +6,7 @@ import { BtnClearRecommendReplace } from "@/features/Button/Button.ClearRecommen
 
 import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
 import { SnackBar } from "@/shared/ui/SnackBar";
-import { useSpaceInqueryHook } from "@/entities/space/(get)/hooks/useSpaceInqueryHook";
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 import { ListRecommandPlaceSearch } from "@/features/List/List.RecommandPlaceSearch";
 import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormValidataHook";
 

@@ -9,7 +9,7 @@ export async function API_GET_PROFILE() {
 
         if(!api.ok) return null
 
-        const result = await api.json<PROFILE_ITEM>();
+        const result = await api.json<API_SUCCESS.API_GET_PROFILE>();
 
         return result
     }

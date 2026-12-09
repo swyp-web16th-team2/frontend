@@ -13,12 +13,18 @@ import CreateSpaceFormPageView from '@/pages/CreateSpaceFormPageView'
 // import SpaceVotingPageView from '@/pages/SpaceVotingPageView'
 import CreateSpaceCompletePageView from '@/pages/CreateSpaceCompletePageView'
 import MyTasteSpaceFormPageView from '@/pages/MyTasteSpaceFormPageView'
-// import SpaceInvitationPageView from '@/pages/SpaceInvitationPageView'
-// import SpaceInvitationFormPageView from '@/pages/SpaceInvitationFormPageView'
+import SpaceInvitationPageView from '@/pages/Invitation/SpaceInvitationPageView'
+import SpaceInvitationFormProfilePageView from '@/pages/Invitation/SpaceInvitationFormProfilePageView'
 // import LoopCreateSpaceFormPageView from '@/pages/LoopCreateSpaceFormPageView'
 // import LoopMyTasteSpaceFormPageView from '@/pages/LoopMyTasteSpaceFormPageView'
 import MyTasteSavedPageView from '@/pages/MyTasteSavedPageView'
-import SpaceVotingWatingPageView from '@/pages/SpaceVotingWatingPageView'
+import SpaceVotingWatingPageView from '@/pages/Voting/SpaceVotingWatingPageView'
+import SelectedProfilePageView from '@/pages/SelectedProfilePageView'
+import { LoaderRandomNickname } from './loader/loader.random.nickname'
+import SpaceInvitationFormMytastePageView from '@/pages/Invitation/SpaceInvitationFormMytastePageView'
+import { LoaderSpaceProfiles } from './loader/loader.space.profiles'
+import { LoaderSpaceTastesCollection } from './loader/loader.space.tastes.collection'
+import ErrorPageView from '@/pages/ErrorPageView'
 // import SpaceVotingEntrancePageView from '@/pages/SpaceVotingEntrancePageView'
 // import SpaceVotingProgressPageView from '@/pages/SpaceVotingProgressPageView'
 // import SpaceVotingCompletePageView from '@/pages/SpaceVotingCompletePageView'
@@ -49,6 +55,7 @@ const App = () => {
                                     /** 닉네임, 모임명 입력 */
                                     {
                                         index : true,
+                                        loader : async () =>  LoaderRandomNickname(),
                                         element : <CreateSpaceFormPageView/>, 
                                     },
                                     {
@@ -147,33 +154,59 @@ const App = () => {
                                 loader : async ({params}) => {
                                     await Promise.all([
                                         LoaderSpaceInfo(params.roomId as string),
-                                        LoaderMyProfile(params.roomId as string)
+                                        // LoaderMyProfile(params.roomId as string),
+                                        LoaderSpaceProfiles(params.roomId as string)
                                     ])
                                 },
                                 children : [
                                     {
-                                        index : true,
+                                        path : "wating",
+                                        loader : ({params}) => LoaderSpaceTastesCollection(params.roomId as string),
                                         element : <SpaceVotingWatingPageView/>
                                     }
                                 ]
-                            }
-                            // /** 모임 초대장 관련 */
-                            // {
-                            //     path : "invitation/:roomId",
-                            //     // loader : async ({ params }) => LoaderSpaceInfo(params.roomId as string),
-                            //     children : [
-                            //         /** 초대장 페이지 */
-                            //         {
-                            //             index : true,
-                            //             element : <SpaceInvitationPageView/>,
-                            //         },
-                            //         /** 초대 받은 유저가 프로필 정보 및 취향 입력하는 form 페이지 */
-                            //         {
-                            //             path : "myinfo",
-                            //             element : <SpaceInvitationFormPageView/>,
-                            //         }
-                            //     ]
-                            // },
+                            },
+                            /** 모임 초대장 관련 */
+                            {
+                                path : "invitation/:roomId",
+                                loader : async ({params}) => LoaderSpaceInfo(params.roomId as string),
+                                children : [
+                                    /** 초대장 페이지 */
+                                    {
+                                        index : true,
+                                        element : <SpaceInvitationPageView/>,
+                                    },
+                                    {
+                                        path : "profiles",
+                                        element : <SelectedProfilePageView/>
+                                    },
+                                    /** 초대 받은 유저가 프로필 정보 및 취향 입력하는 form 페이지 */
+                                    {
+                                        path : "form",
+                                        children : [
+                                            {
+                                                path : "profile",
+                                                loader : async () =>  LoaderRandomNickname(),
+                                                element : <SpaceInvitationFormProfilePageView/>,
+                                            },
+                                            {
+                                                path : "mytaste",
+                                                loader : async ({params}) => LoaderMyProfile(params.roomId as string),
+                                                children : [
+                                                    {
+                                                        index : true,
+                                                        element : <SpaceInvitationFormMytastePageView/>,
+                                                    },
+                                                    {
+                                                        path : "saved",
+                                                        element : <MyTasteSavedPageView/>
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
                             // /** 투표 관련 */
                             // {
                             //     path : "voting/:roomId/:userId",
@@ -229,17 +262,8 @@ const App = () => {
                     },
                     /** 에러 페이지 */
                     {
-                       path : "error",
-                       children : [
-                            {
-                                path : "room",
-                                element : <>모임 방 없음</>
-                            },
-                            {
-                                path : "profile",
-                                element : <>프로필 정보 없음</>
-                            },
-                       ] 
+                       path : "*",
+                       element : <ErrorPageView/>
                     }
                 ]
             }

@@ -4,7 +4,7 @@ import { useFormContext } from "react-hook-form"
 
 export const BtnClearRecommendReplace = () => {
 
-    const { setValue } = useFormContext<SPACE_TASTE_COLLECTION>();
+    const { setValue } = useFormContext<FORM.SPACE_TASTE_COLLECTION>();
 
     function OnClickClearRecommendReplaceCallback() {
         setValue("recommendPlace", undefined);

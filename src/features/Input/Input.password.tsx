@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useFormContext } from "react-hook-form";
+import { useFormContext, useFormState } from "react-hook-form";
 
 import { SvgPasswordHide } from "@/shared/icon/svg.password.hide";
 import { SvgPasswordShow } from "@/shared/icon/svg.password.show";
@@ -8,9 +8,12 @@ import { Input } from "@/shared/ui/Input";
 import { Label } from "@/shared/ui/Label";
 import { InputText } from "@/shared/ui/InputText";
 
+
 export const InputPassword = () => {
 
-    const { register, formState : { errors } } = useFormContext<SPACE_MY_PROFILE_ITEM>();
+    const { control, register} = useFormContext<FORM.SPACE_MY_PROFILE_ITEM>();
+
+    const { errors } = useFormState({control, name : "myPassword"});
 
     const { ref : passwordRef, onChange : onPasswordChange, ...passwordField } = register("myPassword");
 
@@ -23,6 +26,8 @@ export const InputPassword = () => {
         SetIsVisible(!isVisible);
         inputRef.current?.focus();
     }
+
+    console.log(errors, "##")
 
     return (
         <>

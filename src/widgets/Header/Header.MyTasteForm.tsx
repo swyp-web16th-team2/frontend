@@ -2,7 +2,7 @@ import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginati
 
 import { BtnSpaceFormHeaderShare } from "@/features/Button/Button.SpaceFormHeaderShare";
 import { Pagination } from "@/shared/ui/Pagination";
-import { BtnBackChapterFormMytaste } from "@/features/Button/Button.FormBackChapter";
+import { BtnBackChapterFormMytaste } from "@/features/Button/backChapter/Button.FormBackChapter";
 
 export const HeaderMyTasteForm = () => {
 

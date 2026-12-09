@@ -17,11 +17,10 @@ interface ALERT {
     cancelBtnText? : string,
 
     /** submit 버튼 텍스트 */
-    submitBtnText? : string,
+    submitBtnText? : string | React.ReactElement,
 }
 
 export const Alert = ({ title, contents, cancelBtnText, submitBtnText, cancenCallback, submitCallback } : ALERT) => {
-    
     return (
         <div className="fixed top-0 left-0 flex justify-center items-center w-full h-full z-55">
             <article className="w-[350px] p-[24px] bg-bg-surface rounded-[20px]">

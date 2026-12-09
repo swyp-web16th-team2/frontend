@@ -130,5 +130,5 @@ body.brand50 {
 
 body.brand50-bg {
     background-color: var(--color-brand50);
-    background-image: url("/background-fire.png");
+    background-image: url("../../assets/background-fire.png");
 }

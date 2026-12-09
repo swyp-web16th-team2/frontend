@@ -1,24 +1,27 @@
-// import { useParams } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
+
+import { Button } from "@/shared/ui/Button"
 
 import { LetterPaper } from "@/entities/space/ui/LetterPaper"
-import { ButtonSpaceInvitation } from "@/features/Button/Button.SpaceInvitation"
 
 import { FormatPromiseSchedule } from "@/entities/space/util/formatPromiseSchedule"
-// import { useSpaceHook } from "@/entities/space/hooks/useSpaceHook"
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook"
 
 export const LetterInvitation = () => {
 
-    // const { spaceInfo } = useSpaceHook();
+    const { roomId } = useParams();
+
+    const { spaceInquery } = useSpaceInqueryHook();
 
     return (
         <LetterPaper
             title="초대장을 받았어요"
             subText={`초대장을 확인하고 함께하고 싶다면\n아래 버튼을 눌러 모임에 참여해 보세요!`}
-            spaceHost={"돼지꿀꿀모여라"} 
-            spaceName={"먹짱등짱"}
-            spacePromiseSchedule={FormatPromiseSchedule(new Date().toISOString())}
+            spaceHost={spaceInquery?.hostNickname??""} 
+            spaceName={spaceInquery?.meeting.name??""}
+            spacePromiseSchedule={FormatPromiseSchedule(spaceInquery?.meeting.scheduledAt??"")}
         >
-            <ButtonSpaceInvitation/>
+            <Button as={Link} to={`/space/invitation/${roomId}/profiles`} className="relative w-full bg-brand600 text-white">이 모임에 함께 할래요!</Button>
         </LetterPaper>
     )
 }

@@ -1,7 +1,7 @@
 import { useLayoutEffect } from "react";
 
 import { CarouselVotingProgress } from "@/features/Carousel/VotingProgress";
-import { ButtonSubmitVoting } from "@/features/Button/Button.SubmitVoting";
+import { ButtonSubmitVoting } from "@/features/Button/submit/Button.SubmitVoting";
 import { useVotingProgressStore } from "@/entities/space/store/useVotingProgressStore";
 
 export const VotingProgress = () => {

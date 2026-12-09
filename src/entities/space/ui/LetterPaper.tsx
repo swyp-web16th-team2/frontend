@@ -13,10 +13,10 @@ interface LETTER_PAPER extends INHERIT {
     spaceHost : string,
     
     /** 모임 이름 */
-    spaceName : SPACE_INFO_ITEM["spaceName"],
+    spaceName : FORM.SPACE_INFO_ITEM["spaceName"],
 
     /** 약속 일정 */
-    spacePromiseSchedule : SPACE_INFO_ITEM["spacePromiseSchedule"],
+    spacePromiseSchedule : FORM.SPACE_INFO_ITEM["spacePromiseSchedule"],
 
 }
 
@@ -60,7 +60,7 @@ export const LetterPaper = ({ ref, title, subText, spaceHost, spaceName, spacePr
                         </div>
                 
                         <div className="absolute bottom-[20px] left-1/2 -translate-x-1/2 w-[calc(100%-40px)]">
-                            <div id="portal-snackbar"></div>
+                            {/* <div id="portal-snackbar"></div> */}
                             {children}
                         </div>
                     </div>

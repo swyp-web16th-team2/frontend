@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query"
 import { useMemo } from "react"
-import { API_GET_RECOMMAND_PLACE_AROUND } from "../api/api.recommand.place.around"
+import { API_GET_RECOMMAND_PLACE_AROUND } from "../api/api.get.recommand.place.around"
 
 export const useRecommandPlaceAroundHook = (place : string, type : string) => {
 

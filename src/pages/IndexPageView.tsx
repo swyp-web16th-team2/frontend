@@ -1,21 +1,27 @@
-// import { FooterIndexPage } from "../widgets/Index/Footer.IndexPage"
-import { FooterIndexPage2 } from "../widgets/Index/Footer.IndexPage2"
-import { HeaderIndexPage } from "../widgets/Index/Header.IndexPage"
+import brandImg from "@/assets/character-fire.png"
+
+import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
+import { Inner } from "@/shared/ui/Inner"
+
+import { FooterIndexPage } from "../widgets/Index/Footer.IndexPage"
 
 const IndexPageView = () => {
 
     return (
-        <>
-            <h1 className="sr-only">index page view</h1>
-            <div className="flex flex-col">
-                <HeaderIndexPage/>
-                
-                <main className="h-[calc(100dvh-116px)]">
-                </main>
-                {/* <FooterIndexPage/> */}
-                <FooterIndexPage2/>
-            </div>
-        </>
+        <BackgroundWrapper className="bg-bg-canvas">
+            <Inner className="bg-[#fff]">
+                <>
+                    <main className="flex flex-col justify-center items-center h-[calc(100dvh-117px)]">
+                        <img className="w-[160px] h-[120px]" src={brandImg} alt="브랜드 아이콘" />
+                        <h1 className="mt-[32px] text-center text-title-b">
+                            멤버들의 취향을 모아 <br/>
+                            만남을 이어주는, 모잇
+                        </h1>
+                    </main>
+                    <FooterIndexPage/>
+                </>
+            </Inner>
+        </BackgroundWrapper>
     )
 }
 

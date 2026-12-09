@@ -7,19 +7,19 @@ import { SpaceInfoShema, SpaceMyProfileShema, SpaceStartingPointSchema, SpaceTas
 /** 모임 form 검증 훅 */
 export const useSpaceFormValidataHook = () => {
 
-    const [ myNickname, myPassword ] = useWatch<SPACE_MY_PROFILE_ITEM>({
+    const [ myNickname, myPassword ] = useWatch<FORM.SPACE_MY_PROFILE_ITEM>({
         name : ["myNickname", "myPassword"]
     });
 
-    const [ spaceName, spacePromiseSchedule, spaceExpectMembers ] = useWatch<SPACE_INFO_ITEM>({
+    const [ spaceName, spacePromiseSchedule, spaceExpectMembers ] = useWatch<FORM.SPACE_INFO_ITEM>({
         name : ["spaceName", "spacePromiseSchedule", "spaceExpectMembers"]
     });
 
-    const startingPoint = useWatch<SPACE_STARTING_POINT_ITEM>({
+    const startingPoint = useWatch<FORM.SPACE_STARTING_POINT_ITEM>({
         name : "startingPoint"
     });
 
-    const [ tasteCollections, recommendPlace, selectedRecommandPlace ] = useWatch<SPACE_TASTE_COLLECTION>({
+    const [ tasteCollections, recommendPlace, selectedRecommandPlace ] = useWatch<FORM.SPACE_TASTE_COLLECTION>({
         name : ["tasteCollections", "recommendPlace", "selectedRecommandPlace"]
     });
 

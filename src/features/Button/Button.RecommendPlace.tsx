@@ -17,7 +17,7 @@ export const BtnRecommendPlace = ({ children } : LAYOUT_CHILD) => {
 
     const { isSelectedRecommandPlace } = useSpaceFormValidataHook();
 
-    const { control, setValue } = useFormContext<SPACE_INFO_ITEM & SPACE_TASTE_COLLECTION>();
+    const { control, setValue } = useFormContext<FORM.SPACE_INFO_ITEM & FORM.SPACE_TASTE_COLLECTION>();
 
     const [ spaceName, inputRecommendPlace ] = useWatch({
         control,

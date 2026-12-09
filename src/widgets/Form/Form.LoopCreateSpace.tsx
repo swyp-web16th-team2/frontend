@@ -12,7 +12,7 @@ export const FormLoopCreateSpace = () => {
 
     // const { me } = useMeHook();
 
-    const method = useForm<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>({
+    const method = useForm<FORM.SPACE_MY_PROFILE_ITEM & FORM.SPACE_INFO_ITEM>({
         defaultValues : {
             myNickname : "s",
             myPassword : "",

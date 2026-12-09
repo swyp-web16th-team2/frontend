@@ -20,9 +20,12 @@ const scheduleFormatter = new Intl.DateTimeFormat("ko-KR", {
 });
 
 export const InputPromiseSchedule = () => {
-    const { control, resetField, clearErrors } = useFormContext<SPACE_CREATE_ITEM>();
+    const { control, resetField, clearErrors } = useFormContext<FORM.SPACE_CREATE_ITEM>();
+
     const { field, fieldState: { error } } = useController({ control, name: "spacePromiseSchedule" });
+    
     const datePickerRef = useRef<DatePicker>(null);
+    const scheduleInputRef = useRef<HTMLInputElement>(null);
     const selected = field.value ? new Date(field.value) : null;
     const scheduleText = selected ? scheduleFormatter.format(selected) : "";
 
@@ -41,9 +44,12 @@ export const InputPromiseSchedule = () => {
             <div className="relative">
                 <TextField
                     id="promise-schedule"
-                    ref={field.ref}
+                    ref={element => {
+                        scheduleInputRef.current = element;
+                        field.ref(element);
+                    }}
                     readOnly
-                    aria-invalid={Boolean(error)}
+                    inputMode="none"
                     value={scheduleText}
                     cancelButtonCallback={() => resetField(field.name)}
                     className={`${error ? "border-border-error!" : ""} caret-transparent focus:border-border-default`}
@@ -61,8 +67,13 @@ export const InputPromiseSchedule = () => {
                     ref={datePickerRef}
                     wrapperClassName="absolute inset-0 pointer-events-none opacity-0"
                     tabIndex={-1}
-                    customInput={<input aria-hidden="true" inputMode="none" />}
+                    customInput={<input inert inputMode="none" />}
                     preventOpenOnFocus
+                    onCalendarClose={() => {
+                        if (document.activeElement === document.body) {
+                            scheduleInputRef.current?.focus();
+                        }
+                    }}
                     portalId="promise-schedule-picker"
                     popperModifiers={[shift({ padding: 12 })]}
                     selected={selected}

@@ -9,15 +9,15 @@ import { CarouselSlide, SlideItem } from "@/shared/ui/CarouselSlide";
 
 import { ChapterMyProfile } from "./chapter/Chapter.MyProfile";
 import { ChapterSpaceInfo } from "./chapter/Chapter.SpaceInfo";
-import { BtnSubmitMyProfile } from "@/features/Button/Button.SubmitMyProfile";
-import { BtnSubmitSpaceInfo } from "@/features/Button/Button.SubmitSpaceInfo";
+import { BtnSubmitMyProfile } from "@/features/Button/submit/Button.SubmitMyProfile";
+import { BtnSubmitSpaceInfo } from "@/features/Button/submit/Button.SubmitSpaceInfo";
 import { useRandomNicknameHook } from "@/entities/nicknames/hooks/useRandomNicknameHook";
 
 export const FormCreateSpace = () => {
 
     const { nickname } = useRandomNicknameHook();
 
-    const method = useForm<SPACE_MY_PROFILE_ITEM & SPACE_INFO_ITEM>({
+    const method = useForm<FORM.SPACE_MY_PROFILE_ITEM & FORM.SPACE_INFO_ITEM>({
         defaultValues : {
             myNickname : nickname??"",
             myPassword : "",

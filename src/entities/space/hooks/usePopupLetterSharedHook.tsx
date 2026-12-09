@@ -15,7 +15,7 @@ import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 import { Portal } from "@/shared/ui/Portal";
 import { SnackBar } from "@/shared/ui/SnackBar";
 import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
-import { useSpaceInqueryHook } from "../(get)/hooks/useSpaceInqueryHook";
+import { useSpaceInqueryHook } from "./useSpaceInqueryHook";
 
 interface USE_POPUP_LETTER_SHARED_HOOK {
     popupHideCallback : () => void
@@ -35,10 +35,14 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
 
     const letterPaperRef = useSharedLetterStore(state => state.letterPaperRef);
 
-    const shareUrl = `${window.location.origin}/frontend/space/invitation/${roomId}`;
+    const shareUrl = `${window.location.origin}/space/invitation/${roomId}`;
 
     function Connect(roomId : string){
-        socket.current?.emit("kakao:share:subscribe",roomId)
+        socket.current?.emit("kakao:share:subscribe",roomId, (ack: { subscribed: boolean; spaceId?: string }) => {
+            if (!ack?.subscribed) {
+                console.warn('kakao:share:subscribe 실패:', roomId);
+            }
+        })
     }
 
     const Disconnect = useCallback(() => {
@@ -124,44 +128,46 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
         popupHideCallback();
     }
 
-    const popupElement = (
-        <>
-            <BackgroundLayer onClick={OnClickLayerCallback}>
-                <article className="w-[300px] p-[40px_20px] text-center bg-bg-surface rounded-[20px]">
-                    <h2 className="text-text-primary text-sub-title">
-                        함께할 멤버에게 <br />
-                        초대장을 보내볼까요?
-                    </h2>
-                    <p className="text-text-secondary text-label mt-[8px]">
-                        링크를 받은 멤버는 초대장을 확인하고 <br/>
-                        모임에 참여할 수 있어요!
-                    </p>
-                    <div className="flex justify-center gap-[32px] mt-[32px] [&>button]:flex [&>button]:flex-col [&>button]:items-center [&>button>span]:mt-[16px]">
-                        <button type="button" onClick={OnClickKakaoShareCallback}>
-                            <SvgKakaoLogo/>
-                            <span className="text-text-secondary text-body">카카오톡</span>
-                        </button>
-                        <button onClick={OnClickUrlCopyCallback} type="button">
-                            <SvgUrlCopy/>
-                            <span className="text-text-secondary text-body">URL 복사</span>
-                        </button>
-                    </div>
-                </article>
-            </BackgroundLayer>
-            {
-                sharedSuccessText && 
-                <Portal portalId="portal-snackbar">
-                    <SnackBar className="absolute bottom-[64px]" icon={<SvgCircleCheckedBrandDefault/>} contents={sharedSuccessText}/>
-                </Portal>
-            }
-        </>
-    );
+    const PopupElement = () => {
+        return (
+                <>
+                    <BackgroundLayer onClick={OnClickLayerCallback}>
+                        <article className="w-[300px] p-[40px_20px] text-center bg-bg-surface rounded-[20px]">
+                            <h2 className="text-text-primary text-sub-title">
+                                함께할 멤버에게 <br />
+                                초대장을 보내볼까요?
+                            </h2>
+                            <p className="text-text-secondary text-label mt-[8px]">
+                                링크를 받은 멤버는 초대장을 확인하고 <br/>
+                                모임에 참여할 수 있어요!
+                            </p>
+                            <div className="flex justify-center gap-[32px] mt-[32px] [&>button]:flex [&>button]:flex-col [&>button]:items-center [&>button>span]:mt-[16px]">
+                                <button type="button" onClick={OnClickKakaoShareCallback}>
+                                    <SvgKakaoLogo/>
+                                    <span className="text-text-secondary text-body">카카오톡</span>
+                                </button>
+                                <button onClick={OnClickUrlCopyCallback} type="button">
+                                    <SvgUrlCopy/>
+                                    <span className="text-text-secondary text-body">URL 복사</span>
+                                </button>
+                            </div>
+                        </article>
+                    </BackgroundLayer>
+                    {/* {
+                        sharedSuccessText && 
+                        <Portal portalId="portal-snackbar">
+                            <SnackBar className="absolute bottom-[64px]" icon={<SvgCircleCheckedBrandDefault/>} contents={sharedSuccessText}/>
+                        </Portal>
+                    } */}
+                </>
+            )
+    };
 
     const SnackbarElement = ({ className = "absolute bottom-[64px]" } : { className? : string }) => {
 
         if(!sharedSuccessText) return <></>
 
-        return <Portal portalId={"portal-snackbar"}>
+        return <Portal portalId="portal-snackbar">
             <SnackBar className={className} icon={<SvgCircleCheckedBrandDefault/>} contents={sharedSuccessText}/>
         </Portal>
     }
@@ -171,30 +177,32 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
         if(socket.current) return
 
         socket.current = io(import.meta.env.VITE_LETTER_SHARED_SOCKET_URL, {
-            transports : ["websocket"]
+            path : "/socket.io",
+            transports : ["websocket", "polling"],
+             withCredentials: true,
         });
 
-        socket.current?.on("connect",() => {
+        // socket.current?.on("connect",() => {
+        // });
 
-            socket.current?.on("connect_error", (err) => {
-                console.log("connect_error due to", err);
-            });
+        socket.current?.on("connect_error", (err) => {
+            console.log("connect_error due to", err);
+        });
 
-            socket.current?.on("kakao:share:success", data => {
-                popupHideCallback();
-                successCallback();
-                SetSharedSuccessText("초대장을 공유했어요!");
+        socket.current?.on("kakao:share:success", data => {
+            popupHideCallback();
+            successCallback();
+            SetSharedSuccessText("초대장을 공유했어요!");
 
-                const timer = setTimeout(() => {
-                    SetSharedSuccessText("");
-                    clearTimeout(timer);
-                }, 2000);
+            const timer = setTimeout(() => {
+                SetSharedSuccessText("");
+                clearTimeout(timer);
+            }, 2000);
 
-                console.log("카카오톡 공유 완료", data);
-            });
+            console.log("카카오톡 공유 완료", data);
         });
 
     },[]);
 
-    return { popupElement, Connect, Disconnect, OnClickKakaoShareCallback, SnackbarElement }
+    return { PopupElement, Connect, Disconnect, OnClickKakaoShareCallback, SnackbarElement }
 }

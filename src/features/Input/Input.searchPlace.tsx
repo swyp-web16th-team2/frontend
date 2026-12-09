@@ -7,7 +7,7 @@ import { SearchBar } from "@/shared/components/SearchBar"
 
 export const InputSearchMyPlace = () => {
     
-    const { control, setValue } = useFormContext<SPACE_STARTING_POINT_ITEM>();
+    const { control, setValue } = useFormContext<FORM.SPACE_STARTING_POINT_ITEM>();
 
     const inputStartingPoint = useWatch({ control, name: "inputStartingPoint" });
 

@@ -1,0 +1,81 @@
+import { HTTPError } from "ky"
+
+import { useParams } from "react-router-dom"
+
+import { API_POST_SPACE_LOGIN } from "@/entities/space/api/api.post.space.login"
+import { Button } from "@/shared/ui/Button"
+import { useFormContext, useFormState } from "react-hook-form"
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook"
+import { useNavigateHook } from "@/shared/hooks/useNavigateHook"
+import { useState } from "react"
+import { SnackBar } from "@/shared/ui/SnackBar"
+import { SvgInfoEmpty } from "@/shared/icon/svg.info"
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner"
+
+interface BUTTON_SUBMIT_LOGIN {
+    profileId : string
+}
+
+export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
+
+    const { roomId } = useParams();
+
+    const [ errorText, SetErrorText ] = useState("");
+
+    const { handleSubmit, setError, control } = useFormContext<{myPassword : string}>();
+
+    const { isSubmitting } = useFormState({control})
+
+    const { spaceInquery } = useSpaceInqueryHook();
+
+    const { navigation } = useNavigateHook();
+
+    async function OnClickLoginCallback({ myPassword } : { myPassword : string }) {
+        try {
+            const data = { 
+                profileId,
+                pin : myPassword
+            }
+
+            const result = await API_POST_SPACE_LOGIN(roomId as string, data);
+
+            if(spaceInquery?.meeting.isVotingCompleted) {
+
+            }
+            else {
+
+                if(Object.values(result.meeting.myInput).every(el => el)) {
+                    navigation(`/space/voting/${spaceInquery?.spaceId}/${spaceInquery?.meeting.isVotingCompleted ? "" : "wating"}`)
+                }
+                else {
+                    navigation(`/space/invitation/${roomId}/form/mytaste`)
+                }
+            }
+
+        }
+        catch(err) {
+            if(err instanceof HTTPError)  {
+                if(err.data.code === "INVALID_PIN") {
+                    setError("myPassword", {message : "비밀번호를 다시 입력해 주세요."});
+                    SetErrorText("비밀번호가 일치하지 않습니다.");
+                    const timer = setTimeout(() => {
+                        SetErrorText("");
+                        clearTimeout(timer);
+                    },2000)
+                }
+            }
+        }
+    }
+
+    return (
+        <>
+        {
+            errorText && <SnackBar icon={<SvgInfoEmpty/>} className="absolute top-[-60px]" contents={errorText} /> 
+        }
+            <Button onClick={handleSubmit(OnClickLoginCallback)} type="button" className="relative w-full text-text-on-brand bg-brand600">
+                {isSubmitting ? <LoadingSpinner className="size-[20px]"/> : "다음"}
+                
+            </Button>
+        </>
+    )
+}

@@ -1,4 +1,4 @@
-import { API_GET_RECOMMAND_PLACE_COLLECTION } from "@/entities/space/api/api.recommand.place";
+import { API_GET_RECOMMAND_PLACE_COLLECTION } from "@/entities/space/api/api.get.recommand.place";
 import { queryclient } from "../provider/QueryProvider";
 
 export async function LoaderRecommandPlaceCollection(roomId : string) {

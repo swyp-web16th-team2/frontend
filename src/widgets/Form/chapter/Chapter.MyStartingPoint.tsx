@@ -1,7 +1,7 @@
 import { InputSearchMyPlace } from "@/features/Input/Input.searchPlace";
 import { ListStartingPointSearch } from "@/features/List/List.StartingPointSearch";
 
-import { useSpaceInqueryHook } from "@/entities/space/(get)/hooks/useSpaceInqueryHook";
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 
 export const ChapterMyStartingPoint = () => {
 

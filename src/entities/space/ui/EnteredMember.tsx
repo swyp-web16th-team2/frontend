@@ -9,9 +9,9 @@ interface ENTERED_MEMBER {
 export const EnteredMember = ({ profileImg, isLeader, isMy, nickname, startingPoint } : ENTERED_MEMBER) => {
     return (
         <li className="flex items-center gap-[12px]">
-            <div className="flex justify-center items-center size-[56px] text-text-secondary text-title-b bg-gray50 border border-border-default rounded-[8px]">
+            <div className="flex justify-center items-center size-[56px] text-text-secondary text-title-b bg-gray50 border border-border-default rounded-[8px] overflow-hidden">
                 {
-                    profileImg ? <>이미지</> : nickname[0]
+                    profileImg ? <img className="w-full h-full" src={profileImg} alt={`${nickname} 프로필 이미지`}/> : nickname[0]
                 }
             </div>
             <dl>

@@ -19,7 +19,7 @@ export const BtnLetterShare = () => {
 
     const nextUrl = `${roomId}/mytaste`;
 
-    const { popupElement, Connect, Disconnect, OnClickKakaoShareCallback, SnackbarElement } = usePopupLetterSharedHook({
+    const { PopupElement, Connect, Disconnect, OnClickKakaoShareCallback, SnackbarElement } = usePopupLetterSharedHook({
         successCallback : () => SetIsShared(true),
         popupHideCallback : () => SetIsPopup(false),
     });
@@ -44,8 +44,8 @@ export const BtnLetterShare = () => {
                 :
                 <Button onClick={OnClickShareCallback} type="button" className="relative w-full bg-brand600 text-white">초대장 공유하기</Button>
             }
-            {isPopup && popupElement}
-            <SnackbarElement/>
+            {isPopup && <PopupElement/>}
+            <SnackbarElement className="absolute bottom-[90px] z-5"/>
         </>
     )
 }

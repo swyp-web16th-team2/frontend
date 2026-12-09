@@ -9,9 +9,7 @@ import { FormatPromiseSchedule } from "@/entities/space/util/formatPromiseSchedu
 
 import { SvgShared } from "@/shared/icon/svg.shared"
 import { LetterPaper } from "@/entities/space/ui/LetterPaper";
-import { useSpaceInqueryHook } from "@/entities/space/(get)/hooks/useSpaceInqueryHook";
-// import { useSpaceHook } from "@/entities/space/hooks/useSpaceHook";
-// import { useProfileHook } from "@/entities/profile/hooks/useProfileHook";
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 
 export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_COMPONENT) => {
 
@@ -25,11 +23,7 @@ export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_C
 
     const { spaceInquery } = useSpaceInqueryHook();
 
-    // const { spaceInfo } = useSpaceHook();
-
-    // const { profile } = useProfileHook();
-
-    const { popupElement, Connect, Disconnect, SnackbarElement } = usePopupLetterSharedHook({
+    const { PopupElement, Connect, Disconnect, SnackbarElement } = usePopupLetterSharedHook({
         popupHideCallback : () => SetIsPopup(false),
         successCallback : () => SetIsPopup(false),
         captureLetterPaper: async capture => {
@@ -55,7 +49,7 @@ export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_C
             <button onClick={() => SetIsPopup(true)} className={twMerge("", className??"")}>
                 <SvgShared/>
             </button>
-            {isPopup && popupElement}
+            {isPopup && <PopupElement/>}
             <SnackbarElement />
             {isCapturing && (
                 <div className="pointer-events-none opacity-0" aria-hidden="true">

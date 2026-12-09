@@ -1,5 +1,5 @@
 import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginationStore"
-import { BtnBackChapterFormMytaste } from "@/features/Button/Button.FormBackChapter";
+import { BtnBackChapterFormMytaste } from "@/features/Button/backChapter/Button.FormBackChapter";
 import { Pagination } from "@/shared/ui/Pagination";
 
 export const HeaderLoopCreateSpaceForm = () => {

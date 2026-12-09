@@ -9,13 +9,13 @@ import { RecommandPlaceSearchItem } from "./components/SearchItem";
 
 export const ListRecommandPlaceSearch = () => {
 
-    const { control } = useFormContext<SPACE_STARTING_POINT_ITEM & SPACE_TASTE_COLLECTION>();
+    const { control } = useFormContext<FORM.SPACE_STARTING_POINT_ITEM & FORM.SPACE_TASTE_COLLECTION>();
 
     const [inputRecommendPlace] = useWatch({ control, name: ["inputRecommendPlace"] as const });
 
     const { ref, isView } = useInterSectionObserver({threshold : 0});
 
-    const { list, isFetching, fetchNextPage, isLoading, hasNextPage } = useSearchPlaceHook(inputRecommendPlace??"");
+    const { list, isFetching, fetchNextPage, isLoading, hasNextPage, total } = useSearchPlaceHook(inputRecommendPlace??"");
 
     useEffect(() => {
         if(!isView) return
@@ -38,6 +38,10 @@ export const ListRecommandPlaceSearch = () => {
                             )
                         })
                     })
+                }
+
+                {
+                    total === 0 && <li className="mt-[70px] text-text-secondary text-center text-body">검색결과가 없습니다.</li>
                 }
 
                 <li className="h-[1px]" ref={ref}></li>

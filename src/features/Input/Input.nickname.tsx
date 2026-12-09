@@ -11,7 +11,7 @@ export const InputNickname = () => {
 
     const ToggleSetNicknameLayer = useNicknameLayerStore(state => state.ToggleSetNicknameLayer);
 
-    const { control , formState : { errors } , clearErrors} = useFormContext<SPACE_MY_PROFILE_ITEM>();
+    const { control , formState : { errors } , clearErrors} = useFormContext<FORM.SPACE_MY_PROFILE_ITEM>();
 
     const currentValue = useWatch({ control, name : "myNickname" });
 

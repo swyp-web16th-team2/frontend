@@ -4,7 +4,7 @@ export async function API_GET_RANDOM_NICKNAME() {
     try {
         const result = await CLIENT_API("nicknames/random", {
             method : "get"
-        }).json<API_GET_RANDOM_NICKNAME>();
+        }).json<API_SUCCESS.API_GET_RANDOM_NICKNAME>();
 
         return result.nickname
     }
