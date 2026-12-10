@@ -80,37 +80,52 @@ declare global {
 
         interface API_GET_SPACE_TASTE_COLLECTION {
             /** 모임 공간 ID (UUID) */
-            spaceId : string
+            spaceId: string;
 
             /** 최신 모임 회차 ID (UUID) */
-            meetingId : string
+            meetingId: string;
 
             /** 모임 진행 상태 (COLLECTING: 모임 정보·취향/출발지/장소 제안 수집 중, VOTING: 투표 진행 중, VOTE_CLOSED: 투표 마감(확정 대기), CONFIRMED: 최종 모임 장소 확정 완료, ENDED: 모임 일정 종료) */
-            meetingStatus : SPACE_STATUS
+            meetingStatus: SPACE_STATUS;
 
             /** 모임장이 설정한 예상 인원 (M) */
-            expectedMembers : number
+            expectedMembers: number;
 
             /** 현재 참가한 모임원 수 */
-            currentMembers : number
+            currentMembers: number;
 
             /** 3단계 입력을 모두 마친 멤버 수 (N, members.length와 동일) */
-            completedMembers : number
+            completedMembers: number;
 
             /** completedMembers >= 2이면 투표 시작하기 버튼 활성화 */
-            canStartVoting : boolean
+            canStartVoting: boolean;
 
             /** 모임 생성 시각 (ISO 8601 UTC) */
-            createdAt : string
+            createdAt: string;
 
             /** 모임장 최초 초대 링크 공유 시각 (없으면 null) */
-            sharedAt: string | null
+            sharedAt: string | null;
 
             /** sharedAt + 48시간 자동 투표 전환 예정 시각 (없으면 null) */
-            votingAutoStartAt : string | null,
+            votingAutoStartAt: string | null;
 
-            members : ITEM.TASTE_INPUT_MEMBER[]
+            members: ITEM.TASTE_INPUT_MEMBER[];
         }
+
+        type API_GET_SPACE_CANDIDATES = {
+            spaceId : string;
+            meetingId : string;
+            meetingStatus : SPACE_STATUS;
+            votingStartedAt : string | null;
+
+            /** 투표 시작 시 고정된 1인당 선택 한도. 시작 전 또는 스냅샷이 없는 기존 회차는 null */
+            votingSelectionLimit: 1 | 2 | 3 | null;
+
+            candidates: ITEM.CANDIDATES[];
+
+            /** 투표 시작 시 추천 결과. 미사용 또는 시작 전에는 null */
+            recommendationStatus: "READY" | "PARTIAL" | "UNAVAILABLE" | null;
+        };
     }
 
     namespace ITEM {
@@ -180,6 +195,40 @@ declare global {
 
             /** 출발지·취향·장소 제안 3단계 완료 시각 중 가장 늦은 시각 (ISO 8601 UTC) */
             completedAt: string;
+        }
+
+        interface CANDIDATES {
+            id: string;
+
+            /** 직접 제안(USER) 또는 AI 추천(AI) */
+            sourceType: "USER" | "AI";
+
+            /** AI 추천 유형 */
+            aiCategory: string | null;
+
+            aiReason: string | null;
+
+            aiBasis: "DISTANCE" | "TRANSIT_TIME" | null;
+
+            name: string;
+
+            category: string | null;
+
+            address: string;
+
+            subwayLine: string | null;
+
+            latitude: number;
+
+            longitude: number;
+
+            externalPlaceId: string | null;
+
+            /** 제안자 수 */
+            proposerCount : number;
+            
+            /** 제안자 닉네임 */
+            proposerNicknames : string[];
         }
     }
 

@@ -1,19 +1,12 @@
-import { useLayoutEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 import { Button } from "@/shared/ui/Button";
 
 import { CarouselRecoomandPlaceAround } from '@/features/Carousel/RecommandPlaceAround';
 
 export const VotingEntrance = () => {
-    
-    useLayoutEffect(() => {
-        document.body.setAttribute("class","brand50");
 
-        return () => {
-            document.body.setAttribute("class","");
-        }
-    },[])
+    const { roomId, meetingId } = useParams();
 
     return (
         <>
@@ -32,7 +25,7 @@ export const VotingEntrance = () => {
                     </article>
                 </section>
                 <div className="h-[76px] pt-[6px]">
-                    <Button as={Link} to={"/space/voting/모임방아이디/프로필아이디/progress"} className="w-full text-text-on-brand bg-brand600">투표 참여하기</Button>
+                    <Button as={Link} to={`/space/voting/${roomId}/progress/${meetingId}`} className="w-full text-text-on-brand bg-brand600">투표 참여하기</Button>
                 </div>
             </div>
 

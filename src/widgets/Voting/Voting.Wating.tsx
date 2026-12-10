@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { VotingTimer } from "@/entities/space/components/VotingTimer";
+import { TasteInputTimer } from "@/entities/space/components/TasteInputTimer";
 
 import { PromiseDate } from "@/entities/space/ui/PromiseDate";
 import { EnteredMember } from "@/entities/space/ui/EnteredMember";
@@ -22,7 +22,10 @@ export const VotingWating = () => {
 
     const { Connect, Disconnect } = useTasteCollectionSocketHook();
 
-    const expiredAt = new Date(new Date(spaceInquery?.meeting.createdAt??"").getTime() + 48 * 60 * 60 * 1000).toISOString();
+    const createdAt = Date.parse(spaceInquery?.meeting.createdAt ?? "");
+    const expiredAt = Number.isFinite(createdAt)
+        ? new Date(createdAt + 48 * 60 * 60 * 1000).toISOString()
+        : null;
 
     useEffect(() => {
         Connect();
@@ -35,7 +38,7 @@ export const VotingWating = () => {
         <>
             <div className="flex flex-col min-h-[calc(100dvh-48px)]">
                 <div className="h-[48px] mt-[20px]">
-                    <VotingTimer date={expiredAt??""}/>
+                    {expiredAt && <TasteInputTimer date={expiredAt} />}
                 </div>
                 <section>
                     <h2 className="my-[20px_12px] text-title-b">
@@ -64,7 +67,10 @@ export const VotingWating = () => {
                             <>
                                 {
                                     spaceInquery?.meeting.expectedMembers! > 2 && <>
-                                    <NotifyText isActive={spaceInquery?.meeting.currentMembers! > 1} text={spaceInquery?.meeting.currentMembers! > 1 ? "다른 멤버를 더 기다려도 돼요" : "한 명 더 입력하면 시작할 수 있어요!"} />
+                                    {
+                                        mambers.length !== spaceInquery?.meeting.expectedMembers &&
+                                        <NotifyText isActive={mambers.length > 1} text={spaceInquery?.meeting.currentMembers! > 1 ? "다른 멤버를 더 기다려도 돼요" : "한 명 더 입력하면 시작할 수 있어요!"} />
+                                    }
                                     </>
                                 }
                                 <BtnStartVoting disabled={mambers.length < 2}/>

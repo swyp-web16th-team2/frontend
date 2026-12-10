@@ -5,9 +5,9 @@ import { Button } from "@/shared/ui/Button";
 import { Alert } from "@/shared/ui/Alert";
 import { LoadingView } from "@/shared/ui/LoadingView";
 import { Portal } from "@/shared/ui/Portal";
-// import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
-// import { useProfileHook } from "@/entities/profile/hooks/useProfileHook";
-// import { useSpaceHook } from "@/entities/space/hooks/useSpaceHook";
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
+import { API_POST_VOTING_START } from "@/entities/space/api/api.post.voting.start";
+import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 
 export const BtnStartVoting = ({ disabled } : { disabled? : boolean }) => {
 
@@ -15,17 +15,22 @@ export const BtnStartVoting = ({ disabled } : { disabled? : boolean }) => {
 
     const [ isLoading, SetIsLoading ] = useState(false);
 
-    // const { navigation } = useNavigateHook();
+    const { RefetchSpaceImnquery, spaceInquery } = useSpaceInqueryHook();
 
-    // const { spaceInfo } = useSpaceHook();
-
-    // const { profile } = useProfileHook();
+    const { navigation } = useNavigateHook();
 
     async function OnClickSubmitCallback() {
         SetIsSubmit(false);
         SetIsLoading(true);
-        alert("투표 시작하기")
-        // navigate(`/space/voting/모임방아이디/프로필아이디/entrance`)
+
+        const spaceId = spaceInquery?.spaceId as string;
+        const meetingId = spaceInquery?.meeting.id as string;
+
+        await API_POST_VOTING_START(spaceId, meetingId)
+
+        await RefetchSpaceImnquery()
+        
+        navigation(`/space/voting/${spaceId}/entrance/${meetingId}`)
     }
     
     return (

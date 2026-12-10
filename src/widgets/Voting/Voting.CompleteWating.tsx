@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { CarouselVotingCompleteWating } from "@/features/Carousel/VotingCompleteWating";
@@ -18,15 +18,6 @@ export const VotingCompleteWating = () => {
     const [ isLoadingView, SetIsLoadingView ] = useState(false);
 
     const navigation = useNavigate();
-
-    useLayoutEffect(() => {
-
-        document.body.setAttribute("class","brand50");
-
-        return () => {
-            document.body.setAttribute("class","");
-        }
-    },[]);
 
     useEffect(() => {
         const timer = setTimeout(() => {

@@ -37,8 +37,9 @@ declare global {
                 }) => kakao.maps.Marker;
                 Polygon: new (options: {
                     map: kakao.maps.Map;
-                    path: kakao.maps.LatLng[][];
+                    path: kakao.maps.LatLng[] | kakao.maps.LatLng[][];
                     strokeOpacity: number;
+                    fillColor?: string;
                     fillColor: string;
                     fillOpacity: number;
                 }) => kakao.maps.Polygon;
@@ -93,6 +94,7 @@ declare global {
         }
         class Map {
             panTo(position: LatLng): void;
+            getCenter(): LatLng;
             getBounds(): LatLngBounds;
             getLevel(): number;
             setLevel(level: number): void;

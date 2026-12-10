@@ -27,8 +27,6 @@ export const InputPassword = () => {
         inputRef.current?.focus();
     }
 
-    console.log(errors, "##")
-
     return (
         <>
             <Label required>비밀번호</Label>

@@ -25,6 +25,8 @@ import SpaceInvitationFormMytastePageView from '@/pages/Invitation/SpaceInvitati
 import { LoaderSpaceProfiles } from './loader/loader.space.profiles'
 import { LoaderSpaceTastesCollection } from './loader/loader.space.tastes.collection'
 import ErrorPageView from '@/pages/ErrorPageView'
+import SpaceVotingEntrancePageView from '@/pages/Voting/SpaceVotingEntrancePageView'
+import SpaceVotingProgressPageView from '@/pages/Voting/SpaceVotingProgressPageView'
 // import SpaceVotingEntrancePageView from '@/pages/SpaceVotingEntrancePageView'
 // import SpaceVotingProgressPageView from '@/pages/SpaceVotingProgressPageView'
 // import SpaceVotingCompletePageView from '@/pages/SpaceVotingCompletePageView'
@@ -159,10 +161,21 @@ const App = () => {
                                     ])
                                 },
                                 children : [
+                                    /** 취향 수집중 */
                                     {
                                         path : "wating",
                                         loader : ({params}) => LoaderSpaceTastesCollection(params.roomId as string),
                                         element : <SpaceVotingWatingPageView/>
+                                    },
+                                    /** 투표방 입구 */
+                                    {
+                                        path : "entrance/:meetingId",
+                                        element : <SpaceVotingEntrancePageView/>
+                                    },
+                                    /** 투표방 */
+                                    {
+                                        path : "progress/:meetingId",
+                                        element : <SpaceVotingProgressPageView/>
                                     }
                                 ]
                             },
@@ -207,6 +220,7 @@ const App = () => {
                                     }
                                 ]
                             },
+
                             // /** 투표 관련 */
                             // {
                             //     path : "voting/:roomId/:userId",

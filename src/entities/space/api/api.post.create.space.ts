@@ -13,7 +13,7 @@ export async function API_POST_SPACE_CREATE(param : PARAMS.API_POST_SPACE_CREATE
         return result
     }
     catch(err) { 
-        console.log(err, "FDSF");
+        console.log(err);
         throw err;
     }
 }

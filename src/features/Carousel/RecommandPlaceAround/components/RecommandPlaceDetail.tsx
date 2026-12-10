@@ -1,4 +1,4 @@
-import type { RECOMMAND_PLACE_AROUND_ITEM } from "@/entities/space/types/recommand.place.around";
+import { PLACE_CATEGORY_LABELS } from "@/entities/places/constants/placeCategoryLabels";
 
 import { SvgCafe } from "@/shared/icon/svg.cafe";
 import { SvgCall } from "@/shared/icon/svg.call";
@@ -12,11 +12,11 @@ import { SnackBar } from "@/shared/ui/SnackBar";
 import { useState } from "react";
 
 interface RECOMMAND_PLACE_DETAIL {
-    place: RECOMMAND_PLACE_AROUND_ITEM;
+    place: ITEM.PLACE_AROUND;
 }
 
 export function RecommandPlaceDetail({ place }: RECOMMAND_PLACE_DETAIL) {
-    const { placeName, type, x, y } = place;
+    const { name: placeName, category: type, longitude: x, latitude: y, categoryDetail, walkMinutes, address, phone, kakaoPlaceUrl } = place;
 
     const [ isPopup, SetIsPopup ] = useState(false);
 
@@ -35,7 +35,7 @@ export function RecommandPlaceDetail({ place }: RECOMMAND_PLACE_DETAIL) {
         };
 
         const webUrls = {
-            kakao: `https://map.kakao.com/link/map/${encodeURIComponent(placeName)},${y},${x}`,
+            kakao: kakaoPlaceUrl ?? `https://map.kakao.com/link/map/${encodeURIComponent(placeName)},${y},${x}`,
             naver: `https://map.naver.com/p/search/${encodeURIComponent(placeName)}`,
             google: `https://www.google.com/maps/search/?api=1&query=${y},${x}`
         };
@@ -48,7 +48,9 @@ export function RecommandPlaceDetail({ place }: RECOMMAND_PLACE_DETAIL) {
     }
 
     function OnClickCallNumberCopyCallback() {
-        navigator.clipboard.writeText("0001-2027-0102")
+        if (!phone) return;
+
+        navigator.clipboard.writeText(phone)
         .then(() => {
 
             SetCopySuccessText("전화번호를 복사했어요!");
@@ -66,25 +68,28 @@ export function RecommandPlaceDetail({ place }: RECOMMAND_PLACE_DETAIL) {
             }, 2000)
         })
     }
-
+console.log(phone, "###")
     return (
         <>
             <article>
                 <div className="flex justify-center items-center size-[48px] mb-[16px] bg-bg-canvas border border-border-default rounded-[8px]">
-                    { type === "cafe" && <SvgCafe/> }
-                    { type === "food" && <SvgFood/> }
-                    { type === "play" && <SvgSmile/> }
+                    { type === "CAFE" && <SvgCafe/> }
+                    { type === "FOOD" && <SvgFood/> }
+                    { type === "PLAY" && <SvgSmile/> }
                 </div>
                 <h2 className="text-title-b">{placeName}</h2>
-                <p className="text-text-secondary text-title-body">{"일식당"}·{"도보 3분"}</p>
+                <p className="text-text-secondary text-title-body">{categoryDetail ?? PLACE_CATEGORY_LABELS[type]}·도보 {walkMinutes}분</p>
                 <address className="mt-[16px] text-body space-y-[12px] [&>*]:flex [&>*]:items-center [&>*]:gap-[8px] [&_svg]:size-[20px]">
                     <p>
                         <SvgLocation2/>
-                    서울 성동구 아차산로 1길</p>
+                        {address}
+                    </p>
                     <div className="flex items-center">
                         <SvgCall/>
-                        <a href="tel:0001-2027-0102">0001-2027-0102</a>
-                        <button onClick={OnClickCallNumberCopyCallback} className="ml-auto text-brand600">복사</button>
+                        <a href={phone ? `tel:${phone}` : undefined}>{phone ?? "-"}</a>
+                        {
+                            phone && <button disabled={!phone} onClick={OnClickCallNumberCopyCallback} className="ml-auto text-brand600">복사</button>
+                        }
                     </div>
                 </address>
                 <Button onClick={() => SetIsPopup(true)} className="w-full mt-[32px] border-border-default">지도에서 열기</Button>

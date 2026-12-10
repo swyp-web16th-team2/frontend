@@ -44,8 +44,16 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
             }
             else {
 
+
+                
                 if(Object.values(result.meeting.myInput).every(el => el)) {
-                    navigation(`/space/voting/${spaceInquery?.spaceId}/${spaceInquery?.meeting.isVotingCompleted ? "" : "wating"}`)
+
+                    switch (spaceInquery?.meeting.status) {
+                        case "COLLECTING": navigation(`/space/voting/${roomId}/wating`); break;
+                        case "VOTING" : navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`); break;
+                    
+                        default: <></>; break;
+                    }
                 }
                 else {
                     navigation(`/space/invitation/${roomId}/form/mytaste`)

@@ -35,7 +35,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
 
     const letterPaperRef = useSharedLetterStore(state => state.letterPaperRef);
     
-    const shareUrl = `${import.meta.env.VITE_ORIGIN_URL}/space/invitation/${roomId}`;
+    const shareUrl = `${window.location.origin}/space/invitation/${roomId}`;
 
     function Connect(roomId : string){
         socket.current?.emit("kakao:share:subscribe",roomId, (ack: { subscribed: boolean; spaceId?: string }) => {

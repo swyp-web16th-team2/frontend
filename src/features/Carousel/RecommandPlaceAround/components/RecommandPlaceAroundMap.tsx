@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { AnimatePresence, motion } from "motion/react";
 
@@ -7,25 +8,33 @@ import { SvgArrowLeft } from "@/shared/icon/svg.arrow.left";
 import { SvgCafe } from "@/shared/icon/svg.cafe";
 
 import { useMapHook } from "@/entities/space/hooks/useMapHook";
-import { useRecommandPlaceAroundHook } from "@/entities/space/hooks/useRecommandPlaceAroundHook";
+import { isInsideMapSearchArea } from "@/entities/space/lib/mapSearchArea";
 import { SvgFood } from "@/shared/icon/svg.food";
 import { SvgSmile } from "@/shared/icon/svg.smile";
 import { RecommandPlaceDetail } from "./RecommandPlaceDetail";
+import { PLACE_CATEGORY_LABELS } from "@/entities/places/constants/placeCategoryLabels";
+import { useSearchPlaceAroundHook } from "@/entities/places/hooks/useSearchPlaceAroundHook";
 
 interface RECOMMAND_PLACE_AROUND_MAP {
     place: string;
-    x: string;
-    y: string;
+    x: number;
+    y: number;
     hideCallback : () => void
 }
 
-type RECOMMAND_PLACE_AROUND_CATEGORY = "cafe" | "play" | "food" | "all";
-type RECOMMAND_PLACE_AROUND_MAP_FOCUS = { type: "category" } | { type: "place"; index: number };
+const EMPTY_PLACES: ITEM.PLACE_AROUND[] = [];
+const PLACE_MARKER_ICONS = {
+    CAFE: <SvgCafe aria-hidden="true" />,
+    FOOD: <SvgFood aria-hidden="true" />,
+    PLAY: <SvgSmile aria-hidden="true" />,
+};
+type RECOMMAND_PLACE_AROUND_MAP_FOCUS = { type: "category" } | { type: "place"; id: string };
 
 export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND_PLACE_AROUND_MAP) => {
 
-    const [category, setCategory] = useState<RECOMMAND_PLACE_AROUND_CATEGORY>("all");
+    const [category, setCategory] = useState<ITEM.PLACE_CATEGORY>("ALL");
     const [focus, setFocus] = useState<RECOMMAND_PLACE_AROUND_MAP_FOCUS | null>(null);
+    const [draggedCenter, setDraggedCenter] = useState<{ longitude: number; latitude: number } | null>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const listScrollTop = useRef(0);
 
@@ -33,35 +42,55 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
     const sheetHeight = useRef(352);
     const sheetDrag = useRef<{ pointerId: number; lastY: number } | null>(null);
 
-    const { recommandPlaceAround } = useRecommandPlaceAroundHook(place, category);
+    const searchLongitude = draggedCenter?.longitude ?? x;
+    const searchLatitude = draggedCenter?.latitude ?? y;
+    const { data: originData } = useSearchPlaceAroundHook(place, "ALL", x, y);
+    const { data } = useSearchPlaceAroundHook(place, category, searchLongitude, searchLatitude);
+    const searchRadiusM = originData?.radiusM;
+    const isWithinSearchArea = useCallback((longitude: number, latitude: number) =>
+        searchRadiusM !== undefined && isInsideMapSearchArea(x, y, searchRadiusM, longitude, latitude),
+    [x, y, searchRadiusM]);
+    const isSearchingFromOrigin = searchLongitude === x && searchLatitude === y;
+    const nearbyPlaces = useMemo(() => {
+        if (!data) return EMPTY_PLACES;
+        if (isSearchingFromOrigin) return data.items;
+        return data.items.filter(({ longitude, latitude }) => isWithinSearchArea(longitude, latitude));
+    }, [data, isSearchingFromOrigin, isWithinSearchArea]);
+    const totalCount = isSearchingFromOrigin ? data?.totalCount ?? 0 : nearbyPlaces.length;
+    const selectedPlaceId = focus?.type === "place" ? focus.id : undefined;
+    const selectedPlace = nearbyPlaces.find(({ externalPlaceId }) => externalPlaceId === selectedPlaceId);
+    const centerTarget = focus?.type === "category" ? nearbyPlaces[0] : selectedPlace;
 
-    const selectedPlace = focus?.type === "place"
-        ? recommandPlaceAround[focus.index]
-        : undefined;
-
-    const firstPlace = recommandPlaceAround[0];
-    const centerTarget = useMemo(() => {
-        const target = focus?.type === "category" ? firstPlace : selectedPlace;
-        return target && { x: target.x, y: target.y };
-    }, [firstPlace, focus, selectedPlace]);
-
-    function selectCategory(nextCategory: RECOMMAND_PLACE_AROUND_CATEGORY) {
+    function selectCategory(nextCategory: ITEM.PLACE_CATEGORY) {
         if (listRef.current) listRef.current.scrollTop = 0;
         listScrollTop.current = 0;
         setCategory(nextCategory);
         setFocus({ type: "category" });
     }
 
-    const selectPlace = useCallback((index: number) => {
+    const selectPlace = useCallback((id: string) => {
         if (listRef.current) listScrollTop.current = listRef.current.scrollTop;
-        setFocus({ type: "place", index });
+        setFocus({ type: "place", id });
     }, []);
 
     const clearSelectedPlace = useCallback(() => {
         setFocus((current) => current?.type === "place" ? null : current);
     }, []);
 
-    const { mapRef } = useMapHook(x, y, recommandPlaceAround, centerTarget, selectPlace, clearSelectedPlace);
+    const searchFromMapCenter = useCallback((longitude: number, latitude: number) => {
+        if (!isWithinSearchArea(longitude, latitude)) return false;
+
+        if (listRef.current) listRef.current.scrollTop = 0;
+        listScrollTop.current = 0;
+        setFocus(null);
+        setDraggedCenter({ longitude, latitude });
+        return true;
+    }, [isWithinSearchArea]);
+
+    const { mapRef, selectedMarkerContent } = useMapHook(
+        x, y, nearbyPlaces, centerTarget, selectedPlaceId, selectPlace, clearSelectedPlace, searchFromMapCenter,
+        searchRadiusM, searchLongitude, searchLatitude,
+    );
 
     useLayoutEffect(() => {
         if (!selectedPlace && listRef.current) {
@@ -110,6 +139,10 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
                     <SvgArrowLeft/>
                 </button>
                 <div ref={mapRef} className="h-full w-full" aria-label={`${place} 주변 지도`} />
+                {selectedPlace && createPortal(
+                    PLACE_MARKER_ICONS[selectedPlace.category],
+                    selectedMarkerContent,
+                )}
    
                 <div ref={sheetRef}
                 className="absolute bottom-0 left-0 flex flex-col w-full h-[352px] px-[20px] bg-[#fff] rounded-[20px_20px_0_0] z-2">
@@ -131,26 +164,26 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
                         <>
                             <article className="shrink-0 flex gap-[8px] mb-[24px] [&>button]:h-auto [&>button]:p-[8.5px_16px] [&>button]:border-border-default [&>button.on]:text-text-brand [&>button.on]:bg-bg-selected [&>button.on]:border-border-brand">
                                 <h2 className="sr-only">카테고리 탭버튼</h2>
-                                <Button onClick={() => selectCategory("all")} className={`${category === "all" && "on"}`}>전체</Button>
-                                <Button onClick={() => selectCategory("cafe")} className={`${category === "cafe" && "on"}`}>카페</Button>
-                                <Button onClick={() => selectCategory("food")} className={`${category === "food" && "on"}`}>식당</Button>
-                                <Button onClick={() => selectCategory("play")} className={`${category === "play" && "on"}`}>놀거리</Button>
+                                <Button onClick={() => selectCategory("ALL")} className={`${category === "ALL" && "on"}`}>전체</Button>
+                                <Button onClick={() => selectCategory("CAFE")} className={`${category === "CAFE" && "on"}`}>카페</Button>
+                                <Button onClick={() => selectCategory("FOOD")} className={`${category === "FOOD" && "on"}`}>식당</Button>
+                                <Button onClick={() => selectCategory("PLAY")} className={`${category === "PLAY" && "on"}`}>놀거리</Button>
                             </article>
                             <article className="flex min-h-0 flex-1 flex-col text-left ">
-                                <h2 className="h-[24px] mb-[16px] text-text-secondary text-body">총 {recommandPlaceAround.length}곳</h2>
+                                <h2 className="h-[24px] mb-[16px] text-text-secondary text-body">총 {totalCount}곳</h2>
                                 <ul ref={listRef} className="block h-[calc(100%-60px)] space-y-[16px] overflow-y-auto custom-scroll">
                                     {
-                                        recommandPlaceAround.map(({ placeName, type }, index) => (
-                                            <li key={index}>
-                                                <button type="button" onClick={() => selectPlace(index)} className="flex w-full items-center gap-[16px] text-left cursor-pointer">
+                                        nearbyPlaces.map(({ externalPlaceId, name, category: type, categoryDetail, walkMinutes }) => (
+                                            <li key={externalPlaceId}>
+                                                <button type="button" onClick={() => selectPlace(externalPlaceId)} className="flex w-full items-center gap-[16px] text-left cursor-pointer">
                                                     <div className="flex justify-center items-center size-[48px] bg-bg-canvas border border-border-default rounded-[8px]">
-                                                        { type === "cafe" && <SvgCafe/> }
-                                                        { type === "food" && <SvgFood/> }
-                                                        { type === "play" && <SvgSmile/> }
+                                                        { type === "CAFE" && <SvgCafe/> }
+                                                        { type === "FOOD" && <SvgFood/> }
+                                                        { type === "PLAY" && <SvgSmile/> }
                                                     </div>
                                                     <dl className="w-[calc(100%-60px)]">
-                                                        <dt className="w-[90%] text-body truncate">{placeName}</dt>
-                                                        <dd className="text-text-secondary text-label">카페·도보 1분</dd>
+                                                        <dt className="w-[90%] text-body truncate">{name}</dt>
+                                                        <dd className="text-text-secondary text-label">{categoryDetail ?? PLACE_CATEGORY_LABELS[type]}·도보 {walkMinutes}분</dd>
                                                     </dl>
                                                 </button>
                                             </li>

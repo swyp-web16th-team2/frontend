@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from "@tanstack/react-query"
-import { API_GET_SEARCH_PLACE } from "../api/api.search.places";
+import { API_GET_SEARCH_PLACE } from "../api/api.get.search.places";
 
 export const useSearchPlaceHook = (inputValue : string) => {
 
