@@ -1,7 +1,7 @@
 import { SvgCircleCheckedBrand } from "@/shared/icon/svg.circle.checked"
 import { Button } from "@/shared/ui/Button";
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
-import { useMeHook } from "@/entities/auth/hooks/useMeHook";
+import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 
 export const LayerMyTasteSave = () => {
@@ -10,21 +10,23 @@ export const LayerMyTasteSave = () => {
 
     const { navigation } = useNavigateHook();
 
-    const { me } = useMeHook();
+    const { me } = useMyProfileHook();
 
     async function OnClickMoveCallback() {
 
-        // spaceInquery?.meeting.
-
+        /** 모임장인 경우 대기방으로 이동 */
         if(me?.profile.isHost) {
             navigation(`/space/voting/${spaceInquery?.spaceId}/wating`);
         }
+        /** 모임원 */
         else {
             const { data } = await RefetchSpaceImnquery();
 
+            /** 취향 수집 완료 */
             if(data?.meeting.status === "VOTING") {
                 navigation(`/space/voting/${spaceInquery?.spaceId}/entrance/${spaceInquery?.meeting.id}`);
             }
+            /** 취향 수집중 */
             else {
                 navigation(`/space/voting/${spaceInquery?.spaceId}/wating`);
             }

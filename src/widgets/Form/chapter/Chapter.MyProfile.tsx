@@ -1,4 +1,4 @@
-import { useNicknameLayerStore } from "@/entities/space/store/useNicknameLayerStore";
+import { useNicknameLayerStore } from "@/entities/nicknames/store/useNicknameLayerStore";
 
 import { BtnSetNickNameLayer } from "@/features/Button/Button.SetNicknameLayer";
 

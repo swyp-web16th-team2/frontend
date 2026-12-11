@@ -1,6 +1,6 @@
 // import { redirect } from "react-router-dom";
 
-import { API_GET_SPACES_PROFILES } from "@/entities/space/api/api.get.spaces.profile";
+import { API_GET_SPACE_PROFILES } from "@/entities/profile/api/api.get.space.profiles";
 import { queryclient } from "../provider/QueryProvider";
 
 export async function LoaderSpaceProfiles(roomId : string, isRefetch? : boolean) {
@@ -12,7 +12,7 @@ export async function LoaderSpaceProfiles(roomId : string, isRefetch? : boolean)
         else {
             await queryclient.query({
                 queryKey : [import.meta.env.VITE_SPACE_PROFILES_QUERY_KEY, roomId],
-                queryFn : () => API_GET_SPACES_PROFILES(roomId)
+                queryFn : () => API_GET_SPACE_PROFILES(roomId)
             });
         }
     }

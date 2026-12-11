@@ -27,6 +27,8 @@ import { LoaderSpaceTastesCollection } from './loader/loader.space.tastes.collec
 import ErrorPageView from '@/pages/ErrorPageView'
 import SpaceVotingEntrancePageView from '@/pages/Voting/SpaceVotingEntrancePageView'
 import SpaceVotingProgressPageView from '@/pages/Voting/SpaceVotingProgressPageView'
+import SpaceVotingCompletePageView from '@/pages/Voting/SpaceVotingCompletePageView'
+import SpaceVotingCompleteWatingPageView from '@/pages/Voting/SpaceVotingCompleteWatingPageView'
 // import SpaceVotingEntrancePageView from '@/pages/SpaceVotingEntrancePageView'
 // import SpaceVotingProgressPageView from '@/pages/SpaceVotingProgressPageView'
 // import SpaceVotingCompletePageView from '@/pages/SpaceVotingCompletePageView'
@@ -175,7 +177,26 @@ const App = () => {
                                     /** 투표방 */
                                     {
                                         path : "progress/:meetingId",
-                                        element : <SpaceVotingProgressPageView/>
+                                        children : [
+                                            {
+                                                index : true,
+                                                element : <SpaceVotingProgressPageView/>,
+                                            },
+                                            {
+                                                path : "complete",
+                                                element : <SpaceVotingCompletePageView/>
+                                            }
+                                        ]
+                                    },
+                                    /** 투표 완료 대기방 */
+                                    {
+                                        path : "result/:meetingId",
+                                        children : [
+                                            {
+                                                path : "wating",
+                                                element : <SpaceVotingCompleteWatingPageView/>
+                                            }
+                                        ]
                                     }
                                 ]
                             },
@@ -220,58 +241,6 @@ const App = () => {
                                     }
                                 ]
                             },
-
-                            // /** 투표 관련 */
-                            // {
-                            //     path : "voting/:roomId/:userId",
-                            //     // loader : async ({params}) => {
-                            //     //     await Promise.all([
-                            //     //         LoaderSpaceInfo(params.roomId as string),
-                            //     //         LoaderMyProfile(params.userId as string),
-                            //     //     ])
-                            //     // },
-                            //     children : [
-                            //         /** 대기방 */
-                            //         {
-                            //             path : "wating",
-                            //             element : <SpaceVotingWatingPageView/>,
-                            //         },
-                            //         /** 투표 참여하기 (추천 장소 목록) */
-                            //         {
-                            //             path : "entrance",
-                            //             // loader : async ({params}) => LoaderRecommandPlaceCollection(params.roomId as string),
-                            //             element : <SpaceVotingEntrancePageView/>
-                            //         },
-                            //         /** 약속 장소 후보 투표 */
-                            //         {
-                            //             path : "progress",
-                            //             element : <SpaceVotingProgressPageView/>
-                            //         },
-                            //         /** 투표 완료 페이지 */
-                            //         {
-                            //             path : "complete",
-                            //             children : [
-                            //                 {
-                            //                     index : true,
-                            //                     element : <SpaceVotingCompletePageView/>,
-                            //                 },
-                            //                 {
-                            //                     path : "wating",
-                            //                     element : <SpaceVotingCompleteWatingPageView/>
-                            //                 },
-                            //                 {
-                            //                     path : "result",
-                            //                     element : <SpaceVotingCompleteResultPageView/>
-                            //                 }
-                            //             ]
-                            //         }
-                            //     ]
-                            // },
-                            // /** 모임 방 관련 */
-                            // {
-                            //     path : "room/:roomId/:userId",
-                            //     element : <SpaceVotingPageView/>,
-                            // },
                         ]
                     },
                     /** 에러 페이지 */

@@ -21,7 +21,7 @@ export const StartingPointSearchItem = ({ item } : STARTING_POINT_SEARCH_ITEM) =
             <button 
             type="button"
             onClick={OnClickRegisterCallback}
-            className={`flex justify-between items-center w-full h-[73px] px-[16px]`}>
+            className={`flex justify-between items-center w-full h-[73px] px-[16px] rounded-[8px] ${isStartingPoint?.externalPlaceId === item.externalPlaceId && "bg-gray50"}`}>
                 <dl className="text-left">
                     <dt className="text-primary text-body">{item.name}</dt>
                     <dd className="text-text-secondary text-label">{item.district} {item.subwayLine? ` | ${item.subwayLine}` : ""}</dd>

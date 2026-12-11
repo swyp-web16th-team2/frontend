@@ -44,7 +44,7 @@ export const ListTasteCollection = () => {
                 })
             }
             {
-                !tasteMore && <li onClick={() => SetTasteMore(true)}><button type="button" className={`p-[8.5px_16px] text-text-primary text-label border border-border-default rounded-full`}>더보기</button></li>
+                <li onClick={() => SetTasteMore(!tasteMore)}><button type="button" className={`p-[8.5px_16px] text-text-primary text-label bg-bg-canvas border border-border-default rounded-full`}>{tasteMore ? "닫기" :"더보기"}</button></li>
             }
         </ul>
     )

@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query"
-import { API_PUT_TASTES } from "../api/api.put.tastes"
+import { API_PUT_TASTES } from "../../taste/api/api.put.tastes"
 
 import { HTTPError } from "ky";
 import { useParams } from "react-router-dom";

@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query"
 import { HTTPError } from "ky";
 
 import { API_POST_SPACE_CREATE } from "../api/api.post.create.space";
-import { API_POST_INVITATION_PROFILE } from "../api/api.post.invitation.profile";
+import { API_POST_INVITATION_PROFILE } from "../../profile/api/api.post.invitation.profile";
 import { useParams } from "react-router-dom";
 
 export const useSpaceMutation = () => {

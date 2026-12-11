@@ -60,11 +60,11 @@ export const BtnSubmitMyTaste = () => {
             console.log("err",err)
         }
     }
-
+console.log(tasteCollectionLength)
     return (
         <>
             
-            <Button onClick={OnClickSubmitCallback} type="button" disabled={tasteCollectionLength ? tasteCollectionLength < 3 : true} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>이렇게 할게요</Button>   
+            <Button onClick={OnClickSubmitCallback} type="button" disabled={tasteCollectionLength ? tasteCollectionLength < 1 : true} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>이렇게 할게요</Button>   
 
             {
                 isComplete &&

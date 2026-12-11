@@ -1,11 +1,7 @@
-import { Link, useLocation } from "react-router-dom"
-
 import { SvgCircleCheckedBrand } from "@/shared/icon/svg.circle.checked"
 import { Button } from "@/shared/ui/Button"
 
 export const LayerVotingComplete = () => {
-
-    const location = useLocation();
 
     return (
         <>
@@ -18,7 +14,7 @@ export const LayerVotingComplete = () => {
                 </p>
             </section>        
             <div className="h-[80px] pt-[12px]">  
-                <Button as={Link} to={`${location.pathname}/wating`} className="w-full text-text-on-brand text-label bg-brand600">확인</Button>
+                <Button onClick={() => alert("작업중")} className="w-full text-text-on-brand text-label bg-brand600">확인</Button>
             </div>
         </>
     )

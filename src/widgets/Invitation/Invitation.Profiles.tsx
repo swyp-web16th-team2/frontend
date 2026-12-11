@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
-import { useSpacesProfileHook } from "@/entities/space/hooks/useSpacesProfileHook";
+import { useSpacesProfilesHook } from "@/entities/profile/hooks/useSpacesProfilesHook";
 
 import { SvgArrowLeft } from "@/shared/icon/svg.arrow.left";
 import { Button } from "@/shared/ui/Button";
@@ -22,7 +22,7 @@ export const InvitationProfiles = () => {
 
     const { spaceInquery } = useSpaceInqueryHook();
 
-    const { profiles } = useSpacesProfileHook();
+    const { profiles } = useSpacesProfilesHook();
 
     return (
             <>

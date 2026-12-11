@@ -1,6 +1,6 @@
+import { API_POST_INVITATION_PROFILE } from "@/entities/profile/api/api.post.invitation.profile";
 import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormValidataHook";
-import { useSpaceMutation } from "@/entities/space/mutation/useSpaceMutation";
-import { useFileUploadMutation } from "@/entities/upload/hooks/useFileUploadMutation";
+import { API_POST_PROFILE_IMG } from "@/entities/upload/api/api.profile.img";
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 
 import { Button } from "@/shared/ui/Button";
@@ -17,17 +17,13 @@ export const ButtonSubmitInvitationMyProfile = () => {
 
     const { roomId } = useParams();
 
-    const { CreateInvitationProfile } = useSpaceMutation();
-
-    const { UploadProfileImg } = useFileUploadMutation();
-
     async function OnClickSubmitCallback() {
         if(!isNextMyProfile) return 
 
         try {
             const { myNickname, myPassword, myProfileImg } = getValues();
 
-            const profileImg = myProfileImg ? await UploadProfileImg(myProfileImg as FormData) : null
+            const profileImg = myProfileImg ? await API_POST_PROFILE_IMG(myProfileImg as FormData) : null
 
             const data = {
                 nickname : myNickname,
@@ -35,7 +31,7 @@ export const ButtonSubmitInvitationMyProfile = () => {
                 photoUrl : profileImg??null
             } as PARAMS.API_POST_INVITATION_PROFILE
 
-            await CreateInvitationProfile(data);
+            await API_POST_INVITATION_PROFILE(roomId as string, data)
 
             navigation(`/space/invitation/${roomId}/form/mytaste`)
         }

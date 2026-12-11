@@ -5,7 +5,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 import { Label } from "@/shared/ui/Label";
 import { Input } from "@/shared/ui/Input";
 import { InputText } from "@/shared/ui/InputText";
-import { useNicknameLayerStore } from "@/entities/space/store/useNicknameLayerStore";
+import { useNicknameLayerStore } from "@/entities/nicknames/store/useNicknameLayerStore";
 
 export const InputNickname = () => {
 

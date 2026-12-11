@@ -1,9 +1,9 @@
 import { useParams } from "react-router-dom";
 
 import { useQuery } from "@tanstack/react-query"
-import { API_GET_SPACE_TASTE_COLLECTION } from "../api/api.get.space.taste.collection";
+import { API_GET_SPACE_TASTE_COLLECTION } from "../../taste/api/api.get.space.taste.collection";
 
-export const useSpaceTasteCollectionHook = () => {
+export const useVotingTasteCollectionHook = () => {
 
     const { roomId } = useParams();
 

@@ -14,7 +14,7 @@ export const LetterCreateSpaceComplete = () => {
     return (
         <LetterPaper 
             ref={el => { el && SetLetterPaperRef(el) }}
-            title="모임을 만들었어요!"
+            title="약속을 만들었어요!"
             subText={`함께 하고 싶은 멤버에게 초대장을 보내고\n취향 수집을 시작해 보세요!`}
             spaceHost={spaceInquery?.hostNickname??""} 
             spaceName={spaceInquery?.spaceName??""}

@@ -2,7 +2,7 @@ import { HTTPError } from "ky"
 
 import { useParams } from "react-router-dom"
 
-import { API_POST_SPACE_LOGIN } from "@/entities/space/api/api.post.space.login"
+import { API_POST_LOGIN } from "@/entities/profile/api/api.post.login"
 import { Button } from "@/shared/ui/Button"
 import { useFormContext, useFormState } from "react-hook-form"
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook"
@@ -37,17 +37,14 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
                 pin : myPassword
             }
 
-            const result = await API_POST_SPACE_LOGIN(roomId as string, data);
+            const result = await API_POST_LOGIN(roomId as string, data);
 
             if(spaceInquery?.meeting.isVotingCompleted) {
 
             }
             else {
 
-
-                
                 if(Object.values(result.meeting.myInput).every(el => el)) {
-
                     switch (spaceInquery?.meeting.status) {
                         case "COLLECTING": navigation(`/space/voting/${roomId}/wating`); break;
                         case "VOTING" : navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`); break;

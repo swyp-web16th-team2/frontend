@@ -1,11 +1,15 @@
 import { useState } from "react";
 
+import { SvgHeart } from "@/shared/icon/svh.heart";
 import { SvgSiren } from "@/shared/icon/svg.siren";
 import { SvgSparkle } from "@/shared/icon/svg.sparkle";
 import { Badge } from "@/shared/ui/Badge";
 import { Portal } from "@/shared/ui/Portal";
+// import { SvgFire } from "@/shared/icon/svg.fire";
 
 import { RecommandPlaceAroundMap } from "./RecommandPlaceAroundMap";
+
+
 
 interface RECOMMAND_PLACE_COLLECTION_ITEM {
     item : ITEM.CANDIDATES   
@@ -39,7 +43,13 @@ export const RecommandPlaceCollectionItem = ({ item } : RECOMMAND_PLACE_COLLECTI
                     }
                     {
                         item.sourceType === "AI" && 
-                        <> <SvgSparkle/> 공평한 중간 위치 </>
+                        <> 
+                            {!item.aiCategory && <> <SvgSiren/> {item.proposerNicknames.length > 1 ? `우리 멤버 믿고 가자` : `${item.proposerNicknames[0]} 믿고 가자`} </>}
+                            { item.aiCategory === "MIDPOINT" && <><SvgSparkle/> 공평한 중간 위치</> }
+                            {/* { item.aiCategory === "NEARBY" && <><SvgFire/> 제일 핫한</> } */}
+                            { item.aiCategory === "COMMON_TASTE" && <><SvgHeart/> 우리 취향 천생연분</> }
+                        
+                        </>
                     }
                 </p>
             </div>
@@ -68,6 +78,24 @@ export const RecommandPlaceCollectionItem = ({ item } : RECOMMAND_PLACE_COLLECTI
                                 </>
                             }
 
+                            </>
+                        }
+                        {
+                            item.sourceType === "AI" &&
+                            <>
+                                { !item.aiCategory && 
+                                    <>
+                                        {
+                                        item.proposerNicknames.length > 1 ? 
+                                        <>우리 멤버 {item.proposerNicknames.length}명이 함께<br/>제안한 장소 믿고 가볼까요?</> 
+                                        : 
+                                        <>{item.proposerNicknames[0]} 멤버가<br/>제안한 장소 믿고 가볼까요?</> 
+                                        }
+                                    </>
+                                }
+                                { item.aiCategory === "MIDPOINT" && <>멤버들의 출발 위치를 고려해<br/>공평한 중간 위치를 추천할게요!</> }
+                                {/* { item.aiCategory === "NEARBY" && <><SvgFire/> 제일 핫한</> } */}
+                                { item.aiCategory === "COMMON_TASTE" && <>멤버들의 겹치는 취향을 발견해<br/>딱 맞는 장소를 추천할게요!</> }
                             </>
                         }
                     </dd>

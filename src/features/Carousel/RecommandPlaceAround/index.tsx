@@ -8,7 +8,7 @@ import { SvgArrowRight } from '@/shared/icon/svg.arrow.right';
 import { SvgArrowLeft } from '@/shared/icon/svg.arrow.left';
 
 import { RecommandPlaceCollectionItem } from './components/RecommandPlaceCollectionItem';
-import { useSpaceCandidatesHook } from '@/entities/space/hooks/useSpaceCandidatesHook';
+import { useVotingCandidatesHook } from '@/entities/voting/hooks/useVotingCandidatesHook';
 
 export const CarouselRecoomandPlaceAround = () => {
 
@@ -16,7 +16,7 @@ export const CarouselRecoomandPlaceAround = () => {
 
     const swiperRef = useRef<SwiperInstance | null>(null);
 
-    const { candidates } = useSpaceCandidatesHook();
+    const { candidates } = useVotingCandidatesHook();
 
     return (
         <>

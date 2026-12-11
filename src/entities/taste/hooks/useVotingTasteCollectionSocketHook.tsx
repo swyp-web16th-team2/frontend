@@ -5,15 +5,15 @@ import { useParams } from "react-router-dom";
 import { io } from "socket.io-client";
 import type { Socket } from "socket.io-client";
 
-import { useSpaceTasteCollectionHook } from "./useSpaceTasteCollectionHook";
-import { useSpaceInqueryHook } from "./useSpaceInqueryHook";
+import { useVotingTasteCollectionHook } from "./useVotingTasteCollectionHook";
+import { useSpaceInqueryHook } from "../../space/hooks/useSpaceInqueryHook";
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 
-export const useTasteCollectionSocketHook = () => {
+export const useVotingTasteCollectionSocketHook = () => {
 
     const { spaceInquery } = useSpaceInqueryHook();
 
-    const { RefetchTastesCollection } = useSpaceTasteCollectionHook();
+    const { RefetchTastesCollection } = useVotingTasteCollectionHook();
 
     const { navigation } = useNavigateHook();
 

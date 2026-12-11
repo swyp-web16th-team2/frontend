@@ -10,7 +10,7 @@ import { Portal } from "@/shared/ui/Portal";
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 import { InputText } from "@/shared/ui/InputText";
 import { TextField } from "@/shared/components/TextField";
-import { useNicknameLayerStore } from "@/entities/space/store/useNicknameLayerStore";
+import { useNicknameLayerStore } from "@/entities/nicknames/store/useNicknameLayerStore";
 
 export const InputNicknameLayer = () => {
 

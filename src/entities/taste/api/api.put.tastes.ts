@@ -7,8 +7,6 @@ export async function API_PUT_TASTES(roomId : string, params : PARAMS.PUT_TASTES
             json : params
         });
 
-        if(!api.ok) throw api.statusText
-
         const result = await api.json();
 
         return result

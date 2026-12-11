@@ -1,5 +1,5 @@
 import { Button } from "@/shared/ui/Button"
-import { useNicknameLayerStore } from "@/entities/space/store/useNicknameLayerStore"
+import { useNicknameLayerStore } from "@/entities/nicknames/store/useNicknameLayerStore"
 
 export const BtnSetNickNameLayer = () => {
 

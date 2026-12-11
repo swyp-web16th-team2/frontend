@@ -52,7 +52,7 @@ declare global {
     }
 
     namespace API_SUCCESS {
-        interface API_GET_SPACES_PROFILES {
+        interface API_GET_SPACE_PROFILES {
             /** 모임 공간 ID (UUID) */
             spaceId: string;
 
@@ -197,31 +197,44 @@ declare global {
             completedAt: string;
         }
 
+        /** AI 추천 유형. 중간 지점(MIDPOINT), 공통 취향(COMMON_TASTE), 주변 장소(NEARBY). 직접 제안 또는 추천 유형 정보가 없으면 null입니다. */
+        type CANDIDATES_AI_CATEGORY = "MIDPOINT" | "COMMON_TASTE" | "NEARBY";
+
         interface CANDIDATES {
             id: string;
 
             /** 직접 제안(USER) 또는 AI 추천(AI) */
             sourceType: "USER" | "AI";
 
-            /** AI 추천 유형 */
-            aiCategory: string | null;
+            /** AI 추천 유형. 중간 지점(MIDPOINT), 공통 취향(COMMON_TASTE), 주변 장소(NEARBY). 직접 제안 또는 추천 유형 정보가 없으면 null입니다. */
+            aiCategory: CANDIDATES_AI_CATEGORY | null;
 
+            /** AI 추천 카드에 표시할 이유. 직접 제안 또는 이유 정보가 없으면 null입니다. */
             aiReason: string | null;
 
+            /** AI 중간 지점 계산 기준. 직선거리(DISTANCE) 또는 대중교통 시간(TRANSIT_TIME)이며, 직접 제안 또는 기준 정보가 없으면 null입니다. */
             aiBasis: "DISTANCE" | "TRANSIT_TIME" | null;
 
             name: string;
 
+            /** 장소 업종 또는 분류. 정보가 없으면 null입니다. */
             category: string | null;
 
+            /** 후보 장소의 전체 주소 */
             address: string;
 
+            /** 
+             * 지하철 노선 표시 문자열. 정보가 없으면 null입니다. 
+             * 2026.12.11 07:21 박수현 : 지하철 노선 무조건 인근 지하철로 보내 줄 수 없는지 확인 필요
+             * */
             subwayLine: string | null;
+
 
             latitude: number;
 
             longitude: number;
 
+            /** 외부 장소 데이터 식별자. 정보가 없으면 null입니다. 후보 식별에는 id를 사용합니다. */
             externalPlaceId: string | null;
 
             /** 제안자 수 */

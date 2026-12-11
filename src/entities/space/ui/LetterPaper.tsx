@@ -24,7 +24,7 @@ export const LetterPaper = ({ ref, title, subText, spaceHost, spaceName, spacePr
 
     return (
         <section className="fixed inset-0 text-center z-5 bg-bg-canvas">
-            <h2 className="sr-only">{spaceName} 모임 초대장</h2>
+            <h2 className="sr-only">{spaceName} 약속 초대장</h2>
             <div className="max-w-[390px] h-full mx-auto pt-[68px] bg-brand50">
                 <div className="flex flex-col w-full mt-[32px]">
                     <dl className="h-[96px]">

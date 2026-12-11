@@ -7,11 +7,11 @@ import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormVal
 import { Button } from "@/shared/ui/Button"
 import { Alert } from "@/shared/ui/Alert"
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer"
-import { useSpaceMutation } from "@/entities/space/mutation/useSpaceMutation"
-import { useFileUploadMutation } from "@/entities/upload/hooks/useFileUploadMutation"
 import { Portal } from "@/shared/ui/Portal"
 import { LoadingView } from "@/shared/ui/LoadingView"
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook"
+import { API_POST_SPACE_CREATE } from "@/entities/space/api/api.post.create.space"
+import { API_POST_PROFILE_IMG } from "@/entities/upload/api/api.profile.img"
 // import { useIndexedDBHook } from "@/entities/space/hooks/useIndexedDBHook"
 
 export const BtnSubmitSpaceInfo = () => {
@@ -23,10 +23,6 @@ export const BtnSubmitSpaceInfo = () => {
     const [ isLoadingView, SetIsLoadingView ] = useState(false);
 
     const { isNextSpaceInfo } = useSpaceFormValidataHook();
-
-    const { UploadProfileImg } = useFileUploadMutation();
-
-    const { CreateSpace } = useSpaceMutation();
 
     const { navigation, pathname } = useNavigateHook();
 
@@ -44,7 +40,7 @@ export const BtnSubmitSpaceInfo = () => {
 
             const { spaceName, spaceExpectMembers, spacePromiseSchedule, myNickname, myPassword, myProfileImg } = getValues();
 
-            const profileImg = myProfileImg ? await UploadProfileImg(myProfileImg as FormData) : null
+            const profileImg = myProfileImg ? await API_POST_PROFILE_IMG(myProfileImg as FormData) : null
 
             const data : PARAMS.API_POST_SPACE_CREATE = {
                 spaceName,
@@ -57,7 +53,7 @@ export const BtnSubmitSpaceInfo = () => {
                 }
             }
 
-            const newSpace = await CreateSpace(data);
+            const newSpace = await  API_POST_SPACE_CREATE(data);
 
             // await AddSpaceHistory(newSpace);
 
@@ -81,7 +77,7 @@ export const BtnSubmitSpaceInfo = () => {
             <BackgroundLayer>
                 <Alert
                     title="이 약속을 만들까요?"
-                    contents="장소 추천은 최대 1개까지 가능하며, 추천한 장소는 투표 후보로 함께 보여요!"
+                    contents="약속을 만들면 함께 하고 싶은 멤버에게 공유할 수 있도록 초대장을 만들어 드릴게요!"
                     cancenCallback={() => SetIsAlert(false)}
                     submitCallback={OnClickAlertSubmitCallback}
                     submitBtnText="모임 만들기"

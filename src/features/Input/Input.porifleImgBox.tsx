@@ -36,7 +36,7 @@ export const InputProfileImgBox = () => {
     return (
         <>
             <div>
-                <label className={`relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border-border-default rounded-[16px] overflow-hidden cursor-pointer`} htmlFor="inputProfileImg">
+                <label className={`relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border border-border-default rounded-[16px] overflow-hidden cursor-pointer`} htmlFor="inputProfileImg">
                     {
                         imgInfo && <img className="absolute top-0 left-0 w-full h-full" src={imgInfo.src} alt={imgInfo.alt} />
                     }

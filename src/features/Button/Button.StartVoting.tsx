@@ -6,7 +6,7 @@ import { Alert } from "@/shared/ui/Alert";
 import { LoadingView } from "@/shared/ui/LoadingView";
 import { Portal } from "@/shared/ui/Portal";
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
-import { API_POST_VOTING_START } from "@/entities/space/api/api.post.voting.start";
+import { API_POST_VOTING_START } from "@/entities/voting/api/api.post.voting.start";
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 
 export const BtnStartVoting = ({ disabled } : { disabled? : boolean }) => {

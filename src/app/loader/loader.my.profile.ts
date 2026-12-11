@@ -1,14 +1,14 @@
 import { redirect } from "react-router-dom";
 import { queryclient } from "../provider/QueryProvider";
 
-import { API_GET_PROFILE } from "@/entities/auth/api/api.me";
+import { API_GET_MY_PROFILE } from "@/entities/profile/api/api.get.my.profile";
 
 export async function LoaderMyProfile(roomId : string) {
     try {
 
         const data = await queryclient.query({
             queryKey : [import.meta.env.VITE_PROFILE_QUERY_KEY, roomId],
-            queryFn : () => API_GET_PROFILE()
+            queryFn : API_GET_MY_PROFILE
         })
 
         if(roomId !== data?.profile.spaceId) return redirect("/error/room")

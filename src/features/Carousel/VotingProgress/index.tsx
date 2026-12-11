@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperInstance } from 'swiper';
@@ -8,7 +8,9 @@ import { SvgArrowRight } from '@/shared/icon/svg.arrow.right';
 import { SvgArrowLeft } from '@/shared/icon/svg.arrow.left';
 
 import { RecommandPlaceVotingItem } from './components/RecommandPlaceVotingItem';
-import { useSpaceCandidatesHook } from '@/entities/space/hooks/useSpaceCandidatesHook';
+import { useVotingCandidatesHook } from '@/entities/voting/hooks/useVotingCandidatesHook';
+import { useVotingProgressStore } from '@/entities/space/store/useVotingProgressStore';
+import { useShallow } from 'zustand/shallow';
 
 export const CarouselVotingProgress = () => {
 
@@ -16,7 +18,18 @@ export const CarouselVotingProgress = () => {
 
     const swiperRef = useRef<SwiperInstance | null>(null);
 
-     const { candidates } = useSpaceCandidatesHook();
+    const { candidates } = useVotingCandidatesHook();
+
+    const { SetVotingTotal, UnInit } = useVotingProgressStore(useShallow(state => ({
+        UnInit : state.UnInit,
+        SetVotingTotal : state.SetVotingTotal
+    })));
+
+    useEffect(() => {
+       SetVotingTotal(candidates.length);
+
+       return () => { UnInit() }
+    },[candidates])
 
     return (
         <>

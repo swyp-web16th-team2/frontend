@@ -6,21 +6,21 @@ import { PromiseDate } from "@/entities/space/ui/PromiseDate";
 import { EnteredMember } from "@/entities/space/ui/EnteredMember";
 import { BtnStartVoting } from "@/features/Button/Button.StartVoting";
 
-import { useMeHook } from "@/entities/auth/hooks/useMeHook";
+import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
-import { useTasteCollectionSocketHook } from "@/entities/space/hooks/useTasteCollectionSocketHook";
+import { useVotingTasteCollectionSocketHook } from "@/entities/taste/hooks/useVotingTasteCollectionSocketHook";
 import { NotifyText } from "@/entities/space/ui/NotifyText";
-import { useSpaceTasteCollectionHook } from "@/entities/space/hooks/useSpaceTasteCollectionHook";
+import { useVotingTasteCollectionHook } from "@/entities/taste/hooks/useVotingTasteCollectionHook";
 
 export const VotingWating = () => {
 
-    const { mambers } = useSpaceTasteCollectionHook();
+    const { mambers } = useVotingTasteCollectionHook();
 
     const { spaceInquery } = useSpaceInqueryHook();
 
-    const { me } = useMeHook();
+    const { me } = useMyProfileHook();
 
-    const { Connect, Disconnect } = useTasteCollectionSocketHook();
+    const { Connect, Disconnect } = useVotingTasteCollectionSocketHook();
 
     const createdAt = Date.parse(spaceInquery?.meeting.createdAt ?? "");
     const expiredAt = Number.isFinite(createdAt)

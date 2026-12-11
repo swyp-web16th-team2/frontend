@@ -1,5 +1,5 @@
 import { queryclient } from "../provider/QueryProvider";
-import { API_GET_SPACE_TASTE_COLLECTION } from "@/entities/space/api/api.get.space.taste.collection";
+import { API_GET_SPACE_TASTE_COLLECTION } from "@/entities/taste/api/api.get.space.taste.collection";
 
 export async function LoaderSpaceTastesCollection(roomId : string) {
     try {
