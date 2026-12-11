@@ -60,7 +60,7 @@ export const BtnSubmitMyTaste = () => {
             console.log("err",err)
         }
     }
-console.log(tasteCollectionLength)
+
     return (
         <>
             

@@ -41,7 +41,7 @@ const StartingPointModel = {
 /** 오늘의 취향 선택 챕터 모델 */
 const SpaceTasteCollectionModel = {
   /** 오늘의 취향 */
-  tasteCollections : z.string().array().min(3, "취향을 3개 선택해주세요."),
+  tasteCollections : z.string().array(),
 
   /** 함께 방문하고 싶은 장소 */
   recommendPlace : z.object({

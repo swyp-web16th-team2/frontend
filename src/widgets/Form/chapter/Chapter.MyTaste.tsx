@@ -34,8 +34,6 @@ export const ChapterMyTaste = () => {
             clearTimeout(timer)
         },2000);
 
-        
-
     },[recommendPlaceId])
 
     return (

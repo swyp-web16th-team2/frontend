@@ -97,7 +97,7 @@ export const BtnRecommendPlace = ({ children } : LAYOUT_CHILD) => {
                                     장소를 알려주세요
                                 </h2>
                                 <SearchBar defaultValue={inputRecommendPlace??""} onInput={OnInputCallback} placeholder="장소를 입력해주세요"/>
-                                <ul className="h-[42px] mt-[12px] text-text-secondary text-label [&>li]:relative [&>li]:pl-[19px] [&>li]:break-keep [&>li:before]:content-[''] [&>li:before]:absolute [&>li:before]:top-[8px] [&>li:before]:left-[9px] [&>li:before]:inline-block [&>li:before]:size-[3px] [&>li:before]:bg-text-secondary [&>li:before]:rounded-full">
+                                <ul className="h-[42px] my-[12px_32px] text-text-secondary text-label [&>li]:relative [&>li]:pl-[19px] [&>li]:break-keep [&>li:before]:content-[''] [&>li:before]:absolute [&>li:before]:top-[8px] [&>li:before]:left-[9px] [&>li:before]:inline-block [&>li:before]:size-[3px] [&>li:before]:bg-text-secondary [&>li:before]:rounded-full">
                                     <li>장소는 최대 1개까지 추천할 수 있어요.</li>
                                     <li>추천한 장소는 투표 후보로 함께 보여요.</li>
                                 </ul>

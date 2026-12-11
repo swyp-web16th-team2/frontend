@@ -64,7 +64,7 @@ export const InvitationProfiles = () => {
                                 비밀번호를 입력해 주세요
                             </h2>
                             <article className="mt-[40px]">
-                                <div className="relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border-border-default rounded-[16px] overflow-hidden">
+                                <div className="relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border border-border-default rounded-[16px] overflow-hidden">
                                     {
                                         selectedProfile.photoUrl ? <img className="size-full" src={selectedProfile.photoUrl} alt={`${selectedProfile.nickname} 프로필 이미지`} /> : selectedProfile.nickname[0]
                                     }

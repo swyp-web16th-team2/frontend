@@ -60,14 +60,20 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
         }
         catch(err) {
             if(err instanceof HTTPError)  {
-                if(err.data.code === "INVALID_PIN") {
-                    setError("myPassword", {message : "비밀번호를 다시 입력해 주세요."});
-                    SetErrorText("비밀번호가 일치하지 않습니다.");
-                    const timer = setTimeout(() => {
-                        SetErrorText("");
-                        clearTimeout(timer);
-                    },2000)
+                switch (err.data.code) {
+                    case "INVALID_PIN":
+                        setError("myPassword", {message : "비밀번호를 다시 입력해 주세요."});
+                    break;
+                
+                    default:
+                        setError("myPassword", {message :err.data.message});
+                        break;
                 }
+                SetErrorText("비밀번호가 일치하지 않습니다.");
+                const timer = setTimeout(() => {
+                    SetErrorText("");
+                    clearTimeout(timer);
+                },2000)
             }
         }
     }
