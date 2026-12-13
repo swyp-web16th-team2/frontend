@@ -11,7 +11,7 @@ import { InputText } from "@/shared/ui/InputText";
 
 export const InputPassword = () => {
 
-    const { control, register} = useFormContext<FORM.SPACE_MY_PROFILE_ITEM>();
+    const { control, register } = useFormContext<FORM.SPACE_MY_PROFILE_ITEM>();
 
     const { errors } = useFormState({control, name : "myPassword"});
 

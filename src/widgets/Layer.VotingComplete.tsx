@@ -1,7 +1,13 @@
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook"
 import { SvgCircleCheckedBrand } from "@/shared/icon/svg.circle.checked"
 import { Button } from "@/shared/ui/Button"
+import { Link } from "react-router-dom";
 
 export const LayerVotingComplete = () => {
+
+    const { spaceInquery } = useSpaceInqueryHook();
+
+    console.log(spaceInquery?.meeting.id)
 
     return (
         <>
@@ -14,7 +20,7 @@ export const LayerVotingComplete = () => {
                 </p>
             </section>        
             <div className="h-[80px] pt-[12px]">  
-                <Button onClick={() => alert("작업중")} className="w-full text-text-on-brand text-label bg-brand600">확인</Button>
+                <Button as={Link} to={`/space/voting/${spaceInquery?.spaceId}/result/${spaceInquery?.meeting.id}/wating`} className="w-full text-text-on-brand text-label bg-brand600">확인</Button>
             </div>
         </>
     )

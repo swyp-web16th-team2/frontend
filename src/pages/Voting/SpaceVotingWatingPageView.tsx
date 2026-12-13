@@ -1,7 +1,7 @@
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
-import { HeaderSpaceRoom } from "@/widgets/Header/Header.SpaceRoom";
+import { HeaderMeetingShare } from "@/widgets/Header/Header.MeetingShare";
 import { VotingWating } from "@/widgets/Voting/Voting.Wating";
 
 const SpaceVotingWatingPageView = () => {
@@ -11,7 +11,7 @@ const SpaceVotingWatingPageView = () => {
             <BackgroundWrapper className="bg-bg-canvas">
                 <Inner className="bg-[#fff]">
                     <main>
-                        <HeaderSpaceRoom/>
+                        <HeaderMeetingShare/>
                         <VotingWating/>
                         <div id="portal-snackbar"/>
                     </main>               

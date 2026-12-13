@@ -1,15 +1,10 @@
-import { useNicknameLayerStore } from "@/entities/nicknames/store/useNicknameLayerStore";
-
 import { BtnSetNickNameLayer } from "@/features/Button/Button.SetNicknameLayer";
 
 import { InputNickname } from "@/features/Input/Input.nickname"
-import { InputNicknameLayer } from "@/features/Input/Input.nickname.layer";
 import { InputPassword } from "@/features/Input/Input.password"
 import { InputProfileImgBox } from "@/features/Input/Input.porifleImgBox"
 
 export const ChapterMyProfile = ({ spaceName } : { spaceName? : string }) => {
-
-    const isLayer = useNicknameLayerStore(state => state.isLayer);
 
     return (
         <>
@@ -35,8 +30,6 @@ export const ChapterMyProfile = ({ spaceName } : { spaceName? : string }) => {
                     <BtnSetNickNameLayer/>
                 </div>
             </section>
-
-            { isLayer && <InputNicknameLayer/> }
         </>
     )
 }

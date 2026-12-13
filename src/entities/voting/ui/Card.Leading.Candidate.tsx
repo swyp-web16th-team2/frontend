@@ -1,0 +1,5 @@
+export const CardLeadingCandidate = () => {
+    return (
+        <></>
+    )
+}

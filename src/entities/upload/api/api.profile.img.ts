@@ -3,16 +3,12 @@ import { CLIENT_API } from "@/shared/api/instance";
 export async function API_POST_PROFILE_IMG(param : FormData) {
 
     try {
-        const api = await CLIENT_API("uploads/profile-photo", {
+        const result = await CLIENT_API("uploads/profile-photo", {
             method : "post",
             body : param
-        });
+        }).json<API_SUCCESS.API_POST_PROFILE_IMG>();
 
-        if(!api.ok) return
-
-        const result = await api.json() as API_SUCCESS.API_POST_PROFILE_IMG
-
-        return result?.photoUrl
+        return result?.photoUrl??null
     }
     catch(err) { 
         console.log(err);

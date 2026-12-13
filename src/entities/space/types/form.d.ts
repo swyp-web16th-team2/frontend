@@ -1,4 +1,6 @@
-import type { SpaceCreateSchema, SpaceInfoShema, SpaceMyProfileShema, SpaceStartingPointSchema, SpaceTasteCollectionShema } from "@/model/model.space"
+import type z from "zod";
+
+import type { SpaceCreateSchema, SpaceInfoShema, SpaceMyProfileShema, SpacePatchShchema, SpaceStartingPointSchema, SpaceTasteCollectionShema } from "@/model/model.space"
 
 declare global {
     namespace FORM {
@@ -11,6 +13,9 @@ declare global {
         type SPACE_STARTING_POINT_ITEM = z.infer<typeof SpaceStartingPointSchema>
 
         type SPACE_TASTE_COLLECTION = z.infer<typeof SpaceTasteCollectionShema>
+
+        type SPACE_PATCH_ITEM = z.infer<typeof SpacePatchShchema>
+
     }
 }
 

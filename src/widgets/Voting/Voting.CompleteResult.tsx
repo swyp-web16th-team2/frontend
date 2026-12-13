@@ -1,24 +1,16 @@
-import { useLayoutEffect, useState } from "react"
+import { useState } from "react"
 
 import { CarouselVotingCompleteResult } from "@/features/Carousel/VotingCompleteResult";
-import { Button } from "@/shared/ui/Button";
 import { Alert } from "@/shared/ui/Alert";
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 import { useNavigate } from "react-router-dom";
+import { ButtonSubmitVotingConfirm } from "@/features/Button/submit/Button.SubmitVotingConfirm";
 
 export const VotingCompleteResult = () => {
 
     const [ isPopup, SetIsPopup ] = useState(false);
 
     const navigation = useNavigate();
-
-    useLayoutEffect(() => {
-        document.body.setAttribute("class","brand50-bg");
-
-        return () => {
-            document.body.setAttribute("class","");
-        }
-    },[])
 
     return (
         <>
@@ -31,7 +23,7 @@ export const VotingCompleteResult = () => {
                 <CarouselVotingCompleteResult/>
             </section>
             <div className="relative h-[76px] pt-[12px]">
-                <Button onClick={() => SetIsPopup(true)} className="w-full text-text-on-brand bg-brand600">이 장소로 확정할게요!</Button>
+                <ButtonSubmitVotingConfirm/>
             </div>
 
             {

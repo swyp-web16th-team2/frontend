@@ -1,100 +1,116 @@
-import { openDB, type IDBPDatabase } from "idb"
+import { openDB, unwrap, type IDBPDatabase } from "idb"
 import { useCallback } from "react";
 
 const DB_NAME = String(import.meta.env.VITE_INDEXED_DB_NAME);
-const VERSION = Number(import.meta.env.VITE_INDEXED_DB_VERSION);
+const VERSION = Number(import.meta.env.VITE_INDEXED_DB_VERSION) + 1;
 const STORE_NAME = String(import.meta.env.VITE_INDEXED_DB_STORE_NAME);
 
-type SpaceMeeting = ITEM.SPACE_INFO["meeting"];
+type SpaceMeeting = Pick<ITEM.HOME, "meetingName" | "scheduledAt" | "memberCount" | "spaceId" | "meetingId"> & {
+    placeName: string | undefined;
+};
+
+type StoredMeeting = SpaceMeeting | ITEM.SPACE_INFO["meeting"];
 
 type SpaceHistoryRecord = {
     spaceId: ITEM.SPACE_INFO["spaceId"];
-    profile: ITEM.SPACE_INFO["profile"];
-    metting?: SpaceMeeting | SpaceMeeting[];
-    meeting?: SpaceMeeting;
-    createdAt: string;
-    updatedAt?: number;
+    metting?: StoredMeeting | StoredMeeting[];
+    meeting?: StoredMeeting;
 };
 
-function GetMeetings(record?: SpaceHistoryRecord): SpaceMeeting[] {
-    const meetings = record?.metting ?? record?.meeting;
-    return Array.isArray(meetings) ? meetings : meetings ? [meetings] : [];
+function getMeetings(record: SpaceHistoryRecord): SpaceMeeting[] {
+    const meetings = record.metting ?? record.meeting;
+    if (!meetings) return [];
+
+    return (Array.isArray(meetings) ? meetings : [meetings]).map((meeting) => {
+        if ("meetingId" in meeting) return meeting;
+
+        return {
+            meetingName: meeting.name,
+            scheduledAt: meeting.scheduledAt,
+            memberCount: meeting.currentMembers,
+            placeName: undefined,
+            spaceId: record.spaceId,
+            meetingId: meeting.id,
+        };
+    });
 }
 
-function GetDB() : Promise<IDBPDatabase> {
+function getDB(): Promise<IDBPDatabase> {
     return openDB(DB_NAME, VERSION, {
-        upgrade(db) {
-            if(!db.objectStoreNames.contains(STORE_NAME)) {
-                db.createObjectStore(STORE_NAME, {keyPath : "spaceId"});
+        upgrade(db, _oldVersion, _newVersion, transaction) {
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME);
+                return;
             }
-        }
-    })
+
+            const store = transaction.objectStore(STORE_NAME);
+            if (store.keyPath === null) return;
+
+            const request = unwrap(store).getAll();
+            request.onsuccess = () => {
+                const records: SpaceHistoryRecord[] = request.result;
+                const database = unwrap(db);
+                database.deleteObjectStore(STORE_NAME);
+                const history = database.createObjectStore(STORE_NAME);
+
+                for (const record of records) {
+                    history.put(getMeetings(record), record.spaceId);
+                }
+            };
+        },
+    });
 }
 
 export const useIndexedDBHook = () => {
-
-    async function GetSpaceHistory() {
-        const db = await GetDB();
-        const history: SpaceHistoryRecord[] = await db.getAll(STORE_NAME);
-        const latest = history.sort((a, b) => (a.updatedAt ?? 0) - (b.updatedAt ?? 0)).at(-1);
-
-        return latest ? { ...latest, metting: GetMeetings(latest) } : null;
+    async function GetSpaceMeetingHistory(spaceId: string): Promise<SpaceMeeting[]> {
+        const db = await getDB();
+        return (await db.get(STORE_NAME, spaceId)) ?? [];
     }
 
-    const AddSpaceHistory = useCallback(async (item : ITEM.SPACE_INFO) => {
+    const AddSpaceMeetingHistory = useCallback(async (item : ITEM.HOME) => {
 
         if(!item) return console.log("item undefined",item);
 
-        const db = await GetDB();
+        const db = await getDB();
 
         const transaction = db.transaction(STORE_NAME, "readwrite");
         const store = transaction.store;
-        const existing: SpaceHistoryRecord | undefined = await store.get(item.spaceId);
-        const meetings = [...GetMeetings(existing)];
-        const meetingIndex = meetings.findIndex((meeting) => meeting.id === item.meeting.id);
+        const meetings: SpaceMeeting[] = (await store.get(item.spaceId)) ?? [];
+        const meetingIndex = meetings.findIndex((meeting) => meeting.meetingId === item.meetingId);
+        const meeting: SpaceMeeting = {
+            meetingName: item.meetingName,
+            scheduledAt: item.scheduledAt,
+            memberCount: item.memberCount,
+            placeName: item.confirmedPlace?.name,
+            spaceId: item.spaceId,
+            meetingId: item.meetingId,
+        };
 
         if (meetingIndex === -1) {
-            meetings.push(item.meeting);
+            meetings.push(meeting);
         } else {
-            meetings[meetingIndex] = item.meeting;
+            meetings[meetingIndex] = meeting;
         }
 
-        const data = {
-            spaceId : item.spaceId,
-            profile : item.profile,
-            metting : meetings,
-            ...(store.keyPath === "mbti" ? { mbti: item.spaceId } : {}),
-        };
         await Promise.all([
-            store.put(data),
+            store.put(meetings, item.spaceId),
             transaction.done,
         ]);
 
     }, []);
 
-    const DeleteSpaceHistory = useCallback(async (spaceId: string, meetingId: string) => {
-        const db = await GetDB();
+    const DeleteSpaceMeetingHistory = useCallback(async (spaceId: string, meetingId: string) => {
+        const db = await getDB();
         const transaction = db.transaction(STORE_NAME, "readwrite");
         const store = transaction.store;
-        const existing: SpaceHistoryRecord | undefined = await store.get(spaceId);
+        const meetings: SpaceMeeting[] = (await store.get(spaceId)) ?? [];
+        const remaining = meetings.filter((meeting) => meeting.meetingId !== meetingId);
 
-        if (existing) {
-            const meetings = GetMeetings(existing);
-            const remaining = meetings.filter((meeting) => meeting.id !== meetingId);
-
-            if (remaining.length !== meetings.length) {
-                const updated = { ...existing, metting: remaining };
-                delete updated.meeting;
-                await Promise.all([
-                    store.put(updated),
-                    transaction.done,
-                ]);
-                return;
-            }
-        }
-
-        await transaction.done;
+        await Promise.all([
+            remaining.length !== meetings.length ? store.put(remaining, spaceId) : undefined,
+            transaction.done,
+        ]);
     }, []);
 
-    return { GetSpaceHistory, AddSpaceHistory, DeleteSpaceHistory }
+    return { GetSpaceMeetingHistory, AddSpaceMeetingHistory, DeleteSpaceMeetingHistory }
 }

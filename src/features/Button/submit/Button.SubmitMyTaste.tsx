@@ -6,12 +6,10 @@ import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormVal
 import { Alert } from "@/shared/ui/Alert";
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useFormContext, useFormState } from "react-hook-form";
-import { useSetTasteMutation } from "@/entities/space/mutation/useSetTasteMutation";
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
-
-
+import { API_PUT_TASTES } from "@/entities/taste/api/api.put.tastes";
 
 export const BtnSubmitMyTaste = () => {
 
@@ -19,13 +17,13 @@ export const BtnSubmitMyTaste = () => {
 
     const [ isComplete, SetIsComplete ] = useState(false);
 
+    const { roomId } = useParams();
+
     const { handleSubmit,getValues, control } = useFormContext<FORM.SPACE_TASTE_COLLECTION & FORM.SPACE_STARTING_POINT_ITEM>();
 
     const { isSubmitting } = useFormState({control})
 
     const { tasteCollectionLength } = useSpaceFormValidataHook();
-
-    const { SetTastes } = useSetTasteMutation();
 
     const location = useLocation();
 
@@ -52,7 +50,7 @@ export const BtnSubmitMyTaste = () => {
                 proposedPlace : recommendPlace??null
             }
 
-            await SetTastes(data);
+            await API_PUT_TASTES(roomId as string, data)
             
             navigation(`${location.pathname}/saved`);
         }

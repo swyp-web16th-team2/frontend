@@ -5,17 +5,12 @@ import { FormProvider, useForm } from "react-hook-form"
 import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginationStore";
 
 import { ChapterSpaceInfo } from "./chapter/Chapter.SpaceInfo";
-// import { useMyProfileHook } from "@/entities/auth/hooks/useMyProfileHook";
 import { BtnLoopSubmitSpaceInfo } from "@/features/Button/Button.LoopSubmitSpaceInfo";
 
 export const FormLoopCreateSpace = () => {
 
-    // const { me } = useMyProfileHook();
-
-    const method = useForm<FORM.SPACE_MY_PROFILE_ITEM & FORM.SPACE_INFO_ITEM>({
+    const method = useForm<FORM.SPACE_INFO_ITEM>({
         defaultValues : {
-            myNickname : "s",
-            myPassword : "",
             spaceName : "",
             spacePromiseSchedule : "",
             spaceExpectMembers : 2,
@@ -29,7 +24,7 @@ export const FormLoopCreateSpace = () => {
     return (
         <FormProvider {...method}>
             <form>
-                <div className="min-h-[calc(100dvh-132px)]">
+                <div className="min-h-[calc(100dvh-132px)] pt-[20px]">
                     <ChapterSpaceInfo/>
                 </div>
                 <div className="w-full h-[68px] mt-[16px]">

@@ -12,7 +12,7 @@ export const SvgFace = (props: SVGProps<SVGSVGElement>) => {
         >
             <path
                 d="M52.5 30C52.5 42.4264 42.4264 52.5 30 52.5C17.5736 52.5 7.5 42.4264 7.5 30C7.5 17.5736 17.5736 7.5 30 7.5C42.4264 7.5 52.5 17.5736 52.5 30Z"
-                stroke-width="4.5"
+                strokeWidth="4.5"
                 stroke="#DADEE3"
             />
             <path
@@ -25,8 +25,8 @@ export const SvgFace = (props: SVGProps<SVGSVGElement>) => {
             />
             <path
                 d="M24.375 37.875H35.625"
-                stroke-width="4.5"
-                stroke-linecap="round"
+                strokeWidth="4.5"
+                strokeLinecap="round"
                 stroke="#DADEE3"
             />
         </svg>

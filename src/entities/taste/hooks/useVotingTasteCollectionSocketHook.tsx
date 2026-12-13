@@ -11,15 +11,15 @@ import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 
 export const useVotingTasteCollectionSocketHook = () => {
 
+    const socket = useRef<Socket | null>(null);
+
+    const { roomId } = useParams();
+
     const { spaceInquery } = useSpaceInqueryHook();
 
     const { RefetchTastesCollection } = useVotingTasteCollectionHook();
 
     const { navigation } = useNavigateHook();
-
-    const socket = useRef<Socket | null>(null);
-
-    const { roomId } = useParams();
 
     function Connect() {
         socket.current?.emit(

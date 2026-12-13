@@ -19,9 +19,7 @@ export const InputSpaceName = () => {
                 text="최대 8자까지 입력할 수 있어요"
                 errorText={errors.spaceName?.message??""}
             >
-                <>
-                    {!errors.spaceName?.message && <span>{currentValue.length}/8</span>}
-                </>
+                <span>{currentValue.length}/8</span>
             </InputText>
         </>
     )

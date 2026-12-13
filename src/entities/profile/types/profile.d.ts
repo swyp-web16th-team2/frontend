@@ -14,8 +14,17 @@ declare global {
         isHost: boolean;
     }
 
+    namespace PARAMS {
+        interface API_PATCH_MY_PROFILE {
+            nickname: string;
+            photoUrl: string | null;
+        }
+    }
+
     namespace API_SUCCESS {
-        type API_GET_PROFILE = ITEM.PROFILE
+        type API_GET_PROFILE = ITEM.PROFILE;
+
+        type API_PATCH_MY_PROFILE = ITEM.PROFILE;
     }
 
     namespace ITEM {

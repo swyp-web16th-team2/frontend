@@ -1,7 +1,7 @@
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
-import { HeaderSpaceRoom } from "@/widgets/Header/Header.SpaceRoom";
+import { HeaderMeetingShare } from "@/widgets/Header/Header.MeetingShare";
 import { VotingProgress } from "@/widgets/Voting/Voting.Progress";
 
 
@@ -12,7 +12,7 @@ const SpaceVotingProgressPageView = () => {
             <BackgroundWrapper className="bg-brand50">
                 <Inner>
                     <main>
-                        <HeaderSpaceRoom className="bg-brand50"/>
+                        <HeaderMeetingShare className="bg-brand50"/>
                         <VotingProgress/>
                     </main>                
                 </Inner>

@@ -41,7 +41,7 @@ const StartingPointModel = {
 /** 오늘의 취향 선택 챕터 모델 */
 const SpaceTasteCollectionModel = {
   /** 오늘의 취향 */
-  tasteCollections : z.string().array(),
+  tasteCollections : z.string().array().min(1),
 
   /** 함께 방문하고 싶은 장소 */
   recommendPlace : z.object({
@@ -68,6 +68,20 @@ const SpaceTasteCollectionModel = {
   }).optional()
 }
 
+/** 프로필 수정 모델 */
+const MyProfilePatchSchemaModel = {
+  myNickname : MyProfileSchemaModel.myNickname,
+
+  myProfileImg : MyProfileSchemaModel.myProfileImg,
+}
+
+/** 약속 수정 모델 */
+const SpacePatchShchemaModel = {
+  spaceName : SpaceInfoSchemaModel.spaceName,
+  spacePromiseSchedule : SpaceInfoSchemaModel.spacePromiseSchedule,
+  meetingName : z.string().min(1, "약속이름을 입력해주세요.")
+}
+
 /** 프로필 정보 폼 챕터 스키마 */
 export const SpaceMyProfileShema = z.object(MyProfileSchemaModel);
 
@@ -85,3 +99,10 @@ export const SpaceCreateSchema = z.object({
     ...MyProfileSchemaModel,
     ...SpaceInfoSchemaModel,
 })
+
+/** 모임홈 내정보 수정 스키마 */
+export const SpaceMyProfilePatchSchema = z.object(MyProfilePatchSchemaModel);
+
+/** 약속 수정 스키마  */
+export const SpacePatchShchema = z.object(SpacePatchShchemaModel)
+

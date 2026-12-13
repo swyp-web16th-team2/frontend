@@ -85,9 +85,6 @@
     --color-border-focus : var(--color-gray700);
     --color-border-error : var(--color-red700);
     --color-border-brand : var(--color-brand700);
-
-   
-
 }
 
 body {
@@ -97,6 +94,10 @@ body {
 
 button {
     cursor: pointer;
+}
+
+#promise-schedule-picker .react-datepicker-popper {
+    z-index: 1000;
 }
 
 .unknownBox {

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useLocation, useNavigate } from "react-router-dom"
+import { useParams } from "react-router-dom"
 
 // import { useFormContext } from "react-hook-form"
 
@@ -8,16 +8,22 @@ import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormVal
 import { Button } from "@/shared/ui/Button"
 import { Alert } from "@/shared/ui/Alert"
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer"
+import { API_POST_CREATE_SPACE_MEETING } from "@/entities/space/api/api.post.create.space.meeting"
+import { useFormContext } from "react-hook-form"
+import { useNavigateHook } from "@/shared/hooks/useNavigateHook"
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook"
 
 export const BtnLoopSubmitSpaceInfo = () => {
 
-    // const { getValues } = useFormContext<SPACE_MY_PROFILE_ITEM & FORM.SPACE_INFO_ITEM>();
+    const { getValues } = useFormContext<FORM.SPACE_INFO_ITEM>();
+
+    const { roomId } = useParams();
 
     const [ isComplete, SetIsComplete ] = useState(false);
 
-    const navigation = useNavigate();
+    const { navigation } = useNavigateHook();
 
-    const location = useLocation();
+    const { RefetchSpaceImnquery } = useSpaceInqueryHook();
 
     const { isNextSpaceInfo } = useSpaceFormValidataHook();
 
@@ -26,27 +32,22 @@ export const BtnLoopSubmitSpaceInfo = () => {
         if(isNextSpaceInfo) SetIsComplete(true);
     }
 
-    function OnClickAlertSubmitCallback() {
+    async function OnClickAlertSubmitCallback() {
 
-        // const { myNickname, myPassword, spaceName, spacePromiseSchedule } = getValues();
+        const { spaceName, spaceExpectMembers, spacePromiseSchedule } = getValues();
 
-        // const profile = {
-        //     id : `profile-${mockup.profiles.length}`,
-        //     nickname : myNickname,
-        //     password : myPassword,
-        // }
+        const data : PARAMS.API_POST_CREATE_SPACE_MEETING = {
+            meetingName : spaceName,
+            scheduledAt : spacePromiseSchedule,
+            expectedMembers : spaceExpectMembers
+        }
 
-        // const space = {
-        //     id : `space-${mockup.profiles.length}`,
-        //     title : spaceName,
-        //     schedule : spacePromiseSchedule,
-        //     members : [ profile.id ]
-        // }
+        const newSpace = await API_POST_CREATE_SPACE_MEETING(roomId as string, data);
 
-        // mockup.profiles.push(profile);
-        // mockup.spaces.push(space);
+        await RefetchSpaceImnquery();
 
-        navigation(`${location.pathname}/space-1/complete`);
+        navigation(`/space/create/${newSpace?.spaceId}/complete`);
+
     }
 
     return (

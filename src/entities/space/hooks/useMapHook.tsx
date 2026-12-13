@@ -11,19 +11,27 @@ const maxLevel = Math.max(DEFAULT_MIN_ZOOM_LEVEL, DEFAULT_MAX_ZOOM_LEVEL);
 const minLevel = Math.min(DEFAULT_MIN_ZOOM_LEVEL, DEFAULT_MAX_ZOOM_LEVEL);
 const startLevel = Math.max(minLevel, Math.min(maxLevel, DEFAULT_INITIAL_ZOOM_LEVEL));
 
-export const useMapHook = (
-    x: number,
-    y: number,
-    around: ITEM.PLACE_AROUND[],
-    centerTarget: Pick<ITEM.PLACE_AROUND, "longitude" | "latitude"> | undefined,
-    selectedPlaceId: string | undefined,
-    onPlaceSelect: (id: string) => void,
-    onMapClick: () => void,
-    onDragEnd: (longitude: number, latitude: number) => boolean,
-    searchRadiusM: number | undefined,
-    searchLongitude: number,
-    searchLatitude: number,
-) => {
+interface MapOptions {
+    x?: number;
+    y?: number;
+    draggable?: boolean;
+    showCenterMarker?: boolean;
+    around?: ITEM.PLACE_AROUND[];
+    centerTarget?: Pick<ITEM.PLACE_AROUND, "longitude" | "latitude">;
+    selectedPlaceId?: string;
+    onPlaceSelect?: (id: string) => void;
+    onMapClick?: () => void;
+    onDragEnd?: (longitude: number, latitude: number) => boolean;
+    searchRadiusM?: number;
+    searchLongitude?: number;
+    searchLatitude?: number;
+}
+
+export const useMapHook = ({
+    x, y, draggable = true, showCenterMarker = false, around, centerTarget,
+    selectedPlaceId, onPlaceSelect, onMapClick, onDragEnd, searchRadiusM,
+    searchLongitude = x, searchLatitude = y,
+}: MapOptions) => {
     const mapRef = useRef<HTMLDivElement>(null);
     const [map, setMap] = useState<kakao.maps.Map | null>(null);
     const [selectedMarkerContent] = useState(() => {
@@ -42,29 +50,43 @@ export const useMapHook = (
     }, [map, centerTarget]);
 
     useEffect(() => {
+        if (x === undefined || y === undefined || !Number.isFinite(x) || !Number.isFinite(y)) return;
+
+        const container = mapRef.current;
+        if (!container) return;
+
         let active = true;
+        let centerMarker: kakao.maps.Marker | undefined;
 
         void LoadKakaoMaps().then((maps) => {
-            if (!active || !mapRef.current) return;
+            if (!active) return;
 
-            setMap(new maps.Map(mapRef.current, {
-                center: new maps.LatLng(y, x),
+            const center = new maps.LatLng(y, x);
+            const instance = new maps.Map(container, {
+                center,
                 level: startLevel,
                 minLevel,
                 maxLevel,
-                draggable: true,
-            }));
+                draggable,
+            });
+            if (showCenterMarker) {
+                centerMarker = new maps.Marker({ position: center });
+                centerMarker.setMap(instance);
+            }
+            setMap(instance);
         }).catch((error: unknown) => {
             if (active) console.error(error);
         });
 
         return () => {
             active = false;
+            centerMarker?.setMap(null);
+            container.replaceChildren();
         };
-    }, [x, y]);
+    }, [x, y, draggable, showCenterMarker]);
 
     useEffect(() => {
-        if (!map || !searchRadiusM) return;
+        if (!map || !searchRadiusM || x === undefined || y === undefined) return;
 
         const { LatLng, Polygon } = window.kakao.maps;
         const outer = [
@@ -81,7 +103,7 @@ export const useMapHook = (
     }, [map, searchRadiusM, x, y]);
 
     useEffect(() => {
-        if (!map) return;
+        if (!map || !onMapClick) return;
 
         const { event } = window.kakao.maps;
         event.addListener(map, "click", onMapClick);
@@ -90,7 +112,7 @@ export const useMapHook = (
     }, [map, onMapClick]);
 
     useEffect(() => {
-        if (!map) return;
+        if (!map || !draggable || !onDragEnd || searchLatitude === undefined || searchLongitude === undefined) return;
 
         const { event } = window.kakao.maps;
         const handleDragEnd = () => {
@@ -102,10 +124,10 @@ export const useMapHook = (
 
         event.addListener(map, "dragend", handleDragEnd);
         return () => event.removeListener(map, "dragend", handleDragEnd);
-    }, [map, onDragEnd, searchLatitude, searchLongitude]);
+    }, [map, draggable, onDragEnd, searchLatitude, searchLongitude]);
 
     useEffect(() => {
-        if (!map) return;
+        if (!map || !around || !onPlaceSelect) return;
 
         const { LatLng, CustomOverlay } = window.kakao.maps;
         const removeMarkers: (() => void)[] = [];

@@ -4,36 +4,35 @@ import "./css/globals.css"
 
 import { LayoutWrapper } from './ui/LayoutWrapper'
 
-import { LoaderSpaceInfo } from './loader/loader.space.info'
-import { LoaderMyProfile } from './loader/loader.my.profile'
-// import { LoaderRecommandPlaceCollection } from './loader/loader.recommand.place.collection'
-
 import IndexPageView from '@/pages/IndexPageView'
 import CreateSpaceFormPageView from '@/pages/CreateSpaceFormPageView'
-// import SpaceVotingPageView from '@/pages/SpaceVotingPageView'
 import CreateSpaceCompletePageView from '@/pages/CreateSpaceCompletePageView'
 import MyTasteSpaceFormPageView from '@/pages/MyTasteSpaceFormPageView'
 import SpaceInvitationPageView from '@/pages/Invitation/SpaceInvitationPageView'
 import SpaceInvitationFormProfilePageView from '@/pages/Invitation/SpaceInvitationFormProfilePageView'
-// import LoopCreateSpaceFormPageView from '@/pages/LoopCreateSpaceFormPageView'
-// import LoopMyTasteSpaceFormPageView from '@/pages/LoopMyTasteSpaceFormPageView'
+
 import MyTasteSavedPageView from '@/pages/MyTasteSavedPageView'
 import SpaceVotingWatingPageView from '@/pages/Voting/SpaceVotingWatingPageView'
 import SelectedProfilePageView from '@/pages/SelectedProfilePageView'
-import { LoaderRandomNickname } from './loader/loader.random.nickname'
+import { LoaderRandomNickname } from '../entities/nicknames/loader/loader.random.nickname'
 import SpaceInvitationFormMytastePageView from '@/pages/Invitation/SpaceInvitationFormMytastePageView'
-import { LoaderSpaceProfiles } from './loader/loader.space.profiles'
-import { LoaderSpaceTastesCollection } from './loader/loader.space.tastes.collection'
+
+import { LoaderSpaceTastesCollection } from '../entities/taste/loader/loader.space.tastes.collection'
 import ErrorPageView from '@/pages/ErrorPageView'
 import SpaceVotingEntrancePageView from '@/pages/Voting/SpaceVotingEntrancePageView'
 import SpaceVotingProgressPageView from '@/pages/Voting/SpaceVotingProgressPageView'
 import SpaceVotingCompletePageView from '@/pages/Voting/SpaceVotingCompletePageView'
 import SpaceVotingCompleteWatingPageView from '@/pages/Voting/SpaceVotingCompleteWatingPageView'
-// import SpaceVotingEntrancePageView from '@/pages/SpaceVotingEntrancePageView'
-// import SpaceVotingProgressPageView from '@/pages/SpaceVotingProgressPageView'
-// import SpaceVotingCompletePageView from '@/pages/SpaceVotingCompletePageView'
-// import SpaceVotingCompleteWatingPageView from '@/pages/SpaceVotingCompleteWatingPageView'
-// import SpaceVotingCompleteResultPageView from '@/pages/SpaceVotingCompleteResultPageView'
+import { LoaderSpaceInfo } from '@/entities/space/loader/loader.space.info'
+import { LoaderMyProfile } from '@/entities/profile/loader/loader.my.profile'
+import { LoaderSpaceProfiles } from '@/entities/profile/loader/loader.space.profiles'
+import SpaceVotingCompleteResultPageView from '@/pages/Voting/SpaceVotingCompleteResultPageView'
+import SpaceRoomPageView from '@/pages/Room/SpaceRoomPageView'
+import { SpaceRoomWrapper } from './components/SpaceRoomWrapper'
+import SpaceRoomMapPageView from '@/pages/Room/SpaceRoomMapPageView'
+import SpaceRoomHistoryPageView from '@/pages/Room/SpaceRoomHistoryPageView'
+import SpaceRoomCreateFormPageView from '@/pages/Room/SpaceRoomCreateFormPageView'
+import SpaceVotingConfirmationPageView from '@/pages/Voting/SpaceVotingConfirmationPageView'
 
 const App = () => {
     return (
@@ -87,69 +86,6 @@ const App = () => {
                                             }
                                         ]
                                     }
-                                    // {
-                                    //     path : ":userId",
-                                    //     loader : async ({ params }) => LoaderMyProfile(params.userId as string),
-                                    //     // errorElement : <>error</>,
-                                    //     children : [
-                                    //         /** 모임 초기 생성 */
-                                    //         {
-                                    //             path : ":roomId",
-                                    //             children : [
-                                    //                 /** 모임 생성 완료 */
-                                    //                 {
-                                    //                     path : "complete",
-                                    //                     element : <CreateSpaceCompletePageView/>
-                                    //                 },
-                                    //                 /** 모임 생성 후 내 취향 입력 */
-                                    //                 {
-                                    //                     path : "mytaste",
-                                    //                     children : [
-                                    //                         {
-                                    //                             index : true,
-                                    //                             element : <MyTasteSpaceFormPageView/>,
-                                    //                         },
-                                    //                         {
-                                    //                             path : "saved",
-                                    //                             element : <MyTasteSavedPageView/>
-                                    //                         }
-                                    //                     ]
-                                    //                 }
-                                    //             ]
-                                    //         },
-                                    //         /** 모임 생성 반복 */
-                                    //         {
-                                    //             path : "loop",
-                                    //             children : [
-                                    //                 /** 모임 정보 입력 */
-                                    //                 {
-                                    //                     index : true,
-                                    //                     element : <LoopCreateSpaceFormPageView/>
-                                    //                 },
-                                    //                 /** 모임 반복 생성 완료 */
-                                    //                 {
-                                    //                     path : ":roomId",
-                                    //                     // loader : async ({params}) => LoaderSpaceInfo(params.roomId as string),
-                                    //                     children : [
-                                    //                         {
-                                    //                             path : "complete",
-                                    //                             element : <CreateSpaceCompletePageView/>,
-                                    //                         },
-                                    //                         {
-                                    //                             path : "mytaste",
-                                    //                             children : [
-                                    //                                 {
-                                    //                                     index : true,
-                                    //                                     element : <LoopMyTasteSpaceFormPageView/>
-                                    //                                 }
-                                    //                             ]
-                                    //                         }
-                                    //                     ]
-                                    //                 }
-                                    //             ]
-                                    //         }
-                                    //     ]
-                                    // },
                                 ]
                             },
                             /** 약속 장소 투표방 관련 */
@@ -188,13 +124,23 @@ const App = () => {
                                             }
                                         ]
                                     },
-                                    /** 투표 완료 대기방 */
+                                    /** 투표 완료 */
                                     {
                                         path : "result/:meetingId",
                                         children : [
+                                            /**  투표 완료 대기방 */
                                             {
                                                 path : "wating",
                                                 element : <SpaceVotingCompleteWatingPageView/>
+                                            },
+                                            /** 투표 장소 확정 방 */
+                                            {
+                                                path : "confirm",
+                                                element : <SpaceVotingCompleteResultPageView/>
+                                            },
+                                            {
+                                                path : "complete",
+                                                element : <SpaceVotingConfirmationPageView/>
                                             }
                                         ]
                                     }
@@ -207,6 +153,7 @@ const App = () => {
                                 children : [
                                     /** 초대장 페이지 */
                                     {
+                                        
                                         index : true,
                                         element : <SpaceInvitationPageView/>,
                                     },
@@ -241,6 +188,44 @@ const App = () => {
                                     }
                                 ]
                             },
+                            /** 모임 홈 관련 */
+                            {
+                                path : "room/:roomId",
+                                children : [
+                                    {
+                                        element : <SpaceRoomWrapper/>,
+                                        children : [
+                                            /** 모임 홈 */
+                                            {
+                                                index : true,
+                                                element :  <SpaceRoomPageView/>
+                                            },
+                                            /** 모임 지도 */
+                                            {
+                                                path : "map",
+                                                element : <SpaceRoomMapPageView/>
+                                            },
+                                            /** 모임 히스토리 */
+                                            {
+                                                path : "history",
+                                                element : <SpaceRoomHistoryPageView/>
+                                            },
+                                        ]    
+                                    },
+                                    {
+                                        path : "create",
+                                        children : [
+                                            {
+                                                index : true,
+                                                element : <SpaceRoomCreateFormPageView/>,
+                                            },
+                                            {
+                                                path : "mytaste",
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     },
                     /** 에러 페이지 */

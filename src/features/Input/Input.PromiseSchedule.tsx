@@ -40,7 +40,7 @@ export const InputPromiseSchedule = () => {
 
     return (
         <>
-            <Label htmlFor="promise-schedule" required onClick={OnClickLabelCallback}>약속 일정</Label>
+            <Label className="inline-block mb-[12px]" htmlFor="promise-schedule" required onClick={OnClickLabelCallback}>약속 일정</Label>
             <div className="relative">
                 <TextField
                     id="promise-schedule"

@@ -1,4 +1,4 @@
-import { PLACE_CATEGORY_LABELS } from "@/entities/places/constants/placeCategoryLabels";
+import { PLACE_CATEGORY_LABELS } from "@/entities/places/util/constants";
 
 import { SvgCafe } from "@/shared/icon/svg.cafe";
 import { SvgCall } from "@/shared/icon/svg.call";
@@ -68,7 +68,7 @@ export function RecommandPlaceDetail({ place }: RECOMMAND_PLACE_DETAIL) {
             }, 2000)
         })
     }
-console.log(phone, "###")
+
     return (
         <>
             <article>

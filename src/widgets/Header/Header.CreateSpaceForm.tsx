@@ -2,7 +2,11 @@ import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginati
 import { BtnBackChapterFormCreateSpace } from "@/features/Button/backChapter/Button.FormBackChapter";
 import { Pagination } from "@/shared/ui/Pagination";
 
-export const HeaderCreateSpaceForm = () => {
+interface HEADER_CREATE_FORM {
+    paginationLength? : number
+}
+
+export const HeaderCreateSpaceForm = ({ paginationLength = 4 } : HEADER_CREATE_FORM) => {
 
     const currentIdx = useSpaceFormPaginationStore(state => state.currentIdx);
 
@@ -10,7 +14,7 @@ export const HeaderCreateSpaceForm = () => {
         <header className="sticky top-0 flex justify-between items-center w-full h-[48px] bg-[#fff] z-1">
             <BtnBackChapterFormCreateSpace/>
             <div className="absolute top-1/2 left-1/2 -translate-1/2">
-                <Pagination length={4} idx={currentIdx} />
+                <Pagination length={paginationLength} idx={currentIdx} />
             </div>
         </header>
     )

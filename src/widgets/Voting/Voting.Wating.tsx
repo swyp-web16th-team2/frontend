@@ -9,7 +9,7 @@ import { BtnStartVoting } from "@/features/Button/Button.StartVoting";
 import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 import { useVotingTasteCollectionSocketHook } from "@/entities/taste/hooks/useVotingTasteCollectionSocketHook";
-import { NotifyText } from "@/entities/space/ui/NotifyText";
+import { NotifyText } from "@/entities/voting/components/NotifyText";
 import { useVotingTasteCollectionHook } from "@/entities/taste/hooks/useVotingTasteCollectionHook";
 
 export const VotingWating = () => {
@@ -65,14 +65,7 @@ export const VotingWating = () => {
                         {
                             me?.profile.isHost ?
                             <>
-                                {
-                                    spaceInquery?.meeting.expectedMembers! > 2 && <>
-                                    {
-                                        mambers.length !== spaceInquery?.meeting.expectedMembers &&
-                                        <NotifyText isActive={mambers.length > 1} text={spaceInquery?.meeting.currentMembers! > 1 ? "다른 멤버를 더 기다려도 돼요" : "한 명 더 입력하면 시작할 수 있어요!"} />
-                                    }
-                                    </>
-                                }
+                                <NotifyText/>
                                 <BtnStartVoting disabled={mambers.length < 2}/>
                             </>
                             : <p className="text-text-secondary text-center text-body">

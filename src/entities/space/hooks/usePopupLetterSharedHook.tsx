@@ -81,7 +81,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, c
         });
 
         const { url, width, height } = response.infos.original;
-
+        
         window.Kakao.Share.sendDefault({
             objectType: "feed",
             content: {

@@ -37,7 +37,7 @@ export const InvitationProfiles = () => {
                         {
                             profiles.map(el => {
                                 return <li key={`${el.id}-${el.nickname}`}>
-                                    <div onClick={() => SetSelectedProfile(el)} className="relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border-border-default rounded-[16px] overflow-hidden">
+                                    <div onClick={() => SetSelectedProfile(el)} className="relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border border-border-default rounded-[16px] overflow-hidden">
                                         {
                                             el.photoUrl ? <img className="w-full h-full" src={el.photoUrl} alt={`${el.nickname} 프로필 이미지`} /> : el.nickname[0]
                                         }
