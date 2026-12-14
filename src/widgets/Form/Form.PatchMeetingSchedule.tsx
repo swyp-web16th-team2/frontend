@@ -8,7 +8,7 @@ import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 import { InputPromiseSchedule } from "@/features/Input/Input.PromiseSchedule";
 import { ButtonSubmitPatchSchedule } from "@/features/Button/submit/Button.SubmitPatchSchedule";
 
-export const FormPatchMeetingSchedule = ({ hideCallback } : { hideCallback : () => void }) => {
+export const FormPatchMeetingSchedule = ({ hideCallback, SetSnackBarText } : { hideCallback : () => void, SetSnackBarText : (txt : string) => void }) => {
 
     const [ isMount, SetIsMount ] = useState(false);
 
@@ -53,7 +53,12 @@ export const FormPatchMeetingSchedule = ({ hideCallback } : { hideCallback : () 
                         <form onSubmit={e => e.preventDefault()} className="[&>_p]:hidden">
                             <InputPromiseSchedule/>
                             <div className="mt-[20px]">
-                                <ButtonSubmitPatchSchedule hideCallback={() => SetIsMount(false)}/>
+                                <ButtonSubmitPatchSchedule hideCallback={() => {
+                                    SetSnackBarText("약속 일정을 변경했어요!")
+                                    SetIsMount(false)
+                                } 
+                                    }
+                                />
                             </div>
                         </form>
                     </article>

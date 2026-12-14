@@ -10,9 +10,10 @@ import { InputMeetingName } from "@/features/Input/Input.meetingName";
 
 interface FORM_PATCH_PROFILE {
     hideCallback : () => void
+    SetSnackBarText : (txt : string) => void
 }
 
-export const FormPatchMeetingName = ({ hideCallback } : FORM_PATCH_PROFILE) => {
+export const FormPatchMeetingName = ({ hideCallback, SetSnackBarText } : FORM_PATCH_PROFILE) => {
 
     const [ isMount, SetIsMount ] = useState(false);
 
@@ -57,7 +58,10 @@ export const FormPatchMeetingName = ({ hideCallback } : FORM_PATCH_PROFILE) => {
                         <form onSubmit={e => e.preventDefault()}>
                             <InputMeetingName/>
                             <div className="mt-[20px]">
-                                <ButtonSubmitPatchSchedule hideCallback={() => SetIsMount(false)}/>
+                                <ButtonSubmitPatchSchedule hideCallback={() => {
+                                    SetSnackBarText("약속 이름을 변경했어요!")
+                                    SetIsMount(false)
+                                }}/>
                             </div>
                         </form>
                     </article>

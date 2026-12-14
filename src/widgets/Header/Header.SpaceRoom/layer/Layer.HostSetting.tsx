@@ -1,4 +1,4 @@
-import { useState, type TransitionEvent } from "react";
+import { useEffect, useState, type TransitionEvent } from "react";
 
 import { SvgArrowLeft } from "@/shared/icon/svg.arrow.left";
 import { SvgPencil } from "@/shared/icon/svg.pencil";
@@ -9,6 +9,8 @@ import { FormPatchProfile } from "@/widgets/Form/Form.PatchProfile";
 import { FormPatchMeetingSchedule } from "@/widgets/Form/Form.PatchMeetingSchedule";
 import { FormPatchMeetingName } from "@/widgets/Form/Form.PatchMeetingName";
 import { Link, useParams } from "react-router-dom";
+import { SnackBar } from "@/shared/ui/SnackBar";
+import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
 
 interface HOST_SETTING_BOX extends LAYOUT_CHILD {
     hideCallback : () => void
@@ -22,6 +24,8 @@ export const LayerHostSetting = ({ hideCallback } : HOST_SETTING_BOX) => {
 
     const [ isMenu, SetIsMenu ] = useState<"PROFILE" | "SCHEDULE" | "NAME" | "">("");
 
+    const [ snackBarText, SetSnackBarText ] = useState("")
+
     const { me } = useMyProfileHook();
 
     function OnTransitionEndCallback(event: TransitionEvent<HTMLElement>) {
@@ -29,6 +33,17 @@ export const LayerHostSetting = ({ hideCallback } : HOST_SETTING_BOX) => {
             hideCallback();
         }
     }
+
+    useEffect(() => {
+        
+        if(snackBarText) {
+            const timer = setTimeout(() => {
+                SetSnackBarText("");
+                clearTimeout(timer);
+            },2000)
+        }
+
+    },[snackBarText])
 
     return (
         <>
@@ -66,11 +81,13 @@ export const LayerHostSetting = ({ hideCallback } : HOST_SETTING_BOX) => {
                         <Link to={`/space/room/${roomId}/create`}>새 약속 만들기</Link>
                     </div>
                 </article>
+
+                { snackBarText && <SnackBar className="absolute bottom-[20px] z-99" icon={<SvgCircleCheckedBrandDefault/>} contents={snackBarText} /> }
             </section>
 
-            { isMenu === "PROFILE" && <FormPatchProfile hideCallback={() => SetIsMenu("")} /> }
-            { isMenu === "NAME" && <FormPatchMeetingName hideCallback={() => SetIsMenu("")}/> }
-            { isMenu === "SCHEDULE" && <FormPatchMeetingSchedule hideCallback={() => SetIsMenu("")}/> }
+            { isMenu === "PROFILE" && <FormPatchProfile SetSnackBarText={SetSnackBarText} hideCallback={() => SetIsMenu("")} /> }
+            { isMenu === "NAME" && <FormPatchMeetingName SetSnackBarText={SetSnackBarText} hideCallback={() => SetIsMenu("")}/> }
+            { isMenu === "SCHEDULE" && <FormPatchMeetingSchedule SetSnackBarText={SetSnackBarText} hideCallback={() => SetIsMenu("")}/> }
         </>
     );
 };

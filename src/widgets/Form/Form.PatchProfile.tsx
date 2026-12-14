@@ -11,10 +11,11 @@ import { ButtonSubmitPatchMyProfile } from "@/features/Button/submit/Button.Subm
 import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 
 interface FORM_PATCH_PROFILE {
-    hideCallback : () => void
+    hideCallback : () => void,
+    SetSnackBarText : (txt : string) => void
 }
 
-export const FormPatchProfile = ({ hideCallback } : FORM_PATCH_PROFILE) => {
+export const FormPatchProfile = ({ hideCallback, SetSnackBarText } : FORM_PATCH_PROFILE) => {
 
     const { me } = useMyProfileHook();
 
@@ -61,7 +62,10 @@ export const FormPatchProfile = ({ hideCallback } : FORM_PATCH_PROFILE) => {
                             </div>
                             <InputNicknamePatch/>
                             <div className="mt-[20px]">
-                                <ButtonSubmitPatchMyProfile hideCallback={() => SetIsMount(false)}/>
+                                <ButtonSubmitPatchMyProfile hideCallback={() => {
+                                    SetSnackBarText("새 닉네임으로 변경했어요!")
+                                    SetIsMount(false)
+                                }}/>
                             </div>
                         </form>
                     </article>

@@ -1,13 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 
 import { LayerHostSetting } from "@/widgets/Header/Header.SpaceRoom/layer/Layer.HostSetting";
 import { FormPatchProfile } from "@/widgets/Form/Form.PatchProfile";
+import { SnackBar } from "@/shared/ui/SnackBar";
+import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
 
 export const HeaderSpaceRoom = () => {
 
     const { me } = useMyProfileHook();
+
+    const [ snackbarText, SetSnackbarText ] = useState("");
 
     const [ isHostLayer, SetIsHostLayer ] = useState(false);
 
@@ -24,6 +28,13 @@ export const HeaderSpaceRoom = () => {
 
     }
 
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            SetSnackbarText("")
+            clearTimeout(timer);
+        },2000)
+    },[snackbarText])
+
     return (
         <>
             <header className="flex justify-end items-center h-[48px]">
@@ -36,8 +47,12 @@ export const HeaderSpaceRoom = () => {
 
             { isHostLayer && <LayerHostSetting hideCallback={OnClickToggleLayer}/> }
 
-            { isMemberLayer && <FormPatchProfile hideCallback={OnClickToggleLayer} /> }
+            { isMemberLayer && <FormPatchProfile SetSnackBarText={SetSnackbarText} hideCallback={OnClickToggleLayer} /> }
 
+            {
+                snackbarText && <SnackBar icon={<SvgCircleCheckedBrandDefault/>} className="absolute bottom-[20px]" contents={snackbarText} />
+            }
+                    
         </>
     )
 }
