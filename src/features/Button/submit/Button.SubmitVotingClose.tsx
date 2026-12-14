@@ -35,7 +35,6 @@ export const ButtonSubmitVotingClose = () => {
             alert("error voting close")
             SetIsLoadingView(false);
         }
-        
     }
 
     return (

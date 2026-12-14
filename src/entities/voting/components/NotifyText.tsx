@@ -10,7 +10,7 @@ export const NotifyText = () => {
 
     const { spaceInquery } = useSpaceInqueryHook();
 
-    const { submittedBallotCount } = useVotingCandidatesHook();
+    const { submittedBallotCount, canCloseVoting } = useVotingCandidatesHook();
 
     const textStatus = useMemo(() => {
 
@@ -18,11 +18,16 @@ export const NotifyText = () => {
 
         const minBallot = Math.floor(currentMembers/2);
 
+        console.log(submittedBallotCount, canCloseVoting)
+
         if(submittedBallotCount === minBallot) {
             return "CANCELABLE"
         }
-        else if(submittedBallotCount === currentMembers) {
+        else if(submittedBallotCount === currentMembers || canCloseVoting) {
             return "END"
+        }
+        else if(true) {
+
         }
 
         return ""
@@ -33,6 +38,7 @@ export const NotifyText = () => {
             <SvgNotify/>
             { textStatus === "END" && "투표를 종료해 해주세요!" }
             { textStatus === "CANCELABLE" && "다른 멤버를 더 기다려도 돼요" }
+            {/* 한 명 더 투표하면 조기 종료할 수 있어요! */}
         </p>
     )
 }

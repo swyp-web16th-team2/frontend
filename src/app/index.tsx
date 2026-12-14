@@ -23,6 +23,7 @@ import SpaceVotingEntrancePageView from '@/pages/Voting/SpaceVotingEntrancePageV
 import SpaceVotingProgressPageView from '@/pages/Voting/SpaceVotingProgressPageView'
 import SpaceVotingCompletePageView from '@/pages/Voting/SpaceVotingCompletePageView'
 import SpaceVotingCompleteWatingPageView from '@/pages/Voting/SpaceVotingCompleteWatingPageView'
+import { LoaderSpaceHome } from '@/entities/space/loader/loader.space.home'
 import { LoaderSpaceInfo } from '@/entities/space/loader/loader.space.info'
 import { LoaderMyProfile } from '@/entities/profile/loader/loader.my.profile'
 import { LoaderSpaceProfiles } from '@/entities/profile/loader/loader.space.profiles'
@@ -194,6 +195,7 @@ const App = () => {
                                 children : [
                                     {
                                         element : <SpaceRoomWrapper/>,
+                                        loader : ({params}) => LoaderSpaceHome(params.roomId as string),
                                         children : [
                                             /** 모임 홈 */
                                             {

@@ -11,12 +11,15 @@ import { useShallow } from "zustand/shallow";
 import { API_PUT_VOTING_BALLOT } from "@/entities/voting/api/api.put.voting.ballot";
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
+import { useVotingCandidatesHook } from "@/entities/voting/hooks/useVotingCandidatesHook";
 
 export const ButtonSubmitVoting = () => {
 
     const { navigation } = useNavigateHook();
 
     const { spaceInquery } = useSpaceInqueryHook();
+
+    const { RefetchCandidates } = useVotingCandidatesHook();
 
     const { currentVoting, votingTotal, currentVotingLength } = useVotingProgressStore(useShallow(state => ({
         currentVoting : state.currentVoting,
@@ -34,6 +37,8 @@ export const ButtonSubmitVoting = () => {
             const data = [...currentVoting.values()];
 
             await API_PUT_VOTING_BALLOT(roomId, meetingId, data);
+
+            await RefetchCandidates();
 
             navigation(`/space/voting/${roomId}/progress/${meetingId}/complete`);
 

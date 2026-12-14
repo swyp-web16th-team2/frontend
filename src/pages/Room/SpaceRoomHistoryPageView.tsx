@@ -1,48 +1,129 @@
+import { useEffect, useState } from "react"
+import { Link, useParams } from "react-router-dom"
+
 import { useIndexedDBHook } from "@/entities/space/hooks/useIndexedDBHook"
+import type { SpaceMeeting } from "@/entities/space/lib/spaceMeetingHistory"
+import { SvgCalrendarDefault2 } from "@/shared/icon/svg.calendar"
+import { Button } from "@/shared/ui/Button"
+
+type HistoryResult = { roomId: string; meetings: SpaceMeeting[] | null }
+
+const dateFormatter = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+})
+
+const timeFormatter = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+})
+
+function groupMeetingsByMonth(meetings: SpaceMeeting[]) {
+    const sortedMeetings = meetings
+        .filter(({ isEnded }) => isEnded === true)
+        .map((meeting) => ({ meeting, timestamp: Date.parse(meeting.scheduledAt) }))
+        .filter(({ timestamp }) => Number.isFinite(timestamp))
+        .sort((a, b) => b.timestamp - a.timestamp)
+
+    type MeetingCard = { meeting: SpaceMeeting; day: string; time: string }
+    const groups = new Map<string, { year: string; month: string; cards: MeetingCard[] }>()
+
+    for (const { meeting, timestamp } of sortedMeetings) {
+        const parts = dateFormatter.formatToParts(timestamp)
+        const year = parts.find(({ type }) => type === "year")!.value
+        const month = parts.find(({ type }) => type === "month")!.value
+        const day = parts.find(({ type }) => type === "day")!.value
+        const key = `${year}-${month}`
+        const group = groups.get(key) ?? { year, month, cards: [] }
+        group.cards.push({ meeting, day, time: timeFormatter.format(timestamp) })
+        groups.set(key, group)
+    }
+
+    return groups
+}
 
 const SpaceRoomHistoryPageView = () => {
+    const { roomId } = useParams()
+    const { GetSpaceMeetingHistory } = useIndexedDBHook()
+    const [result, setResult] = useState<HistoryResult>()
 
-    useIndexedDBHook();
+    useEffect(() => {
+        if (!roomId) return
+
+        let cancelled = false
+        GetSpaceMeetingHistory(roomId).then(
+            (meetings) => {
+                if (!cancelled) setResult({ roomId, meetings })
+            },
+            () => {
+                if (!cancelled) setResult({ roomId, meetings: null })
+            },
+        )
+
+        return () => { cancelled = true }
+    }, [roomId, GetSpaceMeetingHistory])
+
+    const meetings = result?.roomId === roomId ? result?.meetings : undefined
+    const groups = groupMeetingsByMonth(meetings ?? [])
+    const latestMeetingId = groups.values().next().value?.cards[0].meeting.meetingId
 
     return (
-        <>
-            <main className="h-full">
-                <h1 className="h-[48px] leading-[48px] text-center text-section">히스토리</h1>
-                <section className="w-full h-[calc(100%-48px)] py-[20px] overflow-y-auto">
-                    <h2 className="sr-only">약속 리스트</h2>
-                    <div className="
-                        relative
-                        before:content-['']
-                        before:absolute
-                        before:top-[57px]
-                        before:left-[12px]
-                        before:w-[1px]
-                        before:h-[calc(100%-57px)]
-                        before:border-dotted
-                        before:border-l-[1px]
-                        before:border-l-border-default
-                    ">
-                        <p className="inline-flex flex-col items-center h-[49px]">
-                            <span className="text-text-secondary text-caption">2027</span>
-                            <span className="text-sub-title">2</span>
+        <div className="flex h-full flex-col">
+            <h1 className="h-[48px] shrink-0 text-center text-section leading-[48px]">히스토리</h1>
+            
+            <section className="min-h-0 flex-1 space-y-[20px] overflow-y-auto py-[20px]">
+                <h2 className="sr-only">약속 리스트</h2>
+                {
+                    groups.size === 0 &&
+                    <article className="flex flex-col justify-center items-center h-full text-center">
+                        <SvgCalrendarDefault2/>
+                        <h2 className="my-[24px_8px] text-title-b">아직 종료된 약속이 없어요</h2>
+                        <p className="text-text-secondary text-body">
+                            약속이 종료된 다음 날 nn월 nn일부터 <br/>
+                            함께한 멤버와 장소를 확인할 수 있어요!
                         </p>
-                        <div className="flex flex-col items-end space-y-[4px]">
-                            <article className="flex flex-col-reverse w-[calc(100%-32px)] p-[20px] bg-bg-canvas rounded-[16px]">
-                                <h2 className="mt-[4px] text-title-m">{"모임모임명명명"}</h2>
-                                <p className="mt-[32px] text-text-secondary text-section">오후 7:30 서울숲에서</p>
-                                <div className="flex justify-between items-center text-label">
-                                    <p className="size-[36px] leading-[36px] text-gray700 text-center bg-bg-surface rounded-[8px]">
-                                        14일
+                        <Button as={Link} to={`/space/room/${roomId}`} className="mt-[24px] px-[16px] border-border-default">이번 약속 확인하기</Button>
+                    </article>
+                }
+                
+                {Array.from(groups, ([key, { year, month, cards }]) => (
+                    <section key={key} aria-label={`${year}년 ${month}월`}>
+                        <h3 className="mb-[8px] inline-flex w-[26px] flex-col items-center">
+                            <span className="text-caption text-text-secondary">{year}</span>
+                            <span className="text-sub-title">{month}</span>
+                        </h3>
+                        <div className="ml-[12px] space-y-[4px] border-l border-dotted border-border-default pl-[19px]">
+                            {cards.map(({ meeting, day, time }) => (
+                                <article
+                                    key={meeting.meetingId}
+                                    className={`flex flex-col-reverse rounded-[16px] p-[20px] ${
+                                        meeting.meetingId === latestMeetingId ? "bg-bg-selected" : "bg-bg-canvas"
+                                    }`}
+                                >
+                                    <h4 className="mt-[4px] break-words text-title-m">{meeting.meetingName}</h4>
+                                    <p className="mt-[32px] break-words text-section text-text-secondary">
+                                        {time}{meeting.placeName && ` ${meeting.placeName}에서`}
                                     </p>
-
-                                    <p className="text-text-secondary">3명 참여</p>
-                                </div>
-                            </article>
+                                    <div className="flex items-center justify-between text-label">
+                                        <time
+                                            dateTime={meeting.scheduledAt}
+                                            className="size-[36px] rounded-[8px] bg-bg-surface text-center leading-[36px] text-gray700"
+                                        >
+                                            {day}일
+                                        </time>
+                                        <p className="text-text-secondary">{meeting.memberCount}명 참여</p>
+                                    </div>
+                                </article>
+                            ))}
                         </div>
-                    </div>
-                </section>
-            </main>
-        </>
+                    </section>
+                ))}
+            </section>
+        </div>
     )
 }
 

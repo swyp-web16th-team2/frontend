@@ -65,7 +65,9 @@ export const VotingWating = () => {
                         {
                             me?.profile.isHost ?
                             <>
-                                <NotifyText/>
+                                {
+                                    mambers.length > 2 && <NotifyText/>
+                                }
                                 <BtnStartVoting disabled={mambers.length < 2}/>
                             </>
                             : <p className="text-text-secondary text-center text-body">
