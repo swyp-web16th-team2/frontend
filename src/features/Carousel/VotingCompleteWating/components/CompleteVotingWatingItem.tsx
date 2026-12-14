@@ -3,7 +3,7 @@ import { SvgFire } from "@/shared/icon/svg.fire"
 import { CardInfo } from "@/entities/voting/ui/Card.Info/Card.Info"
 
 export const CompleteVotingWatingItem = ({ item } : { item : ITEM.CANDIDATES }) => {
-    console.log("???",item.voteCount)
+    
     return (
         <>
             <div className="h-[40px] mb-[18px]">

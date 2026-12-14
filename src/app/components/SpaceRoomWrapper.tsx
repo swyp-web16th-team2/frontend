@@ -14,9 +14,9 @@ export const SpaceRoomWrapper = () => {
         <BackgroundWrapper>
             <Inner className="relative flex flex-col h-dvh overflow-hidden">
                 <>
-                    <main className="h-[calc(100%-102px)]">
+                    <div className="h-[calc(100%-102px)]">
                         <Outlet/>    
-                    </main>
+                    </div>
                     <FooterSpaceRoom/>
                 </>
             </Inner>

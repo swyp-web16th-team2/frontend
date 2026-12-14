@@ -9,7 +9,7 @@ const SpaceRoomPageView = () => {
         <main className="h-full">
             <h1 className="sr-only">모임 방</h1>
             <HeaderSpaceRoom/>
-            <div className="min-h-[calc(100%-48px)] overflow-y-auto">
+            <div className="h-[calc(100%-48px)] pb-[20px] overflow-y-auto">
                 <div className="mt-[20px]">
                     <SectionSpaceInfo/>
                 </div>
