@@ -1,7 +1,7 @@
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
-import { LetterInvitation } from "@/widgets/Letter/Letter.Invitation"
+import { LetterInvitation } from "@/widgets/Invitation/Letter.Invitation"
 
 const SpaceInvitationPageView = () => {
 

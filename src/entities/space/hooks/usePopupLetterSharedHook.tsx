@@ -10,7 +10,7 @@ import { useSharedLetterStore } from "../store/useSharedLetterStore";
 
 import { SvgKakaoLogo } from "@/shared/icon/svg.kakao";
 import { SvgUrlCopy } from "@/shared/icon/svg.url.copy";
-import { FormatPromiseSchedule } from "../util/formatPromiseSchedule";
+import { FormatPromiseSchedule } from "../lib/formatPromiseSchedule";
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 import { Portal } from "@/shared/ui/Portal";
 import { SnackBar } from "@/shared/ui/SnackBar";

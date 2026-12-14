@@ -1,7 +1,7 @@
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
-import { LayerVotingComplete } from "@/widgets/Layer.VotingComplete"
+import { LayerVotingComplete } from "@/widgets/Voting/Layer.VotingComplete"
 
 const SpaceVotingCompletePageView = () => {
     return (

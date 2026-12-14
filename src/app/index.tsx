@@ -4,16 +4,16 @@ import "./css/globals.css"
 
 import { LayoutWrapper } from './ui/LayoutWrapper'
 
-import IndexPageView from '@/pages/IndexPageView'
-import CreateSpaceFormPageView from '@/pages/CreateSpaceFormPageView'
-import CreateSpaceCompletePageView from '@/pages/CreateSpaceCompletePageView'
-import MyTasteSpaceFormPageView from '@/pages/MyTasteSpaceFormPageView'
+import IndexPageView from '@/pages/home/IndexPageView'
+import CreateSpaceFormPageView from '@/pages/space-create/CreateSpaceFormPageView'
+import CreateSpaceCompletePageView from '@/pages/space-create/CreateSpaceCompletePageView'
+import MyTasteSpaceFormPageView from '@/pages/space-create/MyTasteSpaceFormPageView'
 import SpaceInvitationPageView from '@/pages/Invitation/SpaceInvitationPageView'
 import SpaceInvitationFormProfilePageView from '@/pages/Invitation/SpaceInvitationFormProfilePageView'
 
-import MyTasteSavedPageView from '@/pages/MyTasteSavedPageView'
+import MyTasteSavedPageView from '@/pages/taste-input/MyTasteSavedPageView'
 import SpaceVotingWatingPageView from '@/pages/Voting/SpaceVotingWatingPageView'
-import SelectedProfilePageView from '@/pages/SelectedProfilePageView'
+import SelectedProfilePageView from '@/pages/Invitation/SelectedProfilePageView'
 import { LoaderRandomNickname } from '../entities/nicknames/loader/loader.random.nickname'
 import SpaceInvitationFormMytastePageView from '@/pages/Invitation/SpaceInvitationFormMytastePageView'
 

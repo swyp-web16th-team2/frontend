@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 
-import { TasteInputTimer } from "@/entities/space/components/TasteInputTimer";
+import { TasteInputTimer } from "@/entities/space/ui/TasteInputTimer";
 
 import { PromiseDate } from "@/entities/space/ui/PromiseDate";
 import { EnteredMember } from "@/entities/space/ui/EnteredMember";
-import { BtnStartVoting } from "@/features/Button/Button.StartVoting";
+import { BtnStartVoting } from "@/features/place-voting/Button.StartVoting";
 
 import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";

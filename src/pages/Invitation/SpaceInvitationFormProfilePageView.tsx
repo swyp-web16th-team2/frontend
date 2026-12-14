@@ -1,8 +1,8 @@
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
-import { FormInvitationProfile } from "@/widgets/Form/Form.InvitationProfile"
-import { HeaderInvitationForm } from "@/widgets/Header/Header.InvitationForm"
+import { FormInvitationProfile } from "@/features/invitation/Form.InvitationProfile"
+import { HeaderInvitationForm } from "@/widgets/Invitation/Header.InvitationForm"
 
 const SpaceInvitationFormProfilePageView = () => {
     

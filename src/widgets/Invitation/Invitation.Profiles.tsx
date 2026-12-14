@@ -7,8 +7,8 @@ import { useSpacesProfilesHook } from "@/entities/profile/hooks/useSpacesProfile
 import { SvgArrowLeft } from "@/shared/icon/svg.arrow.left";
 import { Button } from "@/shared/ui/Button";
 import { FormProvider, useForm } from "react-hook-form";
-import { InputPassword } from "@/features/Input/Input.password";
-import { ButtonSubmitLogin } from "@/features/Button/submit/Button.SubmitLogin";
+import { InputPassword } from "@/features/profile/Input.password";
+import { ButtonSubmitLogin } from "@/features/invitation/Button.SubmitLogin";
 
 export const InvitationProfiles = () => {
 

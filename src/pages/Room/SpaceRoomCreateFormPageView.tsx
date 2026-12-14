@@ -1,8 +1,8 @@
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
-import { FormLoopCreateSpace } from "@/widgets/Form/Form.LoopCreateSpace"
+import { FormLoopCreateSpace } from "@/features/space-form/Form.LoopCreateSpace"
 
-import { HeaderCreateSpaceForm } from "@/widgets/Header/Header.CreateSpaceForm"
+import { HeaderCreateSpaceForm } from "@/widgets/space-create/Header.CreateSpaceForm"
 
 const SpaceRoomCreateFormPageView = () => {
 

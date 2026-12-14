@@ -1,10 +1,10 @@
 import { useState } from "react"
 
-import { CarouselVotingCompleteResult } from "@/features/Carousel/VotingCompleteResult";
+import { CarouselVotingCompleteResult } from "@/features/place-voting/VotingCompleteResult";
 import { Alert } from "@/shared/ui/Alert";
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 import { useNavigate } from "react-router-dom";
-import { ButtonSubmitVotingConfirm } from "@/features/Button/submit/Button.SubmitVotingConfirm";
+import { ButtonSubmitVotingConfirm } from "@/features/place-voting/Button.SubmitVotingConfirm";
 
 export const VotingCompleteResult = () => {
 

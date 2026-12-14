@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import { Button } from "@/shared/ui/Button";
 
-import { CarouselRecoomandPlaceAround } from '@/features/Carousel/RecommandPlaceAround';
+import { CarouselRecoomandPlaceAround } from '@/features/place-search/RecommandPlaceAround';
 
 export const VotingEntrance = () => {
 

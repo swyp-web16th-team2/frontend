@@ -1,8 +1,8 @@
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
-import { CarouselVotingProgress } from "@/features/Carousel/VotingProgress";
-import { ButtonSubmitVoting } from "@/features/Button/submit/Button.SubmitVoting";
-import { useVotingProgressStore } from "@/entities/space/store/useVotingProgressStore";
-import { ProgressTimer } from "@/entities/space/components/ProgressTimer";
+import { CarouselVotingProgress } from "@/features/place-voting/VotingProgress";
+import { ButtonSubmitVoting } from "@/features/place-voting/Button.SubmitVoting";
+import { useVotingProgressStore } from "@/features/place-voting/useVotingProgressStore";
+import { ProgressTimer } from "@/entities/space/ui/ProgressTimer";
 import { useVotingCandidatesHook } from "@/entities/voting/hooks/useVotingCandidatesHook";
 
 export const VotingProgress = () => {

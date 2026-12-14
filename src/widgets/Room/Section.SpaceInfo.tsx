@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 
-import { FormatShortPromiseSchedule } from "@/entities/space/util/formatShortPromiseSchedule"
+import { FormatShortPromiseSchedule } from "@/entities/space/lib/formatShortPromiseSchedule"
 
 import { SvgSiren2 } from "@/shared/icon/svg.siren";
 import { useSpaceHomeHook } from "@/entities/space/hooks/useSpaceHomeHook";
-import { BtnMeetingClose } from "@/features/Button/BtnMeetingClose";
+import { BtnMeetingClose } from "@/features/meeting-management/BtnMeetingClose";
 
 const meetingDateFormatter = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Asia/Seoul",

@@ -1,7 +1,7 @@
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
-import { HeaderMeetingShare } from "@/widgets/Header/Header.MeetingShare";
+import { HeaderMeetingShare } from "@/widgets/Room/Header.MeetingShare";
 import { VotingProgress } from "@/widgets/Voting/Voting.Progress";
 
 

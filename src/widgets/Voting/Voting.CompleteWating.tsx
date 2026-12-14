@@ -1,14 +1,14 @@
 import { useEffect } from "react";
 
-import { CarouselVotingCompleteWating } from "@/features/Carousel/VotingCompleteWating";
-import { NotifyText } from "@/entities/voting/components/NotifyText";
+import { CarouselVotingCompleteWating } from "@/features/place-voting/VotingCompleteWating";
+import { NotifyText } from "@/entities/voting/ui/NotifyText";
 
 import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
-import { ProgressTimer } from "@/entities/space/components/ProgressTimer";
+import { ProgressTimer } from "@/entities/space/ui/ProgressTimer";
 import { useVotingCompleteSocketHook } from "@/entities/voting/hooks/useVotingCompleteSocketHook";
-import { ButtonSubmitVotingClose } from "@/features/Button/submit/Button.SubmitVotingClose";
+import { ButtonSubmitVotingClose } from "@/features/place-voting/Button.SubmitVotingClose";
 
 export const VotingCompleteWating = () => {
 

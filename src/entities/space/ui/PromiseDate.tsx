@@ -1,4 +1,4 @@
-import { FormatPromiseSchedule } from "@/entities/space/util/formatPromiseSchedule";
+import { FormatPromiseSchedule } from "@/entities/space/lib/formatPromiseSchedule";
 import { SvgCalrendarDefault } from "@/shared/icon/svg.calendar";
 
 export const PromiseDate = ({ date } : { date : string }) => {

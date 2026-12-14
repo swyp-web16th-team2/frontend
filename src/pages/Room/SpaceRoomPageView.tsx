@@ -1,4 +1,4 @@
-import { HeaderSpaceRoom } from "@/widgets/Header/Header.SpaceRoom"
+import { HeaderSpaceRoom } from "@/widgets/Room/Header.SpaceRoom"
 
 import { SectionPlaceAround } from "@/widgets/Room/Section.PlaceAround"
 import { SectionSpaceInfo } from "@/widgets/Room/Section.SpaceInfo"
