@@ -1,5 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+
+import { decode } from "he"
+
 import { useMapHook } from "@/entities/space/hooks/useMapHook";
 import { useSpaceMapHook } from "@/entities/space/hooks/useSpaceMapHook"
 import { SvgAlert } from "@/shared/icon/svg.alert";
@@ -10,6 +13,7 @@ import { SvgSmaileOrange, SvgSmaileRed, SvgSmileGreen, SvgSmileYellow } from "@/
 import { SvgArrowLeft } from "@/shared/icon/svg.arrow.left";
 import { SvgClock } from "@/shared/icon/svg.clock";
 import { SvgInfo } from "@/shared/icon/svg.info";
+
 
 const roadTimeFormatter = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Seoul",
@@ -140,7 +144,7 @@ export const MeetingPlaceMapInfo = () => {
                                 </li>
                                 <li>
                                     <SvgInfo className="size-[20px] fill-gray500"/>
-                                    <span className="w-[calc(100%-28px)] break-keep">{isRoadInfoDetail.description}</span>
+                                    <span className="w-[calc(100%-28px)] break-keep">{decode(isRoadInfoDetail.description)}</span>
                                 </li>
                             </ul>
                         </article>
@@ -163,7 +167,7 @@ export const MeetingPlaceMapInfo = () => {
                                                     <Icon fill="#E23939" />
                                                 </div>
                                                 <dl className="w-[calc(100%-60px)]">
-                                                    <dt className="w-full truncate" >{el.description}</dt>
+                                                    <dt className="w-full truncate" >{decode(el.description)}</dt>
                                                     <dd className="flex justify-between fw-full text-text-secondary text-label">
                                                         {formatRoadTime(el.startedAt)} ~ {formatRoadTime(el.expectedClearAt)}
 
