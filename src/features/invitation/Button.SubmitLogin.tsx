@@ -47,7 +47,7 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
              */
 
             if(spaceInquery?.meeting.isVotingCompleted) {
-                navigation(`/space/room/${roomId}`)
+                navigation(`/space/room/${roomId}/${result.meeting.id}`)
             }
             else {
 
