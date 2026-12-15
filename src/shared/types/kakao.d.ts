@@ -10,6 +10,7 @@ declare global {
         kakao: {
             maps: {
                 load: (callback: () => void) => void;
+                LatLngBounds: new () => kakao.maps.LatLngBounds;
                 LatLng: new (lat: number, lng: number) => kakao.maps.LatLng;
                 Size: new (width: number, height: number) => kakao.maps.Size;
                 Point: new (x: number, y: number) => kakao.maps.Point;
@@ -89,10 +90,13 @@ declare global {
             );
         }
         class LatLngBounds {
+            extend(point: LatLng): void;
             getSouthWest(): LatLng;
             getNorthEast(): LatLng;
         }
         class Map {
+            relayout(): void;
+            setBounds(bounds: LatLngBounds, top: number, right: number, bottom: number, left: number): void;
             panTo(position: LatLng): void;
             getCenter(): LatLng;
             getBounds(): LatLngBounds;

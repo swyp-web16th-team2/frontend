@@ -60,10 +60,13 @@ export const VotingWating = () => {
                 
                 <div className="relative w-full h-[80px] mt-auto pt-[8px]">
                     <>
-                    
+                            
                         {
                             me?.profile.isHost ?
-                            <BtnStartVoting disabled={mambers.length < 2}/>
+                            <>
+                                <BtnStartVoting/>
+                            </>
+                            
                             : <p className="text-text-secondary text-center text-body">
                                 
                                 {spaceInquery?.meeting.expectedMembers! > 2 ? "다른 멤버들의 취향 입력을 기다리고 있어요!" : "지금부터 리더가 투표를 시작할 수 있어요!"}

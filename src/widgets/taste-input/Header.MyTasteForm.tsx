@@ -1,3 +1,5 @@
+import { useSearchParams } from "react-router-dom";
+
 import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginationStore";
 
 import { BtnSpaceFormHeaderShare } from "@/features/invitation/Button.SpaceFormHeaderShare";
@@ -5,6 +7,8 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { BtnBackChapterFormMytaste } from "@/features/space-form/backChapter/Button.FormBackChapter";
 
 export const HeaderMyTasteForm = () => {
+
+    const [ params ] = useSearchParams();
 
     const currentIdx = useSpaceFormPaginationStore(state => state.currentIdx);
 
@@ -16,7 +20,7 @@ export const HeaderMyTasteForm = () => {
             </div>
             
             <div className="absolute top-1/2 left-1/2 -translate-1/2">
-                <Pagination length={4} idx={currentIdx} />
+                <Pagination length={params.get("isLoop") ? 3 : 4} idx={currentIdx} />
             </div>
             
             <BtnSpaceFormHeaderShare/>

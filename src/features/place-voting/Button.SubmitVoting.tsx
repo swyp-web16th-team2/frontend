@@ -12,6 +12,7 @@ import { API_PUT_VOTING_BALLOT } from "@/entities/voting/api/api.put.voting.ball
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 import { useVotingCandidatesHook } from "@/entities/voting/hooks/useVotingCandidatesHook";
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 
 export const ButtonSubmitVoting = () => {
 
@@ -20,6 +21,8 @@ export const ButtonSubmitVoting = () => {
     const { spaceInquery } = useSpaceInqueryHook();
 
     const { RefetchCandidates } = useVotingCandidatesHook();
+
+    const [ isLoading, SetIsLoading ] = useState(false);
 
     const { currentVoting, votingTotal, currentVotingLength } = useVotingProgressStore(useShallow(state => ({
         currentVoting : state.currentVoting,
@@ -31,6 +34,8 @@ export const ButtonSubmitVoting = () => {
 
     async function OnClickSubmitCallback() {
         try {
+
+            SetIsLoading(true);
 
             const roomId = spaceInquery?.spaceId as string;
             const meetingId = spaceInquery?.meeting.id as string;
@@ -44,6 +49,7 @@ export const ButtonSubmitVoting = () => {
 
         }
         catch(err) {
+            SetIsLoading(false);
             alert("투표 에러");
         }   
     }
@@ -57,7 +63,6 @@ export const ButtonSubmitVoting = () => {
             </div>
         }
             <Button onClick={() => SetIsSubmit(true)} className="w-full text-text-on-brand bg-brand600">이렇게 투표할게요</Button>
-
             {
                 isSubmit && 
                 <BackgroundLayer>
@@ -65,7 +70,7 @@ export const ButtonSubmitVoting = () => {
                         title={(votingTotal >= 5 && currentVotingLength < 2) ? "1개만 투표할까요?" : "선택한 장소에 투표할까요?"} 
                         contents={(votingTotal >= 5 && currentVotingLength < 2) ? "투표하기를 누르면 내가 선택한 1곳에\n투표가 진행돼요." : "투표하기를 누르면 내가 선택한 2곳에 1표씩\n투표가 진행돼요."}
                         cancelBtnText="다시 고르기"
-                        submitBtnText="투표하기"
+                        submitBtnText={<>{isLoading ? <LoadingSpinner className="size-[20px]"/> : "투표하기"}</>}
                         cancenCallback={() => SetIsSubmit(false)}
                         submitCallback={OnClickSubmitCallback}
                     />

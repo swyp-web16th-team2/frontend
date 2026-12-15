@@ -1,15 +1,15 @@
 import { openDB, unwrap, type IDBPDatabase } from "idb"
 
 const DB_NAME = String(import.meta.env.VITE_INDEXED_DB_NAME);
-const VERSION = Number(import.meta.env.VITE_INDEXED_DB_VERSION) + 2;
+const VERSION = Number(import.meta.env.VITE_INDEXED_DB_VERSION) + 3;
 const STORE_NAME = String(import.meta.env.VITE_INDEXED_DB_STORE_NAME);
 
 export type SpaceMeeting = Pick<ITEM.HOME, "meetingName" | "scheduledAt" | "memberCount" | "spaceId" | "meetingId"> & {
     placeName: string | undefined;
-    isEnded: boolean;
+    status: SPACE_STATUS | null;
 };
 
-type StoredSpaceMeeting = Omit<SpaceMeeting, "isEnded"> & { isEnded?: boolean };
+type StoredSpaceMeeting = Omit<SpaceMeeting, "status"> & { status?: SPACE_STATUS | null; isEnded?: boolean };
 type StoredMeeting = StoredSpaceMeeting | ITEM.SPACE_INFO["meeting"];
 
 type SpaceHistoryRecord = {
@@ -23,7 +23,7 @@ function getMeetings(record: SpaceHistoryRecord): SpaceMeeting[] {
     if (!meetings) return [];
 
     return (Array.isArray(meetings) ? meetings : [meetings]).map((meeting) => {
-        if ("meetingId" in meeting) return withEndedFlag(meeting);
+        if ("meetingId" in meeting) return migrateMeeting(meeting);
 
         return {
             meetingName: meeting.name,
@@ -32,13 +32,14 @@ function getMeetings(record: SpaceHistoryRecord): SpaceMeeting[] {
             placeName: undefined,
             spaceId: record.spaceId,
             meetingId: meeting.id,
-            isEnded: meeting.status === "ENDED",
+            status: meeting.status,
         };
     });
 }
 
-function withEndedFlag(meeting: StoredSpaceMeeting): SpaceMeeting {
-    return { ...meeting, isEnded: meeting.isEnded === true };
+function migrateMeeting({ isEnded, status, ...meeting }: StoredSpaceMeeting): SpaceMeeting {
+    // 이전 기록의 isEnded가 false이면 정확한 진행 단계는 알 수 없다.
+    return { ...meeting, status: status ?? (isEnded ? "ENDED" : null) };
 }
 
 function getDB(): Promise<IDBPDatabase> {
@@ -60,7 +61,7 @@ function getDB(): Promise<IDBPDatabase> {
                     if (!cursor) return;
 
                     const meetings: StoredSpaceMeeting[] = cursor.value;
-                    cursor.update(meetings.map(withEndedFlag));
+                    cursor.update(meetings.map(migrateMeeting));
                     cursor.continue();
                 };
                 return;
@@ -81,7 +82,7 @@ function getDB(): Promise<IDBPDatabase> {
     });
 }
 
-export async function AddSpaceMeetingHistory(item: ITEM.HOME, onlyIfMissing = false) {
+export async function AddSpaceMeetingHistory(item: ITEM.HOME) {
     if(!item) return console.log("item undefined",item);
 
     const db = await getDB();
@@ -90,17 +91,6 @@ export async function AddSpaceMeetingHistory(item: ITEM.HOME, onlyIfMissing = fa
     const store = transaction.store;
     const meetings: SpaceMeeting[] = (await store.get(item.spaceId)) ?? [];
     const meetingIndex = meetings.findIndex((meeting) => meeting.meetingId === item.meetingId);
-    const isEnded = item.status === "ENDED";
-    if (onlyIfMissing && meetingIndex !== -1) {
-        const existingMeeting = meetings[meetingIndex];
-        if (existingMeeting.isEnded !== isEnded) {
-            meetings[meetingIndex] = { ...existingMeeting, isEnded };
-            await Promise.all([store.put(meetings, item.spaceId), transaction.done]);
-            return;
-        }
-        await transaction.done;
-        return;
-    }
 
     const meeting: SpaceMeeting = {
         meetingName: item.meetingName,
@@ -109,7 +99,7 @@ export async function AddSpaceMeetingHistory(item: ITEM.HOME, onlyIfMissing = fa
         placeName: item.confirmedPlace?.name,
         spaceId: item.spaceId,
         meetingId: item.meetingId,
-        isEnded,
+        status: item.status,
     };
 
     if (meetingIndex === -1) {
@@ -124,9 +114,13 @@ export async function AddSpaceMeetingHistory(item: ITEM.HOME, onlyIfMissing = fa
     ]);
 }
 
-export async function GetSpaceMeetingHistory(spaceId: string): Promise<SpaceMeeting[]> {
+export function GetSpaceMeetingHistory(spaceId: string): Promise<SpaceMeeting[]>;
+export function GetSpaceMeetingHistory(spaceId: string, meetingId: string): Promise<SpaceMeeting | undefined>;
+export async function GetSpaceMeetingHistory(spaceId: string, meetingId?: string) {
     const db = await getDB();
-    return (await db.get(STORE_NAME, spaceId)) ?? [];
+    const meetings: SpaceMeeting[] = (await db.get(STORE_NAME, spaceId)) ?? [];
+    if (meetingId === undefined) return meetings;
+    return meetings.find((meeting) => meeting.meetingId === meetingId);
 }
 
 export async function DeleteSpaceMeetingHistory(spaceId: string, meetingId: string) {

@@ -23,6 +23,8 @@ interface MapOptions {
     onMapClick?: () => void;
     onDragEnd?: (longitude: number, latitude: number) => boolean;
     searchRadiusM?: number;
+    fitRadiusM?: number;
+    fitPoints?: readonly { latitude: number; longitude: number }[];
     searchLongitude?: number;
     searchLatitude?: number;
 }
@@ -30,7 +32,7 @@ interface MapOptions {
 export const useMapHook = ({
     x, y, draggable = true, showCenterMarker = false, around, centerTarget,
     selectedPlaceId, onPlaceSelect, onMapClick, onDragEnd, searchRadiusM,
-    searchLongitude = x, searchLatitude = y,
+    fitRadiusM, fitPoints, searchLongitude = x, searchLatitude = y,
 }: MapOptions) => {
     const mapRef = useRef<HTMLDivElement>(null);
     const [map, setMap] = useState<kakao.maps.Map | null>(null);
@@ -103,6 +105,35 @@ export const useMapHook = ({
     }, [map, searchRadiusM, x, y]);
 
     useEffect(() => {
+        const container = mapRef.current;
+        if (!map || !container || x === undefined || y === undefined) return;
+
+        const points = fitPoints?.filter(({ latitude, longitude }) =>
+            Number.isFinite(latitude) && Number.isFinite(longitude)
+        );
+        if (!points?.length && !fitRadiusM) return;
+
+        const { LatLng, LatLngBounds } = window.kakao.maps;
+        const bounds = new LatLngBounds();
+        bounds.extend(new LatLng(y, x));
+        const locations = points?.length ? points : getMapSearchBoundary(x, y, fitRadiusM ?? 0);
+        for (const { latitude, longitude } of locations) {
+            bounds.extend(new LatLng(latitude, longitude));
+        }
+
+        const observer = new ResizeObserver(() => {
+            map.relayout();
+            if (points?.length) {
+                map.setBounds(bounds, 56, 36, 60, 36);
+            } else {
+                map.setBounds(bounds, 24, 24, 48, 24);
+            }
+        });
+        observer.observe(container);
+        return () => observer.disconnect();
+    }, [map, fitRadiusM, fitPoints, x, y]);
+
+    useEffect(() => {
         if (!map || !onMapClick) return;
 
         const { event } = window.kakao.maps;
@@ -164,5 +195,5 @@ export const useMapHook = ({
         };
     }, [map, around, onPlaceSelect, selectedPlaceId, selectedMarkerContent]);
 
-    return { mapRef, selectedMarkerContent };
+    return { map, mapRef, selectedMarkerContent };
 };

@@ -236,29 +236,7 @@ declare global {
                 checkedAt: string;
 
                 /** 가까운 순으로 정렬한 진행 중인 통제 */
-                items: {
-                    /** TOPIS 돌발 ID */
-                    id: string;
-
-                    /** 통제 유형 (ACCIDENT: 사고·고장, CONSTRUCTION: 공사, RALLY_EVENT: 집회·행사, ETC: 기타) */
-                    type: "ACCIDENT" | "CONSTRUCTION" | "RALLY_EVENT" | "ETC";
-
-                    /** TOPIS 통제 내용 문장 */
-                    description: string;
-
-                    latitude: number;
-
-                    longitude: number;
-
-                    /** 확정 장소에서 통제 지점까지 직선거리(m) */
-                    distanceM: number;
-
-                    /** 발생 시각 */
-                    startedAt: string;
-
-                    /** 해제 예정 시각 (TOPIS에 없으면 null) */
-                    expectedClearAt: string | null;
-                }[];
+                items: ITEM.ROAD_CONTROL_ITEM[];
             } | null;
         }
 
@@ -444,6 +422,30 @@ declare global {
 
             /** 모임 종료 시각. ENDED가 아니면 null */
             endedAt: string | null;
+        }
+
+        interface ROAD_CONTROL_ITEM {
+            /** TOPIS 돌발 ID */
+            id: string;
+
+            /** 통제 유형 (ACCIDENT: 사고·고장, CONSTRUCTION: 공사, RALLY_EVENT: 집회·행사, ETC: 기타) */
+            type: "ACCIDENT" | "CONSTRUCTION" | "RALLY_EVENT" | "ETC";
+
+            /** TOPIS 통제 내용 문장 */
+            description: string;
+
+            latitude: number;
+
+            longitude: number;
+
+            /** 확정 장소에서 통제 지점까지 직선거리(m) */
+            distanceM: number;
+
+            /** 발생 시각 */
+            startedAt: string;
+
+            /** 해제 예정 시각 (TOPIS에 없으면 null) */
+            expectedClearAt: string | null;
         }
     }
 

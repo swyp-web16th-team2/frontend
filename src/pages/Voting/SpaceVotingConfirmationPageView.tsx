@@ -6,7 +6,7 @@ import { Link, useParams } from "react-router-dom"
 
 const SpaceVotingConfirmationPageView = () => {
 
-    const { roomId } = useParams();
+    const { roomId, meetingId } = useParams();
     
     return (
         <>
@@ -26,7 +26,7 @@ const SpaceVotingConfirmationPageView = () => {
                                 </dd>
                             </dl>
                         </div>
-                        <div className="h-[80px] pt-[12px]"><Button as={Link} to={`/space/room/${roomId}`} className="w-full text-text-on-brand bg-brand600">약속 장소 확인하기</Button></div>
+                        <div className="h-[80px] pt-[12px]"><Button as={Link} to={`/space/room/${roomId}/${meetingId}`} className="w-full text-text-on-brand bg-brand600">약속 장소 확인하기</Button></div>
                     </main>
                 </Inner>
             </BackgroundWrapper>

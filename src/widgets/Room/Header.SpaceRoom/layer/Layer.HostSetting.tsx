@@ -18,7 +18,7 @@ interface HOST_SETTING_BOX extends LAYOUT_CHILD {
 
 export const LayerHostSetting = ({ hideCallback } : HOST_SETTING_BOX) => {
 
-    const { roomId } = useParams();
+    const { roomId, meetingId } = useParams();
 
     const [ isOpen, setIsOpen ] = useState(true);
 
@@ -75,10 +75,10 @@ export const LayerHostSetting = ({ hideCallback } : HOST_SETTING_BOX) => {
                     <h2 className="mb-[16px] text-text-secondary text-label">
                         약속 관리
                     </h2>
-                    <div className="flex flex-col items-start text-section space-y-[8px] [&>button]:h-[48px]">
+                    <div className="flex flex-col items-start text-section space-y-[8px] [&>*]:h-[48px] [&>*]:leading-[48px]">
                         <button onClick={() => SetIsMenu("SCHEDULE")}>약속 날짜 변경</button>
                         <button onClick={() => SetIsMenu("NAME")}>약속 이름 변경</button>
-                        <Link to={`/space/room/${roomId}/create`}>새 약속 만들기</Link>
+                        <Link to={`/space/room/${roomId}/${meetingId}/create`}>새 약속 만들기</Link>
                     </div>
                 </article>
 

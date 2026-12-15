@@ -1,5 +1,6 @@
+
 import { useLayoutEffect } from "react";
-// import { useParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
 import { FormProvider, useForm } from "react-hook-form"
 
@@ -15,6 +16,10 @@ import { BtnSubmitStartingPoint } from "@/features/starting-point/Button.SubmitM
 import { BtnSubmitMyTaste } from "@/features/taste-input/Button.SubmitMyTaste";
 
 export const FormSpaceMyTaste = () => {
+
+    const [ params ] = useSearchParams();
+
+    const isLoop = params.get("isLoop");
 
 
     const method = useForm<FORM.SPACE_INFO_ITEM & FORM.SPACE_TASTE_COLLECTION & FORM.SPACE_STARTING_POINT_ITEM>({
@@ -33,14 +38,15 @@ export const FormSpaceMyTaste = () => {
         SetCurrentIdx : state.SetCurrentIdx
     })));
 
-    useLayoutEffect(() => SetCurrentIdx(2),[]);
+    
+    useLayoutEffect(() => SetCurrentIdx(isLoop ? 1 : 2),[]);
 
     return (
         <FormProvider {...method}>
             <form>
                 <CarouselSlide className="min-h-[calc(100dvh-116px)]" slideIdx={currentIdx}>
                     <>
-                        <SlideItem></SlideItem>
+                        { !isLoop && <SlideItem></SlideItem> }
                         <SlideItem></SlideItem>
                         <SlideItem>
                             <ChapterMyStartingPoint />
@@ -51,8 +57,8 @@ export const FormSpaceMyTaste = () => {
                     </>
                 </CarouselSlide>
                 <div className="h-[68px]">
-                    { currentIdx === 2 && <BtnSubmitStartingPoint/> }
-                    { currentIdx === 3 && <BtnSubmitMyTaste/> }
+                    { currentIdx === (isLoop ? 1 : 2) && <BtnSubmitStartingPoint isInvitation={!!isLoop}/> }
+                    { currentIdx === (isLoop ? 2 : 3) && <BtnSubmitMyTaste/> }
                 </div>
             </form>
             {/* <div id="portal-snackbar"></div> */}

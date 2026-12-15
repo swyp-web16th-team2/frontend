@@ -8,14 +8,17 @@ import { Portal } from "@/shared/ui/Portal";
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 import { API_POST_VOTING_START } from "@/entities/voting/api/api.post.voting.start";
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
+import { useVotingTasteCollectionHook } from "@/entities/taste/hooks/useVotingTasteCollectionHook";
 
-export const BtnStartVoting = ({ disabled } : { disabled? : boolean }) => {
+export const BtnStartVoting = () => {
 
     const [ isSubmit, SetIsSubmit ] = useState(false);
 
     const [ isLoading, SetIsLoading ] = useState(false);
 
     const { RefetchSpaceImnquery, spaceInquery } = useSpaceInqueryHook();
+
+    const { canStartVoting } = useVotingTasteCollectionHook();
 
     const { navigation } = useNavigateHook();
 
@@ -36,7 +39,7 @@ export const BtnStartVoting = ({ disabled } : { disabled? : boolean }) => {
     return (
         <>
 
-        <Button onClick={() => SetIsSubmit(true)} disabled={disabled} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>투표 시작하기</Button>
+        <Button disabled={!canStartVoting} onClick={() => SetIsSubmit(true)} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>투표 시작하기</Button>
         
         {
             isSubmit &&

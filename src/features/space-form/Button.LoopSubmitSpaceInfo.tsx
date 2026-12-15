@@ -46,7 +46,7 @@ export const BtnLoopSubmitSpaceInfo = () => {
 
         await RefetchSpaceImnquery();
 
-        navigation(`/space/create/${newSpace?.spaceId}/complete`);
+        navigation(`/space/create/${newSpace?.spaceId}/complete?isLoop=true`);
 
     }
 

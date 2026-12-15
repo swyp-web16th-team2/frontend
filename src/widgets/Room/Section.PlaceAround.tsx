@@ -11,7 +11,7 @@ import { useSpaceHomeHook } from "@/entities/space/hooks/useSpaceHomeHook"
 
 import { PLACE_CATEGORY_LABELS } from "@/entities/places/util/constants";
 import { Portal } from "@/shared/ui/Portal";
-import { RecommandPlaceAroundMap } from "@/entities/places/ui/RecommandPlaceAroundMap";
+import { RecommandPlaceAroundMap } from "@/entities/places/components/RecommandPlaceAroundMap";
 
 export const SectionPlaceAround = () => {
 

@@ -28,7 +28,7 @@ export const ButtonSubmitVotingConfirm = () => {
 
             await API_POST_VOTING_CONFIRM(roomId as string, meetingId as string, winningCandidates[targetIdx].id);
 
-            navigation(`/space/room/${roomId}`)
+            navigation(`/space/room/${roomId}/${meetingId}`)
 
         }
         catch(err) {

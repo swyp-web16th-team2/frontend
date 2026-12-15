@@ -15,9 +15,10 @@ export const CompleteVotingWatingItem = ({ item } : { item : ITEM.CANDIDATES }) 
                     </p>
                 }
             </div>
-            <div className="flex w-full flex-1 flex-col px-[12px] pt-[32px] bg-bg-surface rounded-[16px]">
+             
+            <div className="flex w-full flex-1 flex-col w-[254px]">
                 <CardInfo item={item} />
-                <div className="w-full h-[64px] leading-[64px] mt-auto text-brand600 text-body border-dotted border-t border-t-[2px] border-t-border-default">
+                <div className="w-full h-[64px] leading-[64px] text-brand600 text-body bg-bg-surface rounded-[16px]">
                 {
                     item.voteCount ? <span className="text-brand600">투표한 멤버 {item.voteCount??0}명</span> : <span className="text-gray600">투표한 멤버가 없어요</span>
                 }

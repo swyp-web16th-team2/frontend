@@ -1,16 +1,9 @@
-import { useState } from "react"
 
 import { CarouselVotingCompleteResult } from "@/features/place-voting/VotingCompleteResult";
-import { Alert } from "@/shared/ui/Alert";
-import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
-import { useNavigate } from "react-router-dom";
+
 import { ButtonSubmitVotingConfirm } from "@/features/place-voting/Button.SubmitVotingConfirm";
 
 export const VotingCompleteResult = () => {
-
-    const [ isPopup, SetIsPopup ] = useState(false);
-
-    const navigation = useNavigate();
 
     return (
         <>
@@ -25,22 +18,6 @@ export const VotingCompleteResult = () => {
             <div className="relative h-[76px] pt-[12px]">
                 <ButtonSubmitVotingConfirm/>
             </div>
-
-            {
-                isPopup && 
-                <BackgroundLayer>
-                    <Alert
-                        title="약속 장소를 확정할까요?"
-                        contents={`확정된 장소는 모든 멤버들에게 표시돼요.\n확정 이후에는 장소를 변경할 수 없어요.`}
-                        cancelBtnText="취소"
-                        submitBtnText="장소 확정하기"
-                        cancenCallback={() => SetIsPopup(false)}
-                        submitCallback={() => {
-                            navigation("/space/room/모임방아이디/프로필아이디")
-                        }}
-                    />
-                </BackgroundLayer>
-            }
         </>
     )
 }

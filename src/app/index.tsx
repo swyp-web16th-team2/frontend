@@ -34,6 +34,7 @@ import SpaceRoomMapPageView from '@/pages/Room/SpaceRoomMapPageView'
 import SpaceRoomHistoryPageView from '@/pages/Room/SpaceRoomHistoryPageView'
 import SpaceRoomCreateFormPageView from '@/pages/Room/SpaceRoomCreateFormPageView'
 import SpaceVotingConfirmationPageView from '@/pages/Voting/SpaceVotingConfirmationPageView'
+import MeetingClosePageView from '@/pages/Room/MeetingClosePageView'
 
 const App = () => {
     return (
@@ -191,15 +192,17 @@ const App = () => {
                             },
                             /** 모임 홈 관련 */
                             {
-                                path : "room/:roomId",
+                                path : "room/:roomId/:meetingId",
                                 children : [
                                     {
                                         element : <SpaceRoomWrapper/>,
-                                        loader : ({params}) => LoaderSpaceHome(params.roomId as string),
                                         children : [
                                             /** 모임 홈 */
                                             {
                                                 index : true,
+                                                loader : ({params}) => {
+                                                    return LoaderSpaceHome(params.roomId as string, params.meetingId as string)
+                                                },
                                                 element :  <SpaceRoomPageView/>
                                             },
                                             /** 모임 지도 */
@@ -212,6 +215,10 @@ const App = () => {
                                                 path : "history",
                                                 element : <SpaceRoomHistoryPageView/>
                                             },
+                                            {
+                                                path : "close",
+                                                element : <MeetingClosePageView/>
+                                            }
                                         ]    
                                     },
                                     {
@@ -221,9 +228,10 @@ const App = () => {
                                                 index : true,
                                                 element : <SpaceRoomCreateFormPageView/>,
                                             },
-                                            {
-                                                path : "mytaste",
-                                            }
+                                            // {
+                                            //     path : "mytaste",
+                                            //     element : <LoopMyTasteSpaceFormPageView/>
+                                            // }
                                         ]
                                     }
                                 ]

@@ -90,6 +90,8 @@
 body {
     font-family: "swyp02";
     font-style: normal;
+
+    user-select: none;
 }
 
 button {

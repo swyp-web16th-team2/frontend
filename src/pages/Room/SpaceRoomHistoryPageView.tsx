@@ -24,7 +24,7 @@ const timeFormatter = new Intl.DateTimeFormat("ko-KR", {
 
 function groupMeetingsByMonth(meetings: SpaceMeeting[]) {
     const sortedMeetings = meetings
-        .filter(({ isEnded }) => isEnded === true)
+        .filter(({ status }) => status === "ENDED")
         .map((meeting) => ({ meeting, timestamp: Date.parse(meeting.scheduledAt) }))
         .filter(({ timestamp }) => Number.isFinite(timestamp))
         .sort((a, b) => b.timestamp - a.timestamp)
@@ -47,7 +47,7 @@ function groupMeetingsByMonth(meetings: SpaceMeeting[]) {
 }
 
 const SpaceRoomHistoryPageView = () => {
-    const { roomId } = useParams()
+    const { roomId, meetingId } = useParams()
     const { GetSpaceMeetingHistory } = useIndexedDBHook()
     const [result, setResult] = useState<HistoryResult>()
 
@@ -86,7 +86,7 @@ const SpaceRoomHistoryPageView = () => {
                             약속이 종료된 다음 날 nn월 nn일부터 <br/>
                             함께한 멤버와 장소를 확인할 수 있어요!
                         </p>
-                        <Button as={Link} to={`/space/room/${roomId}`} className="mt-[24px] px-[16px] border-border-default">이번 약속 확인하기</Button>
+                        <Button as={Link} to={`/space/room/${roomId}/${meetingId}`} className="mt-[24px] px-[16px] border-border-default">이번 약속 확인하기</Button>
                     </article>
                 }
                 

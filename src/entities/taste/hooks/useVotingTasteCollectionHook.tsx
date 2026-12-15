@@ -15,6 +15,7 @@ export const useVotingTasteCollectionHook = () => {
     return {
         tasteCollection : data,
         mambers : data?.members??[],
+        canStartVoting : data?.canStartVoting,        
         RefetchTastesCollection : refetch
     }
 }

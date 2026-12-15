@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-import { Link, useParams } from "react-router-dom"
+import { Link, useParams, useSearchParams } from "react-router-dom"
 
 import { Button } from "@/shared/ui/Button"
 import { usePopupLetterSharedHook } from "@/entities/space/hooks/usePopupLetterSharedHook";
@@ -9,15 +9,13 @@ export const BtnLetterShare = () => {
 
     const { roomId } = useParams();
 
+    const [ params ] = useSearchParams();
+
     const [ isPopup, SetIsPopup ] = useState(false);
 
     const [ isShared, SetIsShared ] = useState(false);
 
-    // const location = useLocation();
-
-    // const isLoop = location.pathname.includes("loop");
-
-    const nextUrl = `${roomId}/mytaste`;
+    const nextUrl = `${roomId}/mytaste${params.get("isLoop") ? "?isLoop=true" : ""}`;
 
     const { PopupElement, Connect, Disconnect, OnClickKakaoShareCallback, SnackbarElement } = usePopupLetterSharedHook({
         successCallback : () => SetIsShared(true),

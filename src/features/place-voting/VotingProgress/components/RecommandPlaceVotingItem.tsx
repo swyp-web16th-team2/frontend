@@ -34,9 +34,9 @@ export const RecommandPlaceVotingItem = ({ item, idx } : RECOMMAND_PLACE_VOTING_
             <div className='h-[40px] mb-[18px]'>
                 <CardTitle sourceType={item.sourceType} proposerNicknames={item.proposerNicknames} aiCategory={item.aiCategory} />
             </div>
-            <div className="flex w-full flex-1 flex-col px-[12px] pt-[32px] bg-bg-surface rounded-[16px]">
+            <div className="flex w-full flex-1 flex-col w-[254px]">
                 <CardInfo item={item} />
-                <button onClick={OnClickToggleSelectedVotingCallback} className={`flex justify-center items-center gap-[6px] w-full h-[64px] leading-[64px] mt-auto ${isSelectedVoting ? "text-brand600" : "text-text-secondary fill-text-secondary"} text-body border-dotted border-t border-t-[2px] border-t-border-default`}>
+                <button onClick={OnClickToggleSelectedVotingCallback} className={`flex justify-center items-center gap-[6px] w-full h-[64px] leading-[64px] mt-auto ${isSelectedVoting ? "text-brand600" : "text-text-secondary fill-text-secondary"} text-body bg-bg-surface rounded-[16px]`}>
                     {
                         isSelectedVoting ? <SvgCircleCheckedBrand/> : <SvgCircleCheckedBrandDefault className="fill-text-secondary"/>
                     }
