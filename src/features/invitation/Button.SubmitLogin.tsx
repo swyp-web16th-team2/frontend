@@ -3,9 +3,9 @@ import { HTTPError } from "ky"
 import { useParams } from "react-router-dom"
 
 import { API_POST_LOGIN } from "@/entities/profile/api/api.post.login"
+import { clearSpaceEntryQueries, getMeetingEntryPath } from "@/entities/space/lib/getMeetingEntryPath"
 import { Button } from "@/shared/ui/Button"
 import { useFormContext, useFormState } from "react-hook-form"
-import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook"
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook"
 import { useState } from "react"
 import { SnackBar } from "@/shared/ui/SnackBar"
@@ -26,8 +26,6 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
 
     const { isSubmitting } = useFormState({control})
 
-    const { spaceInquery } = useSpaceInqueryHook();
-
     const { navigation } = useNavigateHook();
 
     async function OnClickLoginCallback({ myPassword } : { myPassword : string }) {
@@ -39,32 +37,8 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
 
             const result = await API_POST_LOGIN(roomId as string, data);
 
-            // return console.log(result, "###")
-
-            /** 
-             * 기존 모임원 PIN 재입장 (로그인) API isVotingCompleted 값 개선이 필요.
-             * 정확히는 status COLLECTING 개선. 내가 투표를 완료했는지가 필요함
-             */
-
-            if(spaceInquery?.meeting.isVotingCompleted) {
-                navigation(`/space/room/${roomId}/${result.meeting.id}`)
-            }
-            else {
-
-                if(Object.values(result.meeting.myInput).every(el => el)) {
-
-                    
-                    switch (spaceInquery?.meeting.status) {
-                        case "COLLECTING": navigation(`/space/voting/${roomId}/wating`); break;
-                        case "VOTING" : navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`); break;
-                    
-                        default: <></>; break;
-                    }
-                }
-                else {
-                    navigation(`/space/invitation/${roomId}/form/mytaste`)
-                }
-            }
+            clearSpaceEntryQueries(roomId as string)
+            navigation(getMeetingEntryPath(roomId as string, result.meeting, result.profile.isHost))
 
         }
         catch(err) {

@@ -1,7 +1,11 @@
 import { useState } from "react";
+import { HTTPError } from "ky";
 
 import { Button } from "@/shared/ui/Button";
 
+import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
+import { getMeetingEntryPath } from "@/entities/space/lib/getMeetingEntryPath";
 import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormValidataHook";
 import { Alert } from "@/shared/ui/Alert";
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
@@ -18,6 +22,10 @@ export const BtnSubmitMyTaste = () => {
     const [ isComplete, SetIsComplete ] = useState(false);
 
     const { roomId } = useParams();
+
+    const { me } = useMyProfileHook();
+
+    const { RefetchSpaceImnquery } = useSpaceInqueryHook();
 
     const { handleSubmit,getValues, control } = useFormContext<FORM.SPACE_TASTE_COLLECTION & FORM.SPACE_STARTING_POINT_ITEM>();
 
@@ -56,6 +64,13 @@ export const BtnSubmitMyTaste = () => {
         }
         catch(err) {
             console.log("err",err)
+            if (err instanceof HTTPError && err.data?.code === "MEETING_INPUT_CLOSED") {
+                SetIsComplete(false);
+                const { data: latestSpace } = await RefetchSpaceImnquery();
+                if (latestSpace?.meeting && roomId) {
+                    navigation(getMeetingEntryPath(roomId, latestSpace.meeting, me?.profile.isHost ?? false));
+                }
+            }
         }
     }
 
