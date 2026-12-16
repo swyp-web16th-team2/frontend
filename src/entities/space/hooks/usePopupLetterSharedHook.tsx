@@ -206,7 +206,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
         return promise;
     }
 
-    /** iOS Safari는 클릭 이벤트 안에서 바로 앱 실행 링크로 이동해야 카카오톡이 열리므로, 이미지 캡처·업로드는 클릭 전에 미리 끝내 둡니다. */
+    /** iOS에서는 클릭 이벤트 안에서 바로 앱 실행 링크로 이동해야 카카오톡이 열리므로, 이미지 캡처·업로드는 클릭 전에 미리 끝내 둡니다. */
     function OnClickKakaoShareCallback(e : React.MouseEvent) {
         if (!window.Kakao?.Share) {
             console.log("usePopupLetterSharedHook : Kakao Share SDK가 준비되지 않았습니다.");
