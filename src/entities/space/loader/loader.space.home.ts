@@ -1,4 +1,3 @@
-import { redirect } from "react-router-dom";
 
 import { queryclient } from "@/app/provider/QueryProvider";
 import { API_GET_SPACE_HOME } from "@/entities/space/api/api.get.space.home";
@@ -12,7 +11,7 @@ export async function LoaderSpaceHome(roomId: string, meetingId : string) {
 
     await AddSpaceMeetingHistory(data);
 
-    if (data.status === "ENDED") {
-        return redirect(`/space/room/${data.spaceId}/${data.meetingId}/close`);
-    }
+    // if (data.status === "ENDED") {
+    //     return redirect(`/space/room/${data.spaceId}/${data.meetingId}/close`);
+    // }
 }

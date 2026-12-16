@@ -13,6 +13,7 @@ import { SvgSmaileOrange, SvgSmaileRed, SvgSmileGreen, SvgSmileYellow } from "@/
 import { SvgArrowLeft } from "@/shared/icon/svg.arrow.left";
 import { SvgClock } from "@/shared/icon/svg.clock";
 import { SvgInfo } from "@/shared/icon/svg.info";
+import { SvgLocation2 } from "@/shared/icon/svg.location";
 
 
 const roadTimeFormatter = new Intl.DateTimeFormat("en-US", {
@@ -136,15 +137,19 @@ export const MeetingPlaceMapInfo = () => {
                             <div className="flex justify-center items-center size-[48px] bg-bg-error rounded-[8px]">
                                 <detailType.Icon fill="#E23939" />
                             </div>
-                            <h2 className="mt-[16px] text-text-secondary">{detailType.label}</h2>
+                            <p className="my-[16px_4px]">{detailType.label}</p>
+                            <h2 className="text-text-primary text-title-m">{isRoadInfoDetail.roadName}</h2>
                             
                             <ul className="mt-[18px] space-y-[12px] [&>li]:flex [&>li]:gap-[8px] [&>li>svg]:mt-[3px]">
                                 <li>
                                     <SvgClock/>  {formatRoadTime(isRoadInfoDetail.startedAt)} ~ {formatRoadTime(isRoadInfoDetail.expectedClearAt)}
                                 </li>
                                 <li>
+                                    <SvgLocation2/> { isRoadInfoDetail.startNodeName } {">"} { isRoadInfoDetail.endNodeName } 
+                                </li>
+                                <li>
                                     <SvgInfo className="size-[20px] fill-gray500"/>
-                                    <span className="w-[calc(100%-28px)] break-keep">{decode(isRoadInfoDetail.description)}</span>
+                                    <span className="w-[calc(100%-28px)] break-keep">{isRoadInfoDetail.control}</span>
                                 </li>
                             </ul>
                         </article>

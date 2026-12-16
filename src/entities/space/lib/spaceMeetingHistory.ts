@@ -1,15 +1,16 @@
 import { openDB, unwrap, type IDBPDatabase } from "idb"
 
 const DB_NAME = String(import.meta.env.VITE_INDEXED_DB_NAME);
-const VERSION = Number(import.meta.env.VITE_INDEXED_DB_VERSION) + 3;
+const VERSION = Number(import.meta.env.VITE_INDEXED_DB_VERSION) + 4;
 const STORE_NAME = String(import.meta.env.VITE_INDEXED_DB_STORE_NAME);
 
 export type SpaceMeeting = Pick<ITEM.HOME, "meetingName" | "scheduledAt" | "memberCount" | "spaceId" | "meetingId"> & {
     placeName: string | undefined;
     status: SPACE_STATUS | null;
+    endedAt: string | null;
 };
 
-type StoredSpaceMeeting = Omit<SpaceMeeting, "status"> & { status?: SPACE_STATUS | null; isEnded?: boolean };
+type StoredSpaceMeeting = Omit<SpaceMeeting, "status" | "endedAt"> & { status?: SPACE_STATUS | null; endedAt?: string | null; isEnded?: boolean };
 type StoredMeeting = StoredSpaceMeeting | ITEM.SPACE_INFO["meeting"];
 
 type SpaceHistoryRecord = {
@@ -33,13 +34,14 @@ function getMeetings(record: SpaceHistoryRecord): SpaceMeeting[] {
             spaceId: record.spaceId,
             meetingId: meeting.id,
             status: meeting.status,
+            endedAt: null,
         };
     });
 }
 
 function migrateMeeting({ isEnded, status, ...meeting }: StoredSpaceMeeting): SpaceMeeting {
     // 이전 기록의 isEnded가 false이면 정확한 진행 단계는 알 수 없다.
-    return { ...meeting, status: status ?? (isEnded ? "ENDED" : null) };
+    return { ...meeting, endedAt: meeting.endedAt ?? null, status: status ?? (isEnded ? "ENDED" : null) };
 }
 
 function getDB(): Promise<IDBPDatabase> {
@@ -91,6 +93,7 @@ export async function AddSpaceMeetingHistory(item: ITEM.HOME) {
     const store = transaction.store;
     const meetings: SpaceMeeting[] = (await store.get(item.spaceId)) ?? [];
     const meetingIndex = meetings.findIndex((meeting) => meeting.meetingId === item.meetingId);
+    const endedAt = item.endedAt ?? meetings[meetingIndex]?.endedAt ?? null;
 
     const meeting: SpaceMeeting = {
         meetingName: item.meetingName,
@@ -99,7 +102,8 @@ export async function AddSpaceMeetingHistory(item: ITEM.HOME) {
         placeName: item.confirmedPlace?.name,
         spaceId: item.spaceId,
         meetingId: item.meetingId,
-        status: item.status,
+        status: endedAt ? "ENDED" : item.status,
+        endedAt,
     };
 
     if (meetingIndex === -1) {

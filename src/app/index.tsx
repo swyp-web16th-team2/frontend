@@ -34,7 +34,6 @@ import SpaceRoomMapPageView from '@/pages/Room/SpaceRoomMapPageView'
 import SpaceRoomHistoryPageView from '@/pages/Room/SpaceRoomHistoryPageView'
 import SpaceRoomCreateFormPageView from '@/pages/Room/SpaceRoomCreateFormPageView'
 import SpaceVotingConfirmationPageView from '@/pages/Voting/SpaceVotingConfirmationPageView'
-import MeetingClosePageView from '@/pages/Room/MeetingClosePageView'
 
 const App = () => {
     return (
@@ -214,10 +213,6 @@ const App = () => {
                                             {
                                                 path : "history",
                                                 element : <SpaceRoomHistoryPageView/>
-                                            },
-                                            {
-                                                path : "close",
-                                                element : <MeetingClosePageView/>
                                             }
                                         ]    
                                     },

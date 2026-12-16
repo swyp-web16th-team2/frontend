@@ -22,7 +22,7 @@ declare global {
             /** 공간 최대 정원(8명) 도달 여부 */
             isFull: false;
 
-            /** 모임 진행 상태 */
+            /** 모임 진행 상태 COLLECTING: 모임 정보·취향/출발지/장소 제안 수집 중 VOTING: 투표 진행 중 VOTE_CLOSED: 투표 마감(확정 대기) CONFIRMED: 최종 모임 장소 확정 완료, ENDED: 모임 일정 종료 */
             status: SPACE_STATUS;
 
             /** 모임 전체 투표 완료 여부 */

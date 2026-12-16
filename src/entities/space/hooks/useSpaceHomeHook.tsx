@@ -4,10 +4,10 @@ import { API_GET_SPACE_HOME } from "../api/api.get.space.home";
 
 export const useSpaceHomeHook = () => {
 
-    const { roomId } = useParams();
+    const { roomId, meetingId } = useParams();
 
     const { data, isLoading } = useQuery({
-        queryKey : [import.meta.env.VITE_SPACE_QUERY_KEY,"home",roomId],
+        queryKey : [import.meta.env.VITE_SPACE_QUERY_KEY,roomId, meetingId, "home"],
         queryFn : () => API_GET_SPACE_HOME(roomId as string)
     })
 

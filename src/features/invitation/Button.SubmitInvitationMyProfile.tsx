@@ -4,6 +4,7 @@ import { API_POST_PROFILE_IMG } from "@/entities/upload/api/api.profile.img";
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 
 import { Button } from "@/shared/ui/Button";
+import { HTTPError } from "ky";
 import { useFormContext } from "react-hook-form";
 import { useParams } from "react-router-dom";
 
@@ -31,13 +32,23 @@ export const ButtonSubmitInvitationMyProfile = () => {
                 photoUrl : profileImg??null
             } as PARAMS.API_POST_INVITATION_PROFILE
 
-            await API_POST_INVITATION_PROFILE(roomId as string, data)
+            const result = await API_POST_INVITATION_PROFILE(roomId as string, data);
 
-            navigation(`/space/invitation/${roomId}/form/mytaste`)
+            if(result.meeting.status === "CONFIRMED") {
+                navigation(`/space/room/${roomId}/${result.meeting.id}`)
+            }
+            else {
+               navigation(`/space/invitation/${roomId}/form/mytaste`) 
+            }
+
+            // navigation(`/space/invitation/${roomId}/form/mytaste`)
         }
         catch(err) {
-            console.log(err, "??")
-            alert("알수없는 에러")
+            if(err instanceof HTTPError) {
+                console.log(err.data, "??")
+            }
+            
+            // alert("알수없는 에러")
         }
     }
 

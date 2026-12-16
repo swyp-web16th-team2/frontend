@@ -22,9 +22,16 @@ const timeFormatter = new Intl.DateTimeFormat("ko-KR", {
     hour12: true,
 })
 
-function groupMeetingsByMonth(meetings: SpaceMeeting[]) {
+const dayMs = 86_400_000
+const koreaOffset = 9 * 60 * 60 * 1000
+
+function todayStart() {
+    return Math.floor((Date.now() + koreaOffset) / dayMs) * dayMs - koreaOffset
+}
+
+function groupMeetingsByMonth(meetings: SpaceMeeting[], today: number) {
     const sortedMeetings = meetings
-        .filter(({ status }) => status === "ENDED")
+        .filter(({ status, endedAt }) => status === "ENDED" && (endedAt === null || Date.parse(endedAt) < today))
         .map((meeting) => ({ meeting, timestamp: Date.parse(meeting.scheduledAt) }))
         .filter(({ timestamp }) => Number.isFinite(timestamp))
         .sort((a, b) => b.timestamp - a.timestamp)
@@ -50,6 +57,12 @@ const SpaceRoomHistoryPageView = () => {
     const { roomId, meetingId } = useParams()
     const { GetSpaceMeetingHistory } = useIndexedDBHook()
     const [result, setResult] = useState<HistoryResult>()
+    const [today, setToday] = useState(todayStart)
+
+    useEffect(() => {
+        const timer = window.setTimeout(() => setToday(todayStart()), today + dayMs - Date.now())
+        return () => window.clearTimeout(timer)
+    }, [today])
 
     useEffect(() => {
         if (!roomId) return
@@ -68,7 +81,8 @@ const SpaceRoomHistoryPageView = () => {
     }, [roomId, GetSpaceMeetingHistory])
 
     const meetings = result?.roomId === roomId ? result?.meetings : undefined
-    const groups = groupMeetingsByMonth(meetings ?? [])
+    const groups = groupMeetingsByMonth(meetings ?? [], today)
+    const pending = meetings?.some(({ endedAt }) => endedAt && Date.parse(endedAt) >= today)
     const latestMeetingId = groups.values().next().value?.cards[0].meeting.meetingId
 
     return (
@@ -81,9 +95,9 @@ const SpaceRoomHistoryPageView = () => {
                     groups.size === 0 &&
                     <article className="flex flex-col justify-center items-center h-full text-center">
                         <SvgCalrendarDefault2/>
-                        <h2 className="my-[24px_8px] text-title-b">아직 종료된 약속이 없어요</h2>
+                        <h2 className="my-[24px_8px] text-title-b">{pending ? "내일부터 약속을 확인할 수 있어요" : "아직 종료된 약속이 없어요"}</h2>
                         <p className="text-text-secondary text-body">
-                            약속이 종료된 다음 날 nn월 nn일부터 <br/>
+                            약속이 종료된 다음 날부터 <br/>
                             함께한 멤버와 장소를 확인할 수 있어요!
                         </p>
                         <Button as={Link} to={`/space/room/${roomId}/${meetingId}`} className="mt-[24px] px-[16px] border-border-default">이번 약속 확인하기</Button>

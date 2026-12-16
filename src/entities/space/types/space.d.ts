@@ -428,6 +428,24 @@ declare global {
             /** TOPIS 돌발 ID */
             id: string;
 
+            /** 통제 구간의 도로명 (서울시 링크 정보 기준). link_id가 없거나 아직 찾지 못했으면 null */
+            roadName : string | null
+
+            /** 통제 구간 시작 지점 이름. 없으면 null */
+            startNodeName : string | null
+
+            /** 통제 구간 끝 지점 이름. 없으면 null (예: ${startNodeName} > ${endNodeName}로 구간 표시) */
+            endNodeName : string | null
+
+            /** 안내문 첫 줄(제목). 사고·고장처럼 한 줄만 오는 경우 그 문장 전체 */
+            title : string | null;
+
+            /** 안내문의 "장소 :" 줄. 형식이 없는 건(짧은 사고·고장 등)은 null. 도로명은 roadName을 쓰세요 */
+            place : string | null;
+
+            /** 안내문의 "통제 :" 줄. 없으면 null */
+            control : string | null
+
             /** 통제 유형 (ACCIDENT: 사고·고장, CONSTRUCTION: 공사, RALLY_EVENT: 집회·행사, ETC: 기타) */
             type: "ACCIDENT" | "CONSTRUCTION" | "RALLY_EVENT" | "ETC";
 

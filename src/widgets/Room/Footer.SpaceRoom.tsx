@@ -11,11 +11,9 @@ export const FooterSpaceRoom = () => {
     
     const location = useLocation();
 
-    const isEnded = roomInfo?.status === "ENDED";
-
     return (
         <footer className="w-full h-[102px] mt-auto pt-[12px] border-t border-t-border-default">
-            <nav className={`flex justify-around items-center text-center [&>a]:flex [&>a]:flex-col [&>a]:items-center [&>a]:gap-[9px] [&_span]:text-caption [&_span]:text-gray700 [&>a.on_svg]:fill-gray900 [&>a.on_span]:text-gray900 ${isEnded && "[&_a]:pointer-events-none"}`}>
+            <nav className={`flex justify-around items-center text-center [&>a]:flex [&>a]:flex-col [&>a]:items-center [&>a]:gap-[9px] [&_span]:text-caption [&_span]:text-gray700 [&>a.on_svg]:fill-gray900 [&>a.on_span]:text-gray900`}>
                 <Link className={`${location.pathname.includes("map") && "on"}`} to={`/space/room/${roomInfo?.spaceId}/${roomInfo?.meetingId}/map`}>
                     {
                         location.pathname.includes("map") ? <SvgLocationActive/> : <SvgLocation/>

@@ -16,7 +16,9 @@ export const BtnMeetingClose = () => {
 
     async function OnClickMeetingCloseCallback() {
         try {
-            await CloseMeeting(roomInfo?.meetingId as string)
+            if (!roomInfo) return
+            await CloseMeeting(roomInfo)
+            SetIspopup(false)
         }
         catch(err) {
             console.log("BtnMeetingClose err",err)

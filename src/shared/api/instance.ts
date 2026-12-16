@@ -18,6 +18,7 @@ export const CLIENT_API = ky.create({
 
         afterResponse : [
             async ({ response }) => {
+
                 return response
             }
         ]
