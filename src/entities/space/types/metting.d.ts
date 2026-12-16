@@ -28,6 +28,9 @@ declare global {
             /** 모임 전체 투표 완료 여부 */
             isVotingCompleted: boolean;
 
+            /** 현재 로그인한 사용자의 최신 모임 후보 투표 제출 완료 여부 (POST /session, GET /me 응답 포함) */
+            myVoteCompleted?: boolean;
+
             /** 투표 자동 시작 예정 시각 + 48시간 */
             votingAutoStartAt: string | null;
 
@@ -54,9 +57,6 @@ declare global {
                 /** 희망 장소 제안(또는 건너뛰기) 완료 여부 */
                 tasteCompleted: boolean;
             };
-
-            /** 재입장한 사용자의 최신 모임 후보 투표 제출 완료 여부 */
-            myVoteCompleted : boolean
         }
     }
 }

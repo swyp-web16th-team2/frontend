@@ -2,10 +2,11 @@ import { HTTPError } from "ky"
 
 import { useParams } from "react-router-dom"
 
+import { queryclient } from "@/app/provider/QueryProvider"
+import { API_GET_MY_PROFILE } from "@/entities/profile/api/api.get.my.profile"
 import { API_POST_LOGIN } from "@/entities/profile/api/api.post.login"
 import { Button } from "@/shared/ui/Button"
 import { useFormContext, useFormState } from "react-hook-form"
-import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook"
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook"
 import { useState } from "react"
 import { SnackBar } from "@/shared/ui/SnackBar"
@@ -14,6 +15,38 @@ import { LoadingSpinner } from "@/shared/ui/LoadingSpinner"
 
 interface BUTTON_SUBMIT_LOGIN {
     profileId : string
+}
+
+function getLoginRedirectPath(
+    roomId: string,
+    result: API_SUCCESS.API_POST_SPACE_LOGIN,
+): string {
+    const { meeting, profile } = result;
+
+    if (meeting.status === "VOTE_CLOSED") {
+        return profile.isHost
+            ? `/space/voting/${roomId}/result/${meeting.id}/confirm`
+            : `/space/voting/${roomId}/result/${meeting.id}/wating`;
+    }
+
+    if (
+        meeting.isVotingCompleted ||
+        meeting.status === "CONFIRMED" ||
+        meeting.status === "ENDED"
+    ) {
+        return `/space/room/${roomId}/${meeting.id}`;
+    }
+
+    if (meeting.status === "VOTING") {
+        return meeting.myVoteCompleted
+            ? `/space/voting/${roomId}/result/${meeting.id}/wating`
+            : `/space/voting/${roomId}/entrance/${meeting.id}`;
+    }
+
+    const hasCompletedInput = Object.values(meeting.myInput).every(Boolean);
+    return hasCompletedInput
+        ? `/space/voting/${roomId}/wating`
+        : `/space/invitation/${roomId}/form/mytaste`;
 }
 
 export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
@@ -26,8 +59,6 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
 
     const { isSubmitting } = useFormState({control})
 
-    const { spaceInquery } = useSpaceInqueryHook();
-
     const { navigation } = useNavigateHook();
 
     async function OnClickLoginCallback({ myPassword } : { myPassword : string }) {
@@ -38,55 +69,17 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
             }
 
             const result = await API_POST_LOGIN(roomId as string, data);
-            
-            if(spaceInquery?.meeting.isVotingCompleted) {
-                switch (spaceInquery?.meeting.status) {
-                    case "CONFIRMED":
-                        navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`);
-                    break;
-                    case "VOTE_CLOSED" : 
-                        if(result.profile.isHost) {
-                            navigation(`/space/voting/${roomId}/result/${result.meeting.id}/confirm`);
-                        }
-                        else {
-                            navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`);
-                        }
-                    break;
-                
-                    default: navigation(`/space/room/${roomId}/${result.meeting.id}`); break;
-                }
-                // navigation(`/space/room/${roomId}/${result.meeting.id}`)
-            }
-            else {
 
-                if(Object.values(result.meeting.myInput).every(el => el)) {
-                    
-                    switch (spaceInquery?.meeting.status) {
-                        case "COLLECTING": navigation(`/space/voting/${roomId}/wating`); break;
-                        case "VOTING" : 
-                            if(result.meeting.myVoteCompleted) {
-                                navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`);
-                            }   
-                            else {
-                                navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`);
-                            }
-                        break;
-                        case "VOTE_CLOSED" : navigation(`/space/room/${roomId}/${result.meeting.id}`); break;
-                        // case "VOTE_CLOSED"
-                    
-                        default: navigation(`/space/room/${roomId}/${result.meeting.id}`); ; break;
-                    }
-                }
-                else {
-                    if(result.meeting.status === "VOTING") {
-                        navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`);
-                    }
-                    else {
-                       navigation(`/space/invitation/${roomId}/form/mytaste`) 
-                    }
-                    // navigation(`/space/invitation/${roomId}/form/mytaste`)
-                }
-            }
+            // 재입장 시 이전 프로필/후보 캐시가 남아있으면 대기방 권한(isHost)과 투표 현황이 어긋날 수 있어 갱신한다.
+            queryclient.removeQueries({ queryKey: [import.meta.env.VITE_PROFILE_QUERY_KEY, roomId] });
+            queryclient.removeQueries({ queryKey: [import.meta.env.VITE_SPACE_QUERY_KEY, roomId] });
+            queryclient.removeQueries({ queryKey: [import.meta.env.VITE_SPACE_QUERY_KEY, roomId, result.meeting.id, "candidates"] });
+            await queryclient.fetchQuery({
+                queryKey: [import.meta.env.VITE_PROFILE_QUERY_KEY, roomId],
+                queryFn: API_GET_MY_PROFILE,
+            });
+
+            navigation(getLoginRedirectPath(roomId as string, result));
 
         }
         catch(err) {
