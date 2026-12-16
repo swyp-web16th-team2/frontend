@@ -39,6 +39,7 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
 
             const result = await API_POST_LOGIN(roomId as string, data);
             
+            /** 투표 완료 */
             if(spaceInquery?.meeting.isVotingCompleted) {
                 switch (spaceInquery?.meeting.status) {
                     case "CONFIRMED":
@@ -58,7 +59,7 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
                 // navigation(`/space/room/${roomId}/${result.meeting.id}`)
             }
             else {
-
+                /** 취향 입력 완료함 */
                 if(Object.values(result.meeting.myInput).every(el => el)) {
                     
                     switch (spaceInquery?.meeting.status) {
@@ -79,7 +80,12 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
                 }
                 else {
                     if(result.meeting.status === "VOTING") {
-                        navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`);
+                        if(result.meeting.myVoteCompleted) {
+                            navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`);
+                        }
+                        else {
+                            navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`);
+                        }
                     }
                     else {
                        navigation(`/space/invitation/${roomId}/form/mytaste`) 
