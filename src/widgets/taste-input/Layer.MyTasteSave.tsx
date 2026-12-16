@@ -12,6 +12,8 @@ export const LayerMyTasteSave = () => {
 
     const { me } = useMyProfileHook();
 
+    
+
     async function OnClickMoveCallback() {
 
         /** 모임장인 경우 대기방으로 이동 */

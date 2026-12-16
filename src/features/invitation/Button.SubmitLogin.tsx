@@ -44,7 +44,14 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
                     case "CONFIRMED":
                         navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`);
                     break;
-                    case "VOTE_CLOSED" : navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`); break;
+                    case "VOTE_CLOSED" : 
+                        if(result.profile.isHost) {
+                            navigation(`/space/voting/${roomId}/result/${result.meeting.id}/confirm`);
+                        }
+                        else {
+                            navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`);
+                        }
+                    break;
                 
                     default: navigation(`/space/room/${roomId}/${result.meeting.id}`); break;
                 }
@@ -64,7 +71,7 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
                                 navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`);
                             }
                         break;
-                        case "VOTE_CLOSED" : navigation(`/space/room/${roomId}/${result.meeting.id}`); ; break;
+                        case "VOTE_CLOSED" : navigation(`/space/room/${roomId}/${result.meeting.id}`); break;
                         // case "VOTE_CLOSED"
                     
                         default: navigation(`/space/room/${roomId}/${result.meeting.id}`); ; break;

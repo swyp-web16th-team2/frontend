@@ -68,7 +68,6 @@ export const useVotingTasteCollectionSocketHook = () => {
             }) => {
 
                 if(res.trigger === "input_updated") {
-                    console.log("input-updated",res)
                     RefetchTastesCollection();
                 }
 
