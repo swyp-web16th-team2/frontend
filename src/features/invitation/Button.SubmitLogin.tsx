@@ -38,16 +38,17 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
             }
 
             const result = await API_POST_LOGIN(roomId as string, data);
-
-            // return console.log(result, "###")
-
-            /** 
-             * 기존 모임원 PIN 재입장 (로그인) API isVotingCompleted 값 개선이 필요.
-             * 정확히는 status COLLECTING 개선. 내가 투표를 완료했는지가 필요함
-             */
-
+            
             if(spaceInquery?.meeting.isVotingCompleted) {
-                navigation(`/space/room/${roomId}/${result.meeting.id}`)
+                switch (spaceInquery?.meeting.status) {
+                    case "CONFIRMED":
+                        navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`);
+                    break;
+                    case "VOTE_CLOSED" : navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`); break;
+                
+                    default: navigation(`/space/room/${roomId}/${result.meeting.id}`); break;
+                }
+                // navigation(`/space/room/${roomId}/${result.meeting.id}`)
             }
             else {
 
@@ -55,7 +56,14 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
                     
                     switch (spaceInquery?.meeting.status) {
                         case "COLLECTING": navigation(`/space/voting/${roomId}/wating`); break;
-                        case "VOTING" : navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`); break;
+                        case "VOTING" : 
+                            if(result.meeting.myVoteCompleted) {
+                                navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`);
+                            }   
+                            else {
+                                navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`);
+                            }
+                        break;
                         case "VOTE_CLOSED" : navigation(`/space/room/${roomId}/${result.meeting.id}`); ; break;
                         // case "VOTE_CLOSED"
                     

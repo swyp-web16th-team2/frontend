@@ -34,18 +34,26 @@ export const ButtonSubmitInvitationMyProfile = () => {
 
             const result = await API_POST_INVITATION_PROFILE(roomId as string, data);
 
-            if(result.meeting.status === "CONFIRMED") {
-                navigation(`/space/room/${roomId}/${result.meeting.id}`)
+            if(result.meeting.isVotingCompleted) {
+                switch (result.meeting.status) {
+                    case "VOTE_CLOSED": navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`); break;
+                    default: navigation(`/space/room/${roomId}/${result.meeting.id}`); break;
+                }
             }
             else {
-               navigation(`/space/invitation/${roomId}/form/mytaste`) 
+                switch (result.meeting.status) {
+                    case "CONFIRMED": navigation(`/space/room/${roomId}/${result.meeting.id}`); break;
+                    case "ENDED" : navigation(`/space/room/${roomId}/${result.meeting.id}`); break;
+                    case "VOTE_CLOSED" : navigation(`/space/voting/${roomId}/wating`); break;
+                    case "VOTING" : navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`); break;
+                
+                    default: navigation(`/space/invitation/${roomId}/form/mytaste`) ;break;
+                }
             }
-
-            // navigation(`/space/invitation/${roomId}/form/mytaste`)
         }
         catch(err) {
             if(err instanceof HTTPError) {
-                console.log(err.data, "??")
+                alert(`${err.data.code}\n\n${err.data.message}`);
             }
             
             // alert("알수없는 에러")

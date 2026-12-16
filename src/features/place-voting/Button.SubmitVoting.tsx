@@ -1,5 +1,8 @@
 import { useState } from "react";
 
+import { HTTPError } from "ky"
+
+
 import { SvgInfo } from "@/shared/icon/svg.info"
 import { Button } from "@/shared/ui/Button"
 
@@ -50,7 +53,9 @@ export const ButtonSubmitVoting = () => {
         }
         catch(err) {
             SetIsLoading(false);
-            alert("투표 에러");
+            if(err instanceof HTTPError) {
+                alert(`${err.data.code}\n\n${err.data.message}`);
+            }
         }   
     }
     
