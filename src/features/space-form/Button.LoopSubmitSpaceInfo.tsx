@@ -1,3 +1,4 @@
+import { HTTPError } from "ky";
 import { useState } from "react"
 import { useParams } from "react-router-dom"
 
@@ -42,12 +43,18 @@ export const BtnLoopSubmitSpaceInfo = () => {
             expectedMembers : spaceExpectMembers
         }
 
-        const newSpace = await API_POST_CREATE_SPACE_MEETING(roomId as string, data);
+        try {
+            const newSpace = await API_POST_CREATE_SPACE_MEETING(roomId as string, data);
 
-        await RefetchSpaceImnquery();
+            await RefetchSpaceImnquery();
 
-        navigation(`/space/create/${newSpace?.spaceId}/complete?isLoop=true`);
-
+            navigation(`/space/create/${newSpace?.spaceId}/complete?isLoop=true`);
+        }
+        catch(err) {
+            if(err instanceof HTTPError) {
+                alert(`${err.data.code}\n\n${err.data.message}`);
+            }
+        }
     }
 
     return (

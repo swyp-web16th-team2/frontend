@@ -1,3 +1,4 @@
+import { HTTPError } from "ky";
 import { useState } from "react";
 
 import { Button } from "@/shared/ui/Button";
@@ -55,7 +56,9 @@ export const BtnSubmitMyTaste = () => {
             navigation(`${location.pathname}/saved`);
         }
         catch(err) {
-            console.log("err",err)
+            if(err instanceof HTTPError) {
+                alert(`${err.data.code}\n\n${err.data.message}`);
+            }
         }
     }
 

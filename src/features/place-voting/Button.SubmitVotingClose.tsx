@@ -1,3 +1,4 @@
+import { HTTPError } from "ky";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -32,8 +33,10 @@ export const ButtonSubmitVotingClose = () => {
             navigation(`/space/voting/${roomId}/result/${meetingId}/confirm`)
         }
         catch(err) {
-            alert("error voting close")
             SetIsLoadingView(false);
+            if(err instanceof HTTPError) {
+                alert(`${err.data.code}\n\n${err.data.message}`);
+            }
         }
     }
 

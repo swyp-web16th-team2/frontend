@@ -1,3 +1,4 @@
+import { HTTPError } from "ky";
 import { useState } from "react";
 
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
@@ -29,11 +30,19 @@ export const BtnStartVoting = () => {
         const spaceId = spaceInquery?.spaceId as string;
         const meetingId = spaceInquery?.meeting.id as string;
 
-        await API_POST_VOTING_START(spaceId, meetingId)
+        try {
+            await API_POST_VOTING_START(spaceId, meetingId)
 
-        await RefetchSpaceImnquery()
-        
-        navigation(`/space/voting/${spaceId}/entrance/${meetingId}`)
+            await RefetchSpaceImnquery()
+
+            navigation(`/space/voting/${spaceId}/entrance/${meetingId}`)
+        }
+        catch(err) {
+            SetIsLoading(false);
+            if(err instanceof HTTPError) {
+                alert(`${err.data.code}\n\n${err.data.message}`);
+            }
+        }
     }
     
     return (

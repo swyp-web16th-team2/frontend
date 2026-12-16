@@ -1,3 +1,4 @@
+import { HTTPError } from "ky";
 import { useState } from "react"
 
 import { useFormContext } from "react-hook-form"
@@ -61,8 +62,9 @@ export const BtnSubmitSpaceInfo = () => {
         }
         catch(err) {
             SetIsLoadingView(false);
-            console.log("BtnSubmitSpaceInfo submit error",err)
-            alert("알수 없는 에러")
+            if(err instanceof HTTPError) {
+                alert(`${err.data.code}\n\n${err.data.message}`);
+            }
         }
     }
 

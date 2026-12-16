@@ -1,3 +1,4 @@
+import { HTTPError } from "ky";
 import { Button } from "@/shared/ui/Button"
 import { useFormContext, useFormState, useWatch } from "react-hook-form";
 
@@ -34,7 +35,9 @@ export const ButtonSubmitPatchSchedule = ({ hideCallback } : { hideCallback : ()
             hideCallback();
         }
         catch(err) {
-            console.log("ButtonSubmitPatchSchedule OnClickSubmitCallback error",err)
+            if(err instanceof HTTPError) {
+                alert(`${err.data.code}\n\n${err.data.message}`);
+            }
         }
     }
 

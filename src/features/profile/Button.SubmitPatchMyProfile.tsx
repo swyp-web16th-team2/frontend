@@ -1,3 +1,4 @@
+import { HTTPError } from "ky";
 import { useFormContext, useFormState, useWatch } from "react-hook-form"
 import { Button } from "@/shared/ui/Button"
 import { API_POST_PROFILE_IMG } from "@/entities/upload/api/api.profile.img";
@@ -36,7 +37,9 @@ export const ButtonSubmitPatchMyProfile = ({ hideCallback } : { hideCallback : (
             hideCallback();
         }
         catch(err) {
-            console.log("ProfilePatchForm OnClickSubmitCallback error",err)
+            if(err instanceof HTTPError) {
+                alert(`${err.data.code}\n\n${err.data.message}`);
+            }
         }
         
     }

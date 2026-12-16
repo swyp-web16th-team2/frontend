@@ -1,3 +1,4 @@
+import { HTTPError } from "ky";
 import { useState } from "react";
 
 import { useSpaceHomeHook } from "@/entities/space/hooks/useSpaceHomeHook";
@@ -21,7 +22,9 @@ export const BtnMeetingClose = () => {
             SetIspopup(false)
         }
         catch(err) {
-            console.log("BtnMeetingClose err",err)
+            if(err instanceof HTTPError) {
+                alert(`${err.data.code}\n\n${err.data.message}`);
+            }
         }
     }
 
