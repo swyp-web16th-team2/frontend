@@ -42,9 +42,6 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
             /** 투표 완료 */
             if(spaceInquery?.meeting.isVotingCompleted) {
                 switch (spaceInquery?.meeting.status) {
-                    case "CONFIRMED":
-                        navigation(`/space/voting/${roomId}/result/${result.meeting.id}/wating`);
-                    break;
                     case "VOTE_CLOSED" : 
                         if(result.profile.isHost) {
                             navigation(`/space/voting/${roomId}/result/${result.meeting.id}/confirm`);
