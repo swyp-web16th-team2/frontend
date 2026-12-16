@@ -52,17 +52,24 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
             else {
 
                 if(Object.values(result.meeting.myInput).every(el => el)) {
-
                     
                     switch (spaceInquery?.meeting.status) {
                         case "COLLECTING": navigation(`/space/voting/${roomId}/wating`); break;
                         case "VOTING" : navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`); break;
+                        case "VOTE_CLOSED" : navigation(`/space/room/${roomId}/${result.meeting.id}`); ; break;
+                        // case "VOTE_CLOSED"
                     
-                        default: <></>; break;
+                        default: navigation(`/space/room/${roomId}/${result.meeting.id}`); ; break;
                     }
                 }
                 else {
-                    navigation(`/space/invitation/${roomId}/form/mytaste`)
+                    if(result.meeting.status === "VOTING") {
+                        navigation(`/space/voting/${roomId}/entrance/${result.meeting.id}`);
+                    }
+                    else {
+                       navigation(`/space/invitation/${roomId}/form/mytaste`) 
+                    }
+                    // navigation(`/space/invitation/${roomId}/form/mytaste`)
                 }
             }
 

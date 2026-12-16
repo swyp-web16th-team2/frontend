@@ -18,7 +18,7 @@ export const LetterCreateSpaceComplete = () => {
             subText={`함께 하고 싶은 멤버에게 초대장을 보내고\n취향 수집을 시작해 보세요!`}
             spaceHost={spaceInquery?.hostNickname??""} 
             spaceName={spaceInquery?.meeting.name??""}
-            spacePromiseSchedule={FormatPromiseSchedule(new Date().toISOString())}
+            spacePromiseSchedule={FormatPromiseSchedule(spaceInquery?.meeting.scheduledAt??"")}
         >
             <BtnLetterShare/>
         </LetterPaper>
