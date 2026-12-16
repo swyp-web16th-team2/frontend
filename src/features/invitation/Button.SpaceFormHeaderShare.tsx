@@ -26,6 +26,7 @@ export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_C
     const { PopupElement, Connect, Disconnect, SnackbarElement } = usePopupLetterSharedHook({
         popupHideCallback : () => SetIsPopup(false),
         successCallback : () => SetIsPopup(false),
+        isOpen : isPopup,
         captureLetterPaper: async capture => {
             if (letterPaperRef.current) return;
 
@@ -49,7 +50,7 @@ export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_C
             <button onClick={() => SetIsPopup(true)} className={twMerge("", className??"")}>
                 <SvgShared/>
             </button>
-            {isPopup && <PopupElement/>}
+            {isPopup && PopupElement()}
             <SnackbarElement />
             {isCapturing && (
                 <div className="pointer-events-none opacity-0" aria-hidden="true">
