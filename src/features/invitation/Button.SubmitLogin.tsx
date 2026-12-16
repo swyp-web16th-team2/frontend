@@ -23,6 +23,12 @@ function getLoginRedirectPath(
 ): string {
     const { meeting, profile } = result;
 
+    if (meeting.status === "VOTING") {
+        return meeting.myVoteCompleted
+            ? `/space/voting/${roomId}/result/${meeting.id}/wating`
+            : `/space/voting/${roomId}/entrance/${meeting.id}`;
+    }
+
     if (meeting.status === "VOTE_CLOSED") {
         return profile.isHost
             ? `/space/voting/${roomId}/result/${meeting.id}/confirm`
@@ -35,12 +41,6 @@ function getLoginRedirectPath(
         meeting.status === "ENDED"
     ) {
         return `/space/room/${roomId}/${meeting.id}`;
-    }
-
-    if (meeting.status === "VOTING") {
-        return meeting.myVoteCompleted
-            ? `/space/voting/${roomId}/result/${meeting.id}/wating`
-            : `/space/voting/${roomId}/entrance/${meeting.id}`;
     }
 
     const hasCompletedInput = Object.values(meeting.myInput).every(Boolean);
@@ -70,35 +70,42 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
 
             const result = await API_POST_LOGIN(roomId as string, data);
 
-            // 재입장 시 이전 프로필/후보 캐시가 남아있으면 대기방 권한(isHost)과 투표 현황이 어긋날 수 있어 갱신한다.
+            // 재입장 시 이전 프로필·공간·참여자 캐시가 남아있으면 대기방 권한(isHost)과 투표 현황이 어긋날 수 있어 갱신한다.
             queryclient.removeQueries({ queryKey: [import.meta.env.VITE_PROFILE_QUERY_KEY, roomId] });
             queryclient.removeQueries({ queryKey: [import.meta.env.VITE_SPACE_QUERY_KEY, roomId] });
-            queryclient.removeQueries({ queryKey: [import.meta.env.VITE_SPACE_QUERY_KEY, roomId, result.meeting.id, "candidates"] });
-            await queryclient.fetchQuery({
-                queryKey: [import.meta.env.VITE_PROFILE_QUERY_KEY, roomId],
-                queryFn: API_GET_MY_PROFILE,
-            });
+            queryclient.removeQueries({ queryKey: [import.meta.env.VITE_SPACE_PROFILES_QUERY_KEY, roomId] });
+            try {
+                await queryclient.fetchQuery({
+                    queryKey: [import.meta.env.VITE_PROFILE_QUERY_KEY, roomId],
+                    queryFn: API_GET_MY_PROFILE,
+                });
+            } catch {
+                // 로그인 세션은 이미 발급됐으므로 /api/me 선조회가 실패해도 목적지 페이지의 훅·로더가 재조회하도록 이동한다.
+            }
 
             navigation(getLoginRedirectPath(roomId as string, result));
 
         }
         catch(err) {
             if(err instanceof HTTPError)  {
-                switch (err.data.code) {
+                switch (err.data?.code) {
                     case "INVALID_PIN":
                         setError("myPassword", {message : "비밀번호를 다시 입력해 주세요."});
-                    break;
-                
+                        SetErrorText("비밀번호가 일치하지 않습니다.");
+                        break;
+
                     default:
-                        setError("myPassword", {message :err.data.message});
+                        setError("myPassword", {message : err.data?.message ?? "로그인에 실패했습니다."});
+                        SetErrorText(err.data?.message ?? "로그인에 실패했습니다.");
                         break;
                 }
-                SetErrorText("비밀번호가 일치하지 않습니다.");
-                const timer = setTimeout(() => {
-                    SetErrorText("");
-                    clearTimeout(timer);
-                },2000)
+            } else {
+                SetErrorText("네트워크 오류가 발생했습니다. 다시 시도해 주세요.");
             }
+            const timer = setTimeout(() => {
+                SetErrorText("");
+                clearTimeout(timer);
+            },2000)
         }
     }
 

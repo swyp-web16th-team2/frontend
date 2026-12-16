@@ -19,6 +19,12 @@ export const useVotingCompleteSocketHook = () => {
 
     const { me } = useMyProfileHook();
 
+    const isHostRef = useRef(me?.profile.isHost);
+
+    useEffect(() => {
+        isHostRef.current = me?.profile.isHost;
+    }, [me?.profile.isHost]);
+
     const { RefetchCandidates } = useVotingCandidatesHook();
 
     function Connect() {
@@ -26,8 +32,7 @@ export const useVotingCompleteSocketHook = () => {
             "meeting:collecting:subscribe",
             roomId,
             (ack: { subscribed: boolean; spaceId?: string }) => {
-                if (ack?.subscribed) {
-                } else {
+                if (!ack?.subscribed) {
                     console.warn("meeting:collecting:subscribe 실패:", roomId);
                 }
             },
@@ -71,13 +76,13 @@ export const useVotingCompleteSocketHook = () => {
                     break;
 
                     case "voting_closed":
-                        if(me?.profile.isHost) {
+                        if(isHostRef.current) {
                             navigation(`/space/voting/${roomId}/result/${meetingId}/confirm`)
                         }
                     break;
 
                     case "place_confirmed":
-                        if(!me?.profile.isHost) {
+                        if(isHostRef.current === false) {
                             navigation(`/space/voting/${roomId}/result/${meetingId}/complete`)
                             // alert("모임'원' 모임 홈으로 이동시켜")
                         }
