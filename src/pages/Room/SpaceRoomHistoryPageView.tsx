@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 
-import { useIndexedDBHook } from "@/entities/space/hooks/useIndexedDBHook"
-import type { SpaceMeeting } from "@/entities/space/lib/spaceMeetingHistory"
+import { useSpaceHistoryHook } from "@/entities/space/hooks/useSpaceHistoryHook"
 import { SvgCalrendarDefault2 } from "@/shared/icon/svg.calendar"
 import { Button } from "@/shared/ui/Button"
 
-type HistoryResult = { roomId: string; meetings: SpaceMeeting[] | null }
+type SpaceMeeting = API_SUCCESS.API_GET_SPACE_HISTORY["items"][number]
 
 const dateFormatter = new Intl.DateTimeFormat("ko-KR", {
     timeZone: "Asia/Seoul",
@@ -31,7 +30,7 @@ function todayStart() {
 
 function groupMeetingsByMonth(meetings: SpaceMeeting[], today: number) {
     const sortedMeetings = meetings
-        .filter(({ status, endedAt }) => status === "ENDED" && (endedAt === null || Date.parse(endedAt) < today))
+        .filter(({ endedAt }) => endedAt === null || Date.parse(endedAt) < today)
         .map((meeting) => ({ meeting, timestamp: Date.parse(meeting.scheduledAt) }))
         .filter(({ timestamp }) => Number.isFinite(timestamp))
         .sort((a, b) => b.timestamp - a.timestamp)
@@ -55,8 +54,7 @@ function groupMeetingsByMonth(meetings: SpaceMeeting[], today: number) {
 
 const SpaceRoomHistoryPageView = () => {
     const { roomId, meetingId } = useParams()
-    const { GetSpaceMeetingHistory } = useIndexedDBHook()
-    const [result, setResult] = useState<HistoryResult>()
+    const { history, isLoading } = useSpaceHistoryHook()
     const [today, setToday] = useState(todayStart)
 
     useEffect(() => {
@@ -64,25 +62,9 @@ const SpaceRoomHistoryPageView = () => {
         return () => window.clearTimeout(timer)
     }, [today])
 
-    useEffect(() => {
-        if (!roomId) return
-
-        let cancelled = false
-        GetSpaceMeetingHistory(roomId).then(
-            (meetings) => {
-                if (!cancelled) setResult({ roomId, meetings })
-            },
-            () => {
-                if (!cancelled) setResult({ roomId, meetings: null })
-            },
-        )
-
-        return () => { cancelled = true }
-    }, [roomId, GetSpaceMeetingHistory])
-
-    const meetings = result?.roomId === roomId ? result?.meetings : undefined
-    const groups = groupMeetingsByMonth(meetings ?? [], today)
-    const pending = meetings?.some(({ endedAt }) => endedAt && Date.parse(endedAt) >= today)
+    const meetings = history?.items ?? []
+    const groups = groupMeetingsByMonth(meetings, today)
+    const pending = meetings.some(({ endedAt }) => endedAt && Date.parse(endedAt) >= today)
     const latestMeetingId = groups.values().next().value?.cards[0].meeting.meetingId
 
     return (
@@ -92,7 +74,7 @@ const SpaceRoomHistoryPageView = () => {
             <section className="min-h-0 flex-1 space-y-[20px] overflow-y-auto py-[20px]">
                 <h2 className="sr-only">약속 리스트</h2>
                 {
-                    groups.size === 0 &&
+                    !isLoading && groups.size === 0 &&
                     <article className="flex flex-col justify-center items-center h-full text-center">
                         <SvgCalrendarDefault2/>
                         <h2 className="my-[24px_8px] text-title-b">{pending ? "내일부터 약속을 확인할 수 있어요" : "아직 종료된 약속이 없어요"}</h2>
@@ -118,9 +100,9 @@ const SpaceRoomHistoryPageView = () => {
                                         meeting.meetingId === latestMeetingId ? "bg-bg-selected" : "bg-bg-canvas"
                                     }`}
                                 >
-                                    <h4 className="mt-[4px] break-words text-title-m">{meeting.meetingName}</h4>
+                                    <h4 className="mt-[4px] break-words text-title-m">{meeting.name}</h4>
                                     <p className="mt-[32px] break-words text-section text-text-secondary">
-                                        {time}{meeting.placeName && ` ${meeting.placeName}에서`}
+                                        {time}{meeting.confirmedPlace?.name && ` ${meeting.confirmedPlace.name}에서`}
                                     </p>
                                     <div className="flex items-center justify-between text-label">
                                         <time
@@ -129,7 +111,7 @@ const SpaceRoomHistoryPageView = () => {
                                         >
                                             {day}일
                                         </time>
-                                        <p className="text-text-secondary">{meeting.memberCount}명 참여</p>
+                                        <p className="text-text-secondary">{meeting.participantCount}명 참여</p>
                                     </div>
                                 </article>
                             ))}

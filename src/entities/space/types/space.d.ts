@@ -245,6 +245,46 @@ declare global {
             spaceName : string,
             meeting : ITEM.METTING
         }
+
+        interface API_GET_SPACE_HISTORY {
+            spaceId : string
+
+            items : {
+
+                /** 종료된 모임 회차 ID (UUID) */
+                meetingId : string
+
+                /** 종료된 모임 이름 */
+                name : string
+
+                /** 모임 약속 일시 (ISO 8601 UTC) */
+                scheduledAt : string
+
+                /** 모임 종료 시각 (ISO 8601 UTC, 미기록 시 null) */
+                endedAt : string | null
+
+                /** 모임장이 설정했던 목표 예상 인원 */
+                expectedMembers : number
+
+                /** 해당 모임에 입력 레코드를 제출한 참여자 수 (실제 오프라인 참석 인원과 다를 수 있음) */
+                participantCount : number
+
+                /** 최종 확정 장소 정보 */
+             confirmedPlace : {
+               /** 최종 확정된 모임 장소명 */ 
+                name : string
+
+                /** 최종 확정된 모임 장소 주소 */
+                address : string
+
+                /** 확정 장소 위도 */ 
+                latitude : number
+
+                /** 확정 장소 경도 */
+                longitude : number
+                }
+            }[]
+        }
     }
 
     namespace ITEM {
