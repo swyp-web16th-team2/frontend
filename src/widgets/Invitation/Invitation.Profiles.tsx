@@ -56,7 +56,7 @@ export const InvitationProfiles = () => {
             {
                 selectedProfile &&
                 <FormProvider {...method}>
-                    <form className="absolute top-0 left-0 w-full h-dvh bg-[#fff] overflow-hidden">    
+                    <form onSubmit={e => e.preventDefault()} className="absolute top-0 left-0 w-full h-dvh bg-[#fff] overflow-hidden">    
                         <section className="relative top-0 left-0 flex flex-col w-full h-full text-center bg-[#fff] ">
                             <div className="h-[48px] text-left"><Button onClick={() => SetSelectedProfile(null)}><SvgArrowLeft/></Button></div>
                             <h2 className="text-title-b">
