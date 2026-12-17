@@ -22,10 +22,15 @@ export const useStorageHook = (storageName : string) => {
         localStorage.setItem(storageName, data)
     }
 
+    function DeleteLocalStorage() {
+        localStorage.removeItem(storageName)
+    }
+
     return {
         GetSessionStorage,
         SetSessionStorage,
         GetLocalStorage,
-        SetLocalStorage
+        SetLocalStorage,
+        DeleteLocalStorage
     }
 }

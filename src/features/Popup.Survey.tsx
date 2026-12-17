@@ -1,15 +1,46 @@
+import { useLayoutEffect, useState } from "react"
+
 import { SvgMoitLogo } from "@/shared/icon/svg.moit.logo"
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer"
 import { Portal } from "@/shared/ui/Portal"
 
-import img from "@/assets/character-message.png"
 import { Button } from "@/shared/ui/Button"
 import { SvgClose } from "@/shared/icon/svg.close"
-import { useState } from "react"
+
+import img from "@/assets/character-message.png"
+import { useStorageHook } from "@/shared/hooks/useStorageHook"
+import { useParams } from "react-router-dom"
 
 export const PopupSurvey = () => {
 
+    const { roomId, meetingId } = useParams();
+
     const [ isSurver, SetIsSurvey ] = useState(true);
+
+    const { GetLocalStorage, SetLocalStorage, DeleteLocalStorage } = useStorageHook(`moit-today-not-open-${roomId}-${meetingId}`);
+
+    const period = new Date(new Date().setHours(24, 0, 0, 0)).toISOString();
+    // const period = new Date(Date.now() + 5000).toISOString();
+
+    function OnClickTodayNotOpenCallback() {
+        SetLocalStorage(period);
+        SetIsSurvey(false);
+    }
+
+    useLayoutEffect(() => {
+        const time = GetLocalStorage();
+
+        if(!time) return
+
+        if(time <= new Date().toISOString()) {
+            DeleteLocalStorage();
+        }
+        else {
+            SetIsSurvey(false);
+        }
+
+    },[roomId, meetingId])
+
 
     return (
         <>
@@ -27,8 +58,9 @@ export const PopupSurvey = () => {
                             <span className="text-title-b">솔직히 모잇 어떤가요?</span>
                         </h2>
                         <img className="inline-block w-[140px] h-[120px] my-[40px]" src={img} alt="의견 작성 이미지" />
-                        <p className="text-gray600 text-body">소중한 의견으로 모잇이 더 좋아져요!</p>
-                        <Button className="w-full h-[56px] mt-[12px] text-text-brand text-body bg-bg-surface rounded-[16px]">의견 작성하기</Button>
+                        {/* <p className="text-gray600 text-body">소중한 의견으로 모잇이 더 좋아져요!</p> */}
+                        <Button onClick={OnClickTodayNotOpenCallback} className="w-full rounded-none">오늘 하루 보지 않기</Button>
+                        <Button className="w-full h-[53px] mt-[8px] text-text-brand text-body bg-bg-surface rounded-[16px]">의견 작성하기</Button>
                     </section>
                 </BackgroundLayer>
             </Portal>
