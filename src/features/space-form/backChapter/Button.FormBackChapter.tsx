@@ -53,7 +53,7 @@ export const BtnBackChapterFormMytaste = () => {
     )
 }
 
-export const BtnBackChapterFormInvitationUser = () => {
+export const BtnBackChapterFormInvitationUser = ({ minIdx = 0 }: { minIdx?: number }) => {
 
     const navigation = useNavigate();
 
@@ -64,7 +64,7 @@ export const BtnBackChapterFormInvitationUser = () => {
 
     function OnClickBackCallback() {
 
-        if(currentIdx === 0) {
+        if(currentIdx <= minIdx) {
             window.history.length > 1 ? navigation(-1) : navigation("/");
         }
         else {

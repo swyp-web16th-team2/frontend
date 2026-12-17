@@ -8,7 +8,7 @@ export const ChapterMyStartingPoint = () => {
     const { spaceInquery } = useSpaceInqueryHook();
 
     return (
-        <section>
+        <section className="flex flex-col h-full">
             <h2 className="text-title-b">
                 <span className="block mb-[4px] text-text-secondary text-body">{spaceInquery?.spaceName??""}</span>
                 <span className="whitespace-pre-line">
@@ -18,7 +18,7 @@ export const ChapterMyStartingPoint = () => {
             </h2>
 
             <InputSearchMyPlace/>
-            <article className="relative mt-[32px]">
+            <article className="relative flex flex-col flex-1 min-h-0 mt-[32px]">
                 <h2 className="sr-only">검색한 지역 리스트</h2>
                 <ListStartingPointSearch/>
             </article>

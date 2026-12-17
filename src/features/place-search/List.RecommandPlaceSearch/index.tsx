@@ -28,7 +28,7 @@ export const ListRecommandPlaceSearch = () => {
 
     return (
         <>
-            <ol className="h-[250px] overflow-y-auto unscrollbar [&>li.on]:bg-gray50 [&>li.on>svg]:block [&>li]:cursor-pointer">
+            <ol className="flex-1 min-h-0 overflow-y-auto unscrollbar [&>li.on]:bg-gray50 [&>li.on>svg]:block [&>li]:cursor-pointer">
                 {
                     list.map(page => {
                         if(!page) return <></>

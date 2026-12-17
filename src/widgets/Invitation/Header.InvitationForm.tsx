@@ -15,9 +15,7 @@ export const HeaderInvitationForm = ({ btnBackHideIdx } : HEADER_INVITATION_PROF
 
     return (
         <header className="sticky top-0 flex justify-between items-center w-full h-[48px] bg-[#fff] z-1">
-            {
-                currentIdx !== btnBackHideIdx && <BtnBackChapterFormInvitationUser/>
-            }
+            <BtnBackChapterFormInvitationUser minIdx={btnBackHideIdx}/>
             <div className="absolute top-1/2 left-1/2 -translate-1/2">
                 <Pagination length={3} idx={currentIdx} />
             </div>

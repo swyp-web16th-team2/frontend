@@ -33,7 +33,7 @@ export const InputSearchMyPlace = () => {
 
     return (
         <div className="h-[102px] mt-[20px]">
-            <SearchBar onKeyDown={e => {
+            <SearchBar placeholder="지하철역, 장소 또는 지역을 입력해 주세요" onKeyDown={e => {
                 if(e.code === "Enter") e.preventDefault()
             }} onInput={OnInputCallback}/>
             <ul className="h-[42px] mt-[12px] text-text-secondary text-label [&>li]:relative [&>li]:pl-[19px] [&>li]:break-keep [&>li:before]:content-[''] [&>li:before]:absolute [&>li:before]:top-[8px] [&>li:before]:left-[9px] [&>li:before]:inline-block [&>li:before]:size-[3px] [&>li:before]:bg-text-secondary [&>li:before]:rounded-full">
