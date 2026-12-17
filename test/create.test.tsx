@@ -1,0 +1,95 @@
+import { test, expect, vi } from 'vitest'
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { renderForm, button } from './form'
+import { ImputMemberCount } from '@/features/space-form/Input.memberCount'
+import { BtnLoopSubmitSpaceInfo } from '@/features/space-form/Button.LoopSubmitSpaceInfo'
+
+import { FormCreateSpace } from '@/features/space-form/Form.CreateSpace'
+
+vi.mock('@/entities/nicknames/hooks/useRandomNicknameHook', () => ({ useRandomNicknameHook: () => ({ nickname: '' }) }))
+
+const api = vi.hoisted(() => ({
+  create: vi.fn().mockResolvedValue({ spaceId: 'room' }),
+  loop: vi.fn().mockResolvedValue({ spaceId: 'room' }),
+  upload: vi.fn<(data: FormData) => Promise<string>>().mockResolvedValue('/profile.png'),
+  navigation: vi.fn(), refetch: vi.fn(),
+}))
+vi.mock('@/entities/space/api/api.post.create.space', () => ({ API_POST_SPACE_CREATE: api.create }))
+vi.mock('@/entities/space/api/api.post.create.space.meeting', () => ({ API_POST_CREATE_SPACE_MEETING: api.loop }))
+vi.mock('@/entities/upload/api/api.profile.img', () => ({ API_POST_PROFILE_IMG: api.upload }))
+vi.mock('@/shared/hooks/useNavigateHook', () => ({ useNavigateHook: () => ({ navigation: api.navigation, pathname: '/space/create' }) }))
+vi.mock('@/entities/space/hooks/useSpaceInqueryHook', () => ({ useSpaceInqueryHook: () => ({ RefetchSpaceImnquery: api.refetch }) }))
+vi.mock('react-router-dom', () => ({ useParams: () => ({ roomId: 'room' }) }))
+
+// 닉네임 입력창을 눌러 레이어를 열고, PIN을 세 자리에서 네 자리로 채웠다가 지울 때 다음 버튼 상태를 확인한다.
+test('닉네임 레이어와 네 자리 PIN에 따라 다음 버튼이 활성화된다', async () => {
+  const user = userEvent.setup()
+  render(<FormCreateSpace />)
+  expect(button('다음').disabled).toBe(true)
+  await user.click(screen.getByPlaceholderText<HTMLInputElement>(/닉네임을 입력해주세요/))
+  expect(button('이걸로 할래요').disabled).toBe(true)
+  await user.type(screen.getByPlaceholderText(/나만의 닉네임/), '하늘')
+  await user.click(button('이걸로 할래요'))
+  expect(screen.getByPlaceholderText<HTMLInputElement>(/닉네임을 입력해주세요/).value).toBe('하늘')
+  const pin = screen.getByPlaceholderText(/숫자 4자리/)
+  await user.type(pin, '123')
+  expect(button('다음').disabled).toBe(true)
+  await user.type(pin, '4')
+  expect(button('다음').disabled).toBe(false)
+  await user.clear(pin)
+  expect(button('다음').disabled).toBe(true)
+})
+
+// 최대·최소 인원에 도달한 뒤에도 버튼을 더 눌러 실제 폼 값이 8명과 2명에서 멈추는지 확인한다.
+test('인원을 반복해 더하고 빼도 2~8명을 벗어나지 않는다', () => {
+  const form = renderForm(<ImputMemberCount />, { spaceExpectMembers: 2 })
+  const [minus, plus] = screen.getAllByRole('button')
+  for (let i = 0; i < 8; i++) fireEvent.click(plus)
+  expect(form.getValues('spaceExpectMembers')).toBe(8)
+  for (let i = 0; i < 8; i++) fireEvent.click(minus)
+  expect(form.getValues('spaceExpectMembers')).toBe(2)
+})
+
+const scheduledAt = '2030-05-10T09:30:00.000Z'
+const values = { myNickname: '하늘', myPassword: '1234', spaceName: '저녁', spaceExpectMembers: 3 }
+const confirm = () => fireEvent.click(within(document.getElementById('portal-root')!).getByText('모임 만들기'))
+
+// 이미지 미리보기부터 생성 완료까지 진행하며 업로드된 사진 URL과 달력에서 고른 시각이 생성 요청에 포함되는지 확인한다.
+test('프로필 이미지와 달력에서 선택한 일정을 전송하고 초대장으로 이동한다', async () => {
+  vi.setSystemTime(new Date('2030-05-01T00:00:00Z'))
+  vi.stubGlobal('URL', class extends URL { static createObjectURL() { return 'blob:preview' } })
+  render(<FormCreateSpace />)
+  fireEvent.click(screen.getByPlaceholderText<HTMLInputElement>(/닉네임을 입력해주세요/))
+  fireEvent.input(screen.getByPlaceholderText(/나만의 닉네임/), { target: { value: '하늘' } })
+  fireEvent.click(button('이걸로 할래요'))
+  fireEvent.input(screen.getByPlaceholderText(/숫자 4자리/), { target: { value: '1234' } })
+  const file = new File(['photo'], 'sky.png', { type: 'image/png' })
+  await userEvent.upload(document.querySelector<HTMLInputElement>('input[type=file]')!, file)
+  expect(screen.getByAltText<HTMLImageElement>('sky.png').src).toBe('blob:preview')
+  fireEvent.click(button('다음'))
+  fireEvent.input(screen.getByPlaceholderText(/약속 이름을/), { target: { value: '저녁' } })
+  fireEvent.click(screen.getByText('2명').nextElementSibling!)
+  expect(button('모임 만들기').disabled).toBe(true)
+  fireEvent.click(screen.getByPlaceholderText(/약속 일정을/))
+  fireEvent.click(await screen.findByText('10'))
+  fireEvent.click(await screen.findByText('18:30'))
+  fireEvent.click(button('모임 만들기'))
+  confirm()
+  await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/create/room/complete'))
+  expect(api.upload.mock.calls[0][0].get('file')).toBe(file)
+  expect(api.create).toHaveBeenCalledWith({
+    spaceName: '저녁', scheduledAt, expectedMembers: 3,
+    host: { nickname: '하늘', pin: '1234', photoUrl: '/profile.png' },
+  })
+})
+
+// 기존 모임 ID로 약속을 추가한 뒤 모임 정보를 다시 조회하고 재모임 초대장 경로로 이동하는지 확인한다.
+test('기존 모임에서 새 약속을 만들면 모임 정보를 갱신한다', async () => {
+  renderForm(<BtnLoopSubmitSpaceInfo />, { ...values, spacePromiseSchedule: scheduledAt })
+  fireEvent.click(button('모임 만들기'))
+  confirm()
+  await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/create/room/complete?isLoop=true'))
+  expect(api.loop).toHaveBeenCalledWith('room', { meetingName: '저녁', scheduledAt, expectedMembers: 3 })
+  expect(api.refetch).toHaveBeenCalledOnce()
+})

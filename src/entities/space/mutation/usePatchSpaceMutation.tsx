@@ -5,7 +5,7 @@ import { API_PATCH_SPACE } from "../api/api.patch.space";
 
 export const usePatchSpaceMeetingMutation = () => {
 
-    const { roomId } = useParams();
+    const { roomId, meetingId } = useParams();
 
     const { mutateAsync : EditSpaceMeeting, isPending } = useMutation({
         mutationKey : [import.meta.env.VITE_PROFILE_QUERY_KEY, roomId, "patch"],
@@ -33,7 +33,7 @@ export const usePatchSpaceMeetingMutation = () => {
                         }
                     }
                 }),
-                context.client.setQueryData<API_SUCCESS.API_GET_SPACE_HOME>([import.meta.env.VITE_SPACE_QUERY_KEY,"home",roomId], prev => {
+                context.client.setQueryData<API_SUCCESS.API_GET_SPACE_HOME>([import.meta.env.VITE_SPACE_QUERY_KEY, roomId, meetingId, "home"], prev => {
                     
                     if(!prev) return undefined;
 

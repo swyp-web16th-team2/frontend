@@ -1,7 +1,11 @@
 name: CI
 
 on:
+  push:
+    branches: [master]
+    paths-ignore: ['README.md']
   pull_request:
+    paths-ignore: ['README.md']
     branches: [master]
 
 permissions:
@@ -20,6 +24,16 @@ jobs:
           node-version: '24'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm test
       - name: Build
         run: pnpm build
 
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/cd.yml
+    secrets:
+      EC2_HOST: ${{ secrets.EC2_HOST }}
+      EC2_USER: ${{ secrets.EC2_USER }}
+      EC2_DEPLOY_PATH: ${{ secrets.EC2_DEPLOY_PATH }}
+      EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}

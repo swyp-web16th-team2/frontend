@@ -1,7 +1,7 @@
 module.exports = {
     apps : [
         {
-            name : "swyp-team02-moit",
+            name : "react-swyp-team02-moit",
             script: "pnpm", /** 앱 실행 스크립트 */
             args : "preview",
             autorestart : false, /** 프로세스 실패 시 자동으로 재시작 할지 여부 */

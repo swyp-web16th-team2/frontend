@@ -1,0 +1,262 @@
+import { beforeEach, expect, test, vi } from 'vitest'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { MemoryRouter, Route, Routes, useNavigate, useParams } from 'react-router-dom'
+import { button } from './form'
+import { usePopupLetterSharedHook } from '@/entities/space/hooks/usePopupLetterSharedHook'
+import { VotingWating } from '@/widgets/Voting/Voting.Wating'
+import { VotingCompleteWating } from '@/widgets/Voting/Voting.CompleteWating'
+import { useVotingProgressStore } from '@/features/place-voting/useVotingProgressStore'
+import { ButtonSubmitVoting } from '@/features/place-voting/Button.SubmitVoting'
+import { ButtonSubmitVotingConfirm } from '@/features/place-voting/Button.SubmitVotingConfirm'
+import SpaceVotingConfirmationPageView from '@/pages/Voting/SpaceVotingConfirmationPageView'
+import { LayerVotingComplete } from '@/widgets/Voting/Layer.VotingComplete'
+
+const socket = vi.hoisted(() => ({
+  on: vi.fn<(event: string, listener: (payload?: unknown) => void) => void>(), off: vi.fn(), disconnect: vi.fn(),
+  emit: vi.fn((_event: string, _room: string, ack: (status: { subscribed: boolean }) => void) => ack({ subscribed: true })),
+}))
+type Tally = Partial<Pick<ReturnType<typeof import('@/entities/voting/hooks/useVotingCandidatesHook').useVotingCandidatesHook>,
+  'submittedBallotCount' | 'canCloseVoting' | 'allMembersVoted'>>
+
+const api = vi.hoisted(() => ({
+  navigation: vi.fn(), refetch: vi.fn(), start: vi.fn(), ballot: vi.fn(), confirm: vi.fn(),
+  collection: { completedMembers: 0, expectedMembers: 4, meetingStatus: 'COLLECTING', meetingId: 'm', votingAutoStartAt: '' },
+  isHost: true, members: 4, tally: {} as Tally, close: vi.fn(),
+}))
+vi.mock('socket.io-client', () => ({ io: () => socket }))
+vi.mock('react-router-dom', async original => ({ ...await original(), useParams: vi.fn() }))
+vi.mock('@/shared/hooks/useNavigateHook', () => ({ useNavigateHook: () => api }))
+vi.mock('@/entities/space/hooks/useSpaceInqueryHook', () => ({
+  useSpaceInqueryHook: () => ({
+    spaceInquery: { spaceId: 'r', meeting: { id: 'm', name: '저녁', expectedMembers: api.members, currentMembers: api.members, scheduledAt: '2030-05-10T09:00:00Z' } },
+    RefetchSpaceImnquery: api.refetch,
+  }),
+}))
+vi.mock('@/entities/profile/hooks/useMyProfileHook', () => ({
+  useMyProfileHook: () => ({ me: { profile: { isHost: api.isHost } } }),
+}))
+vi.mock('@/entities/taste/hooks/useVotingTasteCollectionHook', () => ({
+  useVotingTasteCollectionHook: () => ({
+    tasteCollection: api.collection, mambers: [], RefetchTastesCollection: api.refetch,
+    canStartVoting: api.collection.completedMembers >= 2,
+  }),
+}))
+vi.mock('@/entities/voting/hooks/useVotingCandidatesHook', () => ({
+  useVotingCandidatesHook: () => ({ ...api.tally, candidates: [], RefetchCandidates: api.refetch, winningCandidates: [{ id: 'winner' }] }),
+}))
+vi.mock('@/entities/voting/api/api.post.voting.close', () => ({ API_POST_VOTING_CLOSE: api.close }))
+vi.mock('@/entities/voting/api/api.post.voting.start', () => ({ API_POST_VOTING_START: api.start }))
+vi.mock('@/entities/voting/api/api.put.voting.ballot', () => ({ API_PUT_VOTING_BALLOT: api.ballot }))
+vi.mock('@/entities/voting/api/api.post.voting.confirm', () => ({ API_POST_VOTING_CONFIRM: api.confirm }))
+vi.mock('@/entities/kakaoShared/api/api.get.isKakaoShared', () => ({ API_GET_IS_KAKAO_SHARED: async () => ({ sharedAt: null }) }))
+
+beforeEach(() => {
+  vi.mocked(useParams).mockReturnValue({ roomId: 'r', meetingId: 'm' })
+  api.isHost = true
+  api.tally = {}
+  api.members = 4
+  useVotingProgressStore.getState().UnInit()
+})
+
+// 서버 대신 앱이 등록한 소켓 핸들러에 이벤트를 전달한다.
+function receive(event: string, payload?: unknown) {
+  const handler = socket.on.mock.calls.find(([name]) => name === event)?.[1]
+  if (!handler) throw new Error('등록되지 않은 소켓 이벤트 ' + event)
+  act(() => handler(payload))
+}
+const update = (trigger: string) => receive('meeting:collecting:updated', { trigger, meetingId: 'm', spaceId: 'r' })
+
+function sharePopup() {
+  const successCallback = vi.fn()
+  const popupHideCallback = vi.fn()
+  function Popup() {
+    const { PopupElement } = usePopupLetterSharedHook({
+      isOpen: true, successCallback, popupHideCallback,
+      captureLetterPaper: async () => 'data:image/png;base64,AA==',
+    })
+    return <PopupElement />
+  }
+  render(<Popup />)
+  return { successCallback, popupHideCallback }
+}
+
+// 카카오 SDK에 초대장을 전달한 시점과 서버가 공유 성공을 알린 시점을 구분해 완료 처리를 확인한다.
+test('카카오톡 공유 요청 후 성공 소켓을 받아야 팝업을 닫는다', async () => {
+  const sendDefault = vi.fn()
+  vi.stubGlobal('Kakao', {
+    isInitialized: () => true,
+    Share: { sendDefault, uploadImage: async () => ({ infos: { original: { url: 'https://example.org/card.png', width: 300, height: 400 } } }) },
+  })
+  vi.stubGlobal('DataTransfer', class {
+    files: File[] = []
+    items = { add: (file: File) => { this.files.push(file) } }
+  })
+  const { successCallback, popupHideCallback } = sharePopup()
+  receive('connect')
+  expect(socket.emit).toHaveBeenCalledWith('kakao:share:subscribe', 'r', expect.any(Function))
+  await waitFor(() => expect(button('카카오톡').disabled).toBe(false))
+  fireEvent.click(button('카카오톡'))
+  expect(sendDefault).toHaveBeenCalledWith(expect.objectContaining({
+    objectType: 'feed', serverCallbackArgs: { shareRequestId: 'r' },
+    content: expect.objectContaining({ link: expect.objectContaining({ webUrl: location.origin + '/space/invitation/r' }) }),
+  }))
+  expect(successCallback).not.toHaveBeenCalled()
+  receive('kakao:share:success', { sharedAt: new Date().toISOString() })
+  expect(successCallback).toHaveBeenCalledOnce()
+  expect(popupHideCallback).toHaveBeenCalledOnce()
+})
+
+// 클립보드를 지원하는 환경에서 현재 모임 ID가 포함된 초대 링크를 복사하고 성공 콜백을 호출하는지 확인한다.
+test('클립보드에 초대 URL을 복사한다', async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined)
+  vi.stubGlobal('navigator', { clipboard: { writeText } })
+  const { successCallback } = sharePopup()
+  fireEvent.click(button('URL 복사'))
+  await waitFor(() => expect(successCallback).toHaveBeenCalledOnce())
+  expect(writeText).toHaveBeenCalledWith(location.origin + '/space/invitation/r')
+})
+
+// 가상 시계로 마감 시각을 넘긴다. 4명 중 1명만 입력하면 대기하고 2명 또는 3명이 입력하면 투표를 한 번만 시작해야 한다.
+test.each([1, 2, 3])('4명 중 %i명 입력 시 마감 전후 자동 시작 조건', async completedMembers => {
+  vi.useFakeTimers()
+  api.collection = {
+    meetingId: 'm', meetingStatus: 'COLLECTING', completedMembers, expectedMembers: 4,
+    votingAutoStartAt: new Date(Date.now() + 2000).toISOString(),
+  }
+  render(<VotingWating />)
+  await act(() => vi.advanceTimersByTimeAsync(1000))
+  expect(api.start).not.toHaveBeenCalled()
+  await act(() => vi.advanceTimersByTimeAsync(3000))
+  expect(api.start).toHaveBeenCalledTimes(completedMembers >= 2 ? 1 : 0)
+  if (completedMembers >= 2) {
+    expect(api.start).toHaveBeenCalledWith('r', 'm')
+    expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/entrance/m')
+  } else expect(api.navigation).not.toHaveBeenCalled()
+})
+
+// 멤버 화면은 입력 변경 시 취향을 다시 조회하고, 투표 시작 시 입구로 이동한 뒤 화면을 떠나면 소켓을 끊어야 한다.
+test('멤버는 취향 입력 갱신 후 투표 시작 신호로 입장한다', () => {
+  api.isHost = false
+  api.collection = { ...api.collection, completedMembers: 0, votingAutoStartAt: "" }
+  const { unmount } = render(<VotingWating />)
+  expect(socket.emit).toHaveBeenCalledWith('meeting:collecting:subscribe', 'r', expect.any(Function))
+  update('input_updated')
+  expect(api.refetch).toHaveBeenCalledOnce()
+  update('voting_started')
+  expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/entrance/m')
+  unmount()
+  expect(socket.disconnect).toHaveBeenCalledOnce()
+})
+
+// 각 행은 [후보 수, 최대 선택 수]다. 모든 후보를 눌러도 4개 이하는 1표, 5~8개는 2표, 9개 이상은 3표까지만 전송해야 한다.
+test.each([[2, 1], [4, 1], [5, 2], [8, 2], [9, 3]])('후보 %i개일 때 최대 %i표를 제출한다', async (count, limit) => {
+  const store = useVotingProgressStore.getState()
+  store.SetVotingTotal(count)
+  const ids = Array.from({ length: count }, (_, i) => 'place-' + i)
+  ids.forEach((id, i) => store.SelectedVoting(i, id))
+  render(<ButtonSubmitVoting />)
+  fireEvent.click(button('이렇게 투표할게요'))
+  fireEvent.click(button('투표하기'))
+  await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/progress/m/complete'))
+  expect(api.ballot).toHaveBeenCalledWith('r', 'm', ids.slice(0, limit))
+  expect(api.refetch).toHaveBeenCalledOnce()
+})
+
+// 제출 직후에는 모두 대기방으로 간다. 투표 종료 시 모임장만 확정 화면으로, 장소 확정 시 멤버만 안내 화면으로 이동해야 한다.
+test.each([true, false])('투표 완료 후 대기방과 역할별 소켓 이동 (모임장 %s)', isHost => {
+  api.isHost = isHost
+  render(<MemoryRouter><LayerVotingComplete /></MemoryRouter>)
+  expect(screen.getByRole('link', { name: '확인' }).getAttribute('href')).toBe('/space/voting/r/result/m/wating')
+  render(<VotingCompleteWating />)
+  if (!isHost) expect(screen.getByText('다른 멤버들의 투표를 기다리고 있어요!')).toBeTruthy()
+  expect(socket.emit).toHaveBeenCalledWith('meeting:collecting:subscribe', 'r', expect.any(Function))
+  update('ballot_updated')
+  expect(api.refetch).toHaveBeenCalledOnce()
+  expect(api.navigation).not.toHaveBeenCalled()
+  update('voting_closed')
+  if (isHost) expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/result/m/confirm')
+  else expect(api.navigation).not.toHaveBeenCalled()
+  update('place_confirmed')
+  if (!isHost) expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/result/m/complete')
+  expect(api.navigation).toHaveBeenCalledOnce()
+})
+
+// 모임장이 확인 팝업에서 장소를 확정하면 선택한 후보 ID를 전송하고 해당 약속의 홈으로 이동해야 한다.
+test('모임장이 장소를 확정하면 모임홈으로 이동한다', async () => {
+  render(<ButtonSubmitVotingConfirm />)
+  fireEvent.click(button('이 장소로 확정할게요!'))
+  fireEvent.click(button('장소 확정하기'))
+  await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/room/r/m'))
+  expect(api.confirm).toHaveBeenCalledWith('r', 'm', 'winner')
+})
+
+// 2~8명 각각에 대해 절반(소수점 버림)이 투표하면 한 명 더 필요하다고 안내하고, 서버가 종료를 허용하면 확정 화면으로 이동할 수 있어야 한다.
+test.each([2, 3, 4, 5, 6, 7, 8])('%i명 중 절반이 투표하면 조기 종료 안내를 표시하고 서버가 허용할 때 종료한다', async members => {
+  api.members = members
+  api.tally = { submittedBallotCount: Math.floor(members / 2), canCloseVoting: false }
+  const view = render(<VotingCompleteWating />)
+  expect(button('투표 종료하기').disabled).toBe(true)
+  expect(screen.getByText(/한 명 더 투표하면/)).toBeTruthy()
+  api.tally = { submittedBallotCount: members, canCloseVoting: true, allMembersVoted: true }
+  view.rerender(<VotingCompleteWating />)
+  expect(screen.getByText('투표를 종료해 주세요!')).toBeTruthy()
+  fireEvent.click(button('투표 종료하기'))
+  fireEvent.click(button('지금 종료하기'))
+  await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/result/m/confirm'))
+  expect(api.close).toHaveBeenCalledWith('r', 'm')
+})
+
+// 메모리 라우터에서 장소 확정 이벤트를 보내 SpaceVotingConfirmationPageView의 안내 문구와 모임홈 링크까지 확인한다.
+test('장소 확정 이벤트를 받은 멤버의 대기방이 확정 안내 화면으로 전환된다', async () => {
+  api.isHost = false
+  function WaitingRoom() {
+    api.navigation.mockImplementationOnce(useNavigate())
+    return <VotingCompleteWating />
+  }
+  render(
+    <MemoryRouter initialEntries={['/space/voting/r/result/m/wating']}>
+      <Routes>
+        <Route path="/space/voting/:roomId/result/:meetingId/wating" element={<WaitingRoom />} />
+        <Route path="/space/voting/:roomId/result/:meetingId/complete" element={<SpaceVotingConfirmationPageView />} />
+      </Routes>
+    </MemoryRouter>,
+  )
+  update('place_confirmed')
+  expect(await screen.findByText('약속 장소가 정해졌어요!')).toBeTruthy()
+  expect(screen.getByRole('link', { name: '약속 장소 확인하기' }).getAttribute('href')).toBe('/space/room/r/m')
+  expect(socket.disconnect).toHaveBeenCalledOnce()
+})
+
+test.each([
+  { members: 2, completed: 2, isHost: true },
+  { members: 4, completed: 4, isHost: true },
+  { members: 8, completed: 8, isHost: true },
+  { members: 4, completed: 2, isHost: false },
+])('마감 시 직접 시작하지 않고 소켓으로 입장한다 ($members명 중 $completed명 입력, 모임장 $isHost)', async ({ members, completed, isHost }) => {
+  vi.useFakeTimers()
+  api.isHost = isHost
+  api.members = members
+  api.collection = {
+    meetingId: 'm', meetingStatus: 'COLLECTING', completedMembers: completed, expectedMembers: members,
+    votingAutoStartAt: new Date(Date.now() + 2000).toISOString(),
+  }
+  render(<VotingWating />)
+  await act(() => vi.advanceTimersByTimeAsync(3000))
+  expect(api.start).not.toHaveBeenCalled()
+  expect(api.navigation).not.toHaveBeenCalled()
+  update('voting_started')
+  expect(api.navigation).toHaveBeenCalledExactlyOnceWith('/space/voting/r/entrance/m')
+})
+
+test.each([3, 4, 5, 6, 7, 8])('%i명 중 과반수가 투표하고 서버가 허용하면 전원 투표 전에 종료할 수 있다', async members => {
+  api.members = members
+  api.tally = { submittedBallotCount: Math.floor(members / 2) + 1, canCloseVoting: true, allMembersVoted: false }
+  render(<VotingCompleteWating />)
+  expect(screen.getByText('다른 멤버를 더 기다려도 돼요')).toBeTruthy()
+  expect(button('투표 종료하기').disabled).toBe(false)
+  fireEvent.click(button('투표 종료하기'))
+  expect(api.close).not.toHaveBeenCalled()
+  fireEvent.click(button('지금 종료하기'))
+  await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/result/m/confirm'))
+  expect(api.close).toHaveBeenCalledExactlyOnceWith('r', 'm')
+})

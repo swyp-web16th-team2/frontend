@@ -22,8 +22,10 @@ export const VotingWating = () => {
 
     const { Connect, Disconnect } = useVotingTasteCollectionSocketHook();
 
-    // 10초 테스트가 끝나면 false로 변경
-    const [isTimerTestMode] = useState(true);
+    /** 테스트를 위한 블래그 (true 일시 10초후 타이머 종료) */
+    const [isTimerTestMode] = useState(false);
+
+
     const [testExpiredAt] = useState(() => new Date(Date.now() + 10_000).toISOString());
     const createdAt = Date.parse(spaceInquery?.meeting.createdAt ?? "");
     const votingAutoStartAt = tasteCollection?.votingAutoStartAt ?? (Number.isFinite(createdAt)

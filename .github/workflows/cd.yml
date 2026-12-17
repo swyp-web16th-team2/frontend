@@ -1,0 +1,54 @@
+name: CD
+
+on:
+  workflow_call:
+    secrets:
+      EC2_HOST:
+        required: true
+      EC2_USER:
+        required: true
+      EC2_DEPLOY_PATH:
+        required: true
+      EC2_SSH_KEY:
+        required: true
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ec2-production
+      cancel-in-progress: false
+    steps:
+      - name: Deploy tested commit to EC2
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_DEPLOY_PATH: ${{ secrets.EC2_DEPLOY_PATH }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          : "${EC2_HOST:?}" "${EC2_USER:?}" "${EC2_DEPLOY_PATH:?}" "${EC2_SSH_KEY:?}"
+          [[ "$EC2_DEPLOY_PATH" == /* && "$EC2_DEPLOY_PATH" != / ]]
+
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$EC2_SSH_KEY" | tr -d '\r' > "$key"
+          unset EC2_SSH_KEY
+
+          printf -v remote_path '%q' "$EC2_DEPLOY_PATH"
+          ssh -i "$key" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+            -o ConnectTimeout=15 "$EC2_USER@$EC2_HOST" \
+            "bash -ls -- $remote_path $GITHUB_SHA" <<'REMOTE'
+          set -euo pipefail
+          cd -- "$1"
+          [[ "$(sudo -n git branch --show-current)" == master ]]
+          # Pull only the commit that passed CI, even if master has advanced.
+          sudo -n git pull --ff-only origin "$2"
+          [[ "$(sudo -n git rev-parse HEAD)" == "$2" ]]
+          sudo -n pnpm install --frozen-lockfile
+          sudo -n pnpm build
+          pnpm reload --env production --update-env
+          REMOTE
