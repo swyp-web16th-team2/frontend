@@ -41,14 +41,13 @@ export const PopupSurvey = () => {
 
     },[roomId, meetingId])
 
-
     return (
         <>
         {
             isSurver && 
             <Portal>
                 <BackgroundLayer>
-                    <section className="relative w-[300px] py-[40px_20px] px-[20px] text-center bg-[linear-gradient(150deg,#DCE8FE_0%,#EEF6FF_100%)] rounded-[20px]">
+                    <section className="relative w-[300px] py-[40px_20px] px-[20px] text-center bg-[linear-gradient(150deg,#DCEBFF_0%,#F1F6FF_100%)] rounded-[20px]">
                         <button onClick={() => SetIsSurvey(false)} className="absolute top-[14px] right-[14px] flex justify-center items-center size-[40px]">
                             <SvgClose className="fill-text-secondary"/>
                         </button>

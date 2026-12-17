@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-import { useTimerHook } from "@/shared/hooks/useTimerHook";
 import { TasteInputTimer } from "@/entities/space/ui/TasteInputTimer";
 
 import { PromiseDate } from "@/entities/space/ui/PromiseDate";
@@ -14,7 +13,7 @@ import { useVotingTasteCollectionHook } from "@/entities/taste/hooks/useVotingTa
 
 export const VotingWating = () => {
 
-    const { mambers, tasteCollection } = useVotingTasteCollectionHook();
+    const { mambers, tasteCollection, canStartVoting } = useVotingTasteCollectionHook();
 
     const { spaceInquery } = useSpaceInqueryHook();
 
@@ -32,7 +31,8 @@ export const VotingWating = () => {
         ? new Date(createdAt + 48 * 60 * 60 * 1000).toISOString()
         : "");
     const expiredAt = isTimerTestMode ? testExpiredAt : votingAutoStartAt;
-    const { hours, minutes, expired } = useTimerHook(expiredAt, "hh-mm");
+    const [expiredDeadline, setExpiredDeadline] = useState<string | null>(null);
+    const expired = expiredDeadline === expiredAt;
     const autoStart = expired && tasteCollection?.meetingStatus === "COLLECTING"
         && tasteCollection.meetingId === spaceInquery?.meeting.id
         && tasteCollection.completedMembers >= 2
@@ -51,7 +51,7 @@ export const VotingWating = () => {
                 <div className="h-[48px] mt-[20px]">
                     {
                         expiredAt &&
-                        <TasteInputTimer hours={hours} minutes={minutes} />
+                        <TasteInputTimer deadline={expiredAt} onExpire={setExpiredDeadline} />
                     }
                 </div>
                 <section>
@@ -84,7 +84,7 @@ export const VotingWating = () => {
                             
                             : <p className="text-text-secondary text-center text-body">
                                 
-                                {spaceInquery?.meeting.expectedMembers! > 2 ? "다른 멤버들의 취향 입력을 기다리고 있어요!" : "지금부터 리더가 투표를 시작할 수 있어요!"}
+                                {canStartVoting ? "지금부터 리더가 투표를 시작할 수 있어요!" : "다른 멤버들의 취향 입력을 기다리고 있어요!"}
                             </p>
                         }
                     </>

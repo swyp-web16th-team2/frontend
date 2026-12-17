@@ -7,7 +7,7 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { ButtonReportError } from "@/features/Report-Error/Button.Report.Error";
 
 interface HEADER_INVITATION_PROFILE_FORM {
-    btnBackHideIdx : number
+    btnBackHideIdx? : number
 }
 
 export const HeaderInvitationForm = ({ btnBackHideIdx } : HEADER_INVITATION_PROFILE_FORM) => {
