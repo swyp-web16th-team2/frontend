@@ -7,8 +7,6 @@ export const LayerVotingComplete = () => {
 
     const { spaceInquery } = useSpaceInqueryHook();
 
-    console.log(spaceInquery?.meeting.id)
-
     return (
         <>
             <section className="flex flex-col justify-center items-center w-full h-[calc(100dvh-80px)] text-center">

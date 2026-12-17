@@ -1,4 +1,4 @@
-import { SvgOpinion } from "@/shared/icon/svg.opinion"
+import { ButtonReportError } from "@/features/Report-Error/Button.Report.Error"
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
@@ -12,11 +12,9 @@ const CreateSpaceCompletePageView = () => {
             <BackgroundWrapper className="bg-bg-canvas">
                 <Inner>
                     <main className="relative">
-                        <header className="absolute top-0 left-0 flex justify-end items-center w-full h-[48px] z-6">
-                            <button>
-                                <SvgOpinion/>
-                            </button>
-                        </header>
+                        <div className="absolute top-0 left-0 flex justify-end items-center w-full h-[48px] z-6">
+                            <ButtonReportError/>
+                        </div>
                         <LetterCreateSpaceComplete />
                         <div id="portal-snackbar"/>
                     </main>

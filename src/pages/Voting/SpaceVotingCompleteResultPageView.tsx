@@ -1,3 +1,4 @@
+import { ButtonReportError } from "@/features/Report-Error/Button.Report.Error"
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
@@ -10,7 +11,9 @@ const SpaceVotingCompleteResultPageView = () => {
             <BackgroundWrapper className="brand50-bg">
                 <Inner>
                     <main>
-                        <div className="w-full h-[52px]"></div>
+                        <div className="flex justify-end items-center w-full h-[52px]">
+                            <ButtonReportError/>
+                        </div>
                         <VotingCompleteResult/>
                     </main>
                 </Inner>

@@ -1,6 +1,7 @@
 import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginationStore"
 import { BtnBackChapterFormCreateSpace } from "@/features/space-form/backChapter/Button.FormBackChapter";
 import { Pagination } from "@/shared/ui/Pagination";
+import { ButtonReportError } from "@/features/Report-Error/Button.Report.Error";
 
 interface HEADER_CREATE_FORM {
     paginationLength? : number
@@ -16,6 +17,8 @@ export const HeaderCreateSpaceForm = ({ paginationLength = 4 } : HEADER_CREATE_F
             <div className="absolute top-1/2 left-1/2 -translate-1/2">
                 <Pagination length={paginationLength} idx={currentIdx} />
             </div>
+
+            <ButtonReportError/>
         </header>
     )
 }

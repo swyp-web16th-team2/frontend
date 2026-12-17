@@ -4,6 +4,7 @@ import { BtnBackChapterFormInvitationUser } from "@/features/space-form/backChap
 import { BtnSpaceFormHeaderShare } from "@/features/invitation/Button.SpaceFormHeaderShare";
 
 import { Pagination } from "@/shared/ui/Pagination";
+import { ButtonReportError } from "@/features/Report-Error/Button.Report.Error";
 
 interface HEADER_INVITATION_PROFILE_FORM {
     btnBackHideIdx : number
@@ -21,7 +22,10 @@ export const HeaderInvitationForm = ({ btnBackHideIdx } : HEADER_INVITATION_PROF
             <div className="absolute top-1/2 left-1/2 -translate-1/2">
                 <Pagination length={3} idx={currentIdx} />
             </div>
-            <BtnSpaceFormHeaderShare className="absolute top-1/2 right-0 -translate-y-1/2"/>
+            <div className="absolute top-1/2 right-0 -translate-y-1/2 flex items-center gap-[12px]">
+                <ButtonReportError/>
+                <BtnSpaceFormHeaderShare/>
+            </div>
         </header>
     )
 }

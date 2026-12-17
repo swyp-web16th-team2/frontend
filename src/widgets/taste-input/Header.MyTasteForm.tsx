@@ -5,6 +5,7 @@ import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginati
 import { BtnSpaceFormHeaderShare } from "@/features/invitation/Button.SpaceFormHeaderShare";
 import { Pagination } from "@/shared/ui/Pagination";
 import { BtnBackChapterFormMytaste } from "@/features/space-form/backChapter/Button.FormBackChapter";
+import { ButtonReportError } from "@/features/Report-Error/Button.Report.Error";
 
 export const HeaderMyTasteForm = () => {
 
@@ -23,7 +24,10 @@ export const HeaderMyTasteForm = () => {
                 <Pagination length={params.get("isLoop") ? 3 : 4} idx={currentIdx} />
             </div>
             
-            <BtnSpaceFormHeaderShare/>
+            <div className="flex items-center gap-[12px]">
+                <ButtonReportError/>
+                <BtnSpaceFormHeaderShare/>
+            </div>
         </header>
     )
 }

@@ -1,3 +1,4 @@
+import { ButtonReportError } from "@/features/Report-Error/Button.Report.Error";
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
@@ -11,6 +12,7 @@ const SelectedProfilePageView = () => {
             <BackgroundWrapper className="bg-bg-canvas">
                 <Inner className="bg-[#fff]">
                     <main className="relative h-dvh">
+                        <ButtonReportError className="absolute top-[12px] right-0"/>
                         <InvitationProfiles/>
                         <div id="portal-snackbar"/>
                     </main>
