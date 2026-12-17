@@ -6,6 +6,9 @@ import { Inner } from "@/shared/ui/Inner"
 import { FooterSpaceRoom } from "@/widgets/Room/Footer.SpaceRoom"
 import { useIndexedDBHook } from "@/entities/space/hooks/useIndexedDBHook"
 
+import { PopupSurvey } from "@/features/Popup.Survey"
+
+
 export const SpaceRoomWrapper = () => {
 
     const {} = useIndexedDBHook();
@@ -17,6 +20,7 @@ export const SpaceRoomWrapper = () => {
                     <div className="h-[calc(100%-102px)]">
                         <Outlet/>    
                     </div>
+                    <PopupSurvey/>
                     <FooterSpaceRoom/>
                 </>
             </Inner>
