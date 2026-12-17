@@ -147,10 +147,13 @@ export const MeetingPlaceMapInfo = () => {
                                 <li>
                                     <SvgLocation2/> { isRoadInfoDetail.startNodeName } {">"} { isRoadInfoDetail.endNodeName } 
                                 </li>
-                                <li>
-                                    <SvgInfo className="size-[20px] fill-gray500"/>
-                                    <span className="w-[calc(100%-28px)] break-keep">{isRoadInfoDetail.control}</span>
-                                </li>
+                                {
+                                    isRoadInfoDetail.control && 
+                                    <li>
+                                        <SvgInfo className="size-[20px] fill-gray500"/>
+                                        <span className="w-[calc(100%-28px)] break-keep">{isRoadInfoDetail.control}</span>
+                                    </li>
+                                }
                             </ul>
                         </article>
                         </>
