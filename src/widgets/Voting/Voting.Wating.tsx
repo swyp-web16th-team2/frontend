@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
+import { useTimerHook } from "@/shared/hooks/useTimerHook";
 import { TasteInputTimer } from "@/entities/space/ui/TasteInputTimer";
 
 import { PromiseDate } from "@/entities/space/ui/PromiseDate";
@@ -13,7 +14,7 @@ import { useVotingTasteCollectionHook } from "@/entities/taste/hooks/useVotingTa
 
 export const VotingWating = () => {
 
-    const { mambers } = useVotingTasteCollectionHook();
+    const { mambers, tasteCollection } = useVotingTasteCollectionHook();
 
     const { spaceInquery } = useSpaceInqueryHook();
 
@@ -21,10 +22,19 @@ export const VotingWating = () => {
 
     const { Connect, Disconnect } = useVotingTasteCollectionSocketHook();
 
+    // 10초 테스트가 끝나면 false로 변경
+    const [isTimerTestMode] = useState(true);
+    const [testExpiredAt] = useState(() => new Date(Date.now() + 10_000).toISOString());
     const createdAt = Date.parse(spaceInquery?.meeting.createdAt ?? "");
-    const expiredAt = Number.isFinite(createdAt)
+    const votingAutoStartAt = tasteCollection?.votingAutoStartAt ?? (Number.isFinite(createdAt)
         ? new Date(createdAt + 48 * 60 * 60 * 1000).toISOString()
-        : null;
+        : "");
+    const expiredAt = isTimerTestMode ? testExpiredAt : votingAutoStartAt;
+    const { hours, minutes, expired } = useTimerHook(expiredAt, "hh-mm");
+    const autoStart = expired && tasteCollection?.meetingStatus === "COLLECTING"
+        && tasteCollection.meetingId === spaceInquery?.meeting.id
+        && tasteCollection.completedMembers >= 2
+        && tasteCollection.completedMembers < tasteCollection.expectedMembers;
 
     useEffect(() => {
         Connect();
@@ -37,7 +47,10 @@ export const VotingWating = () => {
         <>
             <div className="flex flex-col min-h-[calc(100dvh-48px)]">
                 <div className="h-[48px] mt-[20px]">
-                    {expiredAt && <TasteInputTimer date={expiredAt} />}
+                    {
+                        expiredAt &&
+                        <TasteInputTimer hours={hours} minutes={minutes} />
+                    }
                 </div>
                 <section>
                     <h2 className="my-[20px_12px] text-title-b">
@@ -64,7 +77,7 @@ export const VotingWating = () => {
                         {
                             me?.profile.isHost ?
                             <>
-                                <BtnStartVoting/>
+                                <BtnStartVoting key={spaceInquery?.meeting.id} autoStart={autoStart}/>
                             </>
                             
                             : <p className="text-text-secondary text-center text-body">

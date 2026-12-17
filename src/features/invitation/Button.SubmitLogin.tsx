@@ -11,6 +11,7 @@ import { useState } from "react"
 import { SnackBar } from "@/shared/ui/SnackBar"
 import { SvgInfoEmpty } from "@/shared/icon/svg.info"
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner"
+import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormValidataHook"
 
 interface BUTTON_SUBMIT_LOGIN {
     profileId : string
@@ -23,6 +24,8 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
     const [ errorText, SetErrorText ] = useState("");
 
     const { handleSubmit, setError, control } = useFormContext<{myPassword : string}>();
+
+    const { isPassword } = useSpaceFormValidataHook();
 
     const { isSubmitting } = useFormState({control})
 
@@ -117,7 +120,7 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
         {
             errorText && <SnackBar icon={<SvgInfoEmpty/>} className="absolute top-[-60px]" contents={errorText} /> 
         }
-            <Button onClick={handleSubmit(OnClickLoginCallback)} type="button" className="relative w-full text-text-on-brand bg-brand600">
+            <Button onClick={handleSubmit(OnClickLoginCallback)} disabled={!isPassword} type="button" className="relative w-full text-text-on-brand bg-brand600">
                 {isSubmitting ? <LoadingSpinner className="size-[20px]"/> : "다음"}
                 
             </Button>

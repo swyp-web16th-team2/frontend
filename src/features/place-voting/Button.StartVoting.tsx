@@ -1,5 +1,5 @@
 import { HTTPError } from "ky";
-import { useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 import { Button } from "@/shared/ui/Button";
@@ -11,7 +11,9 @@ import { API_POST_VOTING_START } from "@/entities/voting/api/api.post.voting.sta
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 import { useVotingTasteCollectionHook } from "@/entities/taste/hooks/useVotingTasteCollectionHook";
 
-export const BtnStartVoting = () => {
+export const BtnStartVoting = ({ autoStart }: { autoStart: boolean }) => {
+    const starting = useRef(false);
+    const attemptedAutoStart = useRef(false);
 
     const [ isSubmit, SetIsSubmit ] = useState(false);
 
@@ -24,11 +26,13 @@ export const BtnStartVoting = () => {
     const { navigation } = useNavigateHook();
 
     async function OnClickSubmitCallback() {
+        if (starting.current || !spaceInquery) return;
+        starting.current = true;
         SetIsSubmit(false);
         SetIsLoading(true);
 
-        const spaceId = spaceInquery?.spaceId as string;
-        const meetingId = spaceInquery?.meeting.id as string;
+        const spaceId = spaceInquery.spaceId;
+        const meetingId = spaceInquery.meeting.id;
 
         try {
             await API_POST_VOTING_START(spaceId, meetingId)
@@ -38,6 +42,7 @@ export const BtnStartVoting = () => {
             navigation(`/space/voting/${spaceId}/entrance/${meetingId}`)
         }
         catch(err) {
+            starting.current = false;
             SetIsLoading(false);
             if(err instanceof HTTPError) {
                 alert(`${err.data.code}\n\n${err.data.message}`);
@@ -45,6 +50,14 @@ export const BtnStartVoting = () => {
         }
     }
     
+    const startOnExpiry = useEffectEvent(OnClickSubmitCallback);
+
+    useEffect(() => {
+        if (!autoStart || attemptedAutoStart.current) return;
+        attemptedAutoStart.current = true;
+        void startOnExpiry();
+    }, [autoStart]);
+
     return (
         <>
 

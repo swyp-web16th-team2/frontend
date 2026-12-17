@@ -21,9 +21,28 @@ function SpaceInfoHeading({ roomInfo }: { roomInfo: ITEM.HOME }) {
         localStorage.setItem(visitKey, "true");
     }, [visitKey]);
 
+    if (roomInfo.isHost && roomInfo.canEnd) {
+        return (
+            <h2 className="text-title-b">
+                즐거운 시간을 보내셨나요?<br/>
+                잊지 말고 약속을 종료해 주세요!
+            </h2>
+        );
+    }
+
     const scheduledAt = Date.parse(roomInfo.scheduledAt);
     const meetingDate = Number.isFinite(scheduledAt) ? meetingDateFormatter.format(scheduledAt) : "";
     const today = meetingDateFormatter.format(new Date());
+
+    if (!roomInfo.isHost && !isFirstVisit && meetingDate && meetingDate < today) {
+        return (
+            <h2 className="text-title-b">
+                {roomInfo.meetingName} 멤버들과<br/>
+                즐거운 시간 보내셨나요?
+            </h2>
+        );
+    }
+
     const isMeetingDay = !isFirstVisit && meetingDate === today;
     const showCountdown = !isFirstVisit && meetingDate > today && roomInfo.dDay > 0;
 

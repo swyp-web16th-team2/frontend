@@ -52,6 +52,10 @@ export const useSpaceFormValidataHook = () => {
         return SpaceTasteCollectionShema.shape.selectedRecommandPlace.safeParse(selectedRecommandPlace).data;
     },[selectedRecommandPlace])
 
+    const isPassword = useMemo(() => {
+        return SpaceMyProfileShema.shape.myPassword.safeParse(myPassword).success
+    },[myPassword])
 
-    return { isNextMyProfile, isNextSpaceInfo, isStartingPoint, tasteCollectionLength, isRecommendPlace, isSelectedRecommandPlace }
+
+    return { isNextMyProfile, isNextSpaceInfo, isStartingPoint, tasteCollectionLength, isRecommendPlace, isSelectedRecommandPlace, isPassword }
 }
