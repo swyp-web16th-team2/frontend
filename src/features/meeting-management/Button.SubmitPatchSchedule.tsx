@@ -5,7 +5,7 @@ import { useFormContext, useFormState, useWatch } from "react-hook-form";
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 import { usePatchSpaceMeetingMutation } from "@/entities/space/mutation/usePatchSpaceMutation";
 
-export const ButtonSubmitPatchSchedule = ({ hideCallback } : { hideCallback : () => void }) => {
+export const ButtonSubmitPatchSchedule = ({ hideCallback, analyticsLabel } : { analyticsLabel: string, hideCallback : () => void }) => {
 
     const { control, handleSubmit, reset } = useFormContext<FORM.SPACE_PATCH_ITEM>();
 
@@ -43,7 +43,7 @@ export const ButtonSubmitPatchSchedule = ({ hideCallback } : { hideCallback : ()
 
     return (
         <>
-            <Button disabled={isSubmitting || !isDirty || !currentSchedule?.trim()} className="w-full text-text-on-brand bg-brand600" type="submit" onClick={handleSubmit(OnClickSubmitCallback)}>
+            <Button data-ga-button={analyticsLabel} disabled={isSubmitting || !isDirty || !currentSchedule?.trim()} className="w-full text-text-on-brand bg-brand600" type="submit" onClick={handleSubmit(OnClickSubmitCallback)}>
                 {
                     isPending ? <LoadingSpinner className="size-[20px]"/> : "이걸로 할래요"
                 }

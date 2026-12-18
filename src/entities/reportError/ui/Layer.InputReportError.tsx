@@ -96,11 +96,11 @@ export const LayerInputReportError = ({hideCallback} : { hideCallback : () => vo
                         <form>
                             <div className="relative w-full py-[17px] pl-[17px] pr-[58px] border border-border-default rounded-[8px]">
                                 <textarea {...register("reportError")} className="w-full h-[72px] text-body resize-none custom-scroll outline-none focus:border-border-focus placeholder:text-text-secondary" placeholder={`어떤 문제가 생겼는지 알려주세요.\n예) 투표하기를 눌렀는데, 다음 화면으로 넘어가지 않아요.`} />
-                                <button type="button" className="absolute top-[24px] right-[17px]">
+                                <button data-ga-button="오류 제보 닫기" type="button" className="absolute top-[24px] right-[17px]">
                                     <SvgCircleClose className="fill-text-secondary"/>
                                 </button>
                             </div>
-                            <Button onClick={handleSubmit(OnClickSubmitCallback)} type="button" disabled={!isValid} className="w-full mt-[20px] text-text-on-brand bg-brand600">
+                            <Button data-ga-button="제보 내용 보내기" onClick={handleSubmit(OnClickSubmitCallback)} type="button" disabled={!isValid} className="w-full mt-[20px] text-text-on-brand bg-brand600">
                                 {isSubmitting ? <LoadingSpinner className="size-[20px]"/> : "제보 내용 보내기"}
                             </Button>
                         </form>
@@ -120,7 +120,7 @@ export const LayerInputReportError = ({hideCallback} : { hideCallback : () => vo
                                         </p>
                                     </section>
                                     <div className="h-[80px] pt-[12px]">
-                                        <Button type="button" onClick={OnClickContinueCallback} className="w-full text-text-on-brand text-label bg-brand600">계속해서 모잇 이용하기</Button>
+                                        <Button data-ga-button="계속해서 모잇 이용하기" type="button" onClick={OnClickContinueCallback} className="w-full text-text-on-brand text-label bg-brand600">계속해서 모잇 이용하기</Button>
                                     </div>                            
                                 </>
                             </Inner>

@@ -12,7 +12,7 @@ export const BtnClearRecommendReplace = () => {
     }
 
     return (
-        <button onClick={OnClickClearRecommendReplaceCallback} type="button" className="fill-text-secondary">
+        <button data-ga-button="추천 장소 초기화" onClick={OnClickClearRecommendReplaceCallback} type="button" className="fill-text-secondary">
             <SvgCircleClose/>
         </button>
     )

@@ -26,9 +26,9 @@ export const ImputMemberCount = () => {
         <>
             <Label required>예상 인원</Label>
             <div className="flex justify-between items-center h-[48px] p-[4px_9px] border border-border-default rounded-[8px] [&>button]:inline-flex [&>button]:justify-center [&>button]:items-center [&>button]:size-[40px] [&_svg]:fill-text-secondary">
-                <button onClick={MinusExpectMember} type="button"><SvgMinus/></button>
+                <button data-ga-button="인원 줄이기" onClick={MinusExpectMember} type="button"><SvgMinus/></button>
                 <p className="text-text-primary">{currentMembers}명</p>
-                <button onClick={AddExpectMember} type="button"><SvgAdd/></button>
+                <button data-ga-button="인원 늘리기" onClick={AddExpectMember} type="button"><SvgAdd/></button>
             </div>
             <p className="mt-[12px] text-text-secondary text-label">나를 포함해 최대 8명까지 참여할 수 있어요</p>
             <input  {...register("spaceExpectMembers", {valueAsNumber : true})} type="number" hidden />

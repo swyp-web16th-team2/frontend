@@ -18,7 +18,7 @@ export const StartingPointSearchItem = ({ item } : STARTING_POINT_SEARCH_ITEM) =
 
     return (
         <li>
-            <button 
+            <button data-ga-button="출발지 검색 결과 선택"
             type="button"
             onClick={OnClickRegisterCallback}
             className={`flex justify-between items-center w-full h-[73px] px-[16px] rounded-[8px] ${isStartingPoint?.externalPlaceId === item.externalPlaceId && "bg-gray50"}`}>

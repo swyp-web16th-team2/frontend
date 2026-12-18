@@ -67,7 +67,7 @@ export const ButtonSubmitVoting = () => {
                 <SvgInfo/> 1개 더 투표할 수 있어요!
             </div>
         }
-            <Button onClick={() => SetIsSubmit(true)} className="w-full text-text-on-brand bg-brand600">이렇게 투표할게요</Button>
+            <Button data-ga-button="투표 제출하기" onClick={() => SetIsSubmit(true)} className="w-full text-text-on-brand bg-brand600">이렇게 투표할게요</Button>
             {
                 isSubmit && 
                 <BackgroundLayer>

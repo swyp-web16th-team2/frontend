@@ -25,7 +25,7 @@ export const VotingEntrance = () => {
                     </article>
                 </section>
                 <div className="h-[76px] pt-[6px]">
-                    <Button as={Link} to={`/space/voting/${roomId}/progress/${meetingId}`} className="w-full text-text-on-brand bg-brand600">투표 참여하기</Button>
+                    <Button data-ga-button="투표 참여하기" as={Link} to={`/space/voting/${roomId}/progress/${meetingId}`} className="w-full text-text-on-brand bg-brand600">투표 참여하기</Button>
                 </div>
             </div>
 

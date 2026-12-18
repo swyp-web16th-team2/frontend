@@ -36,7 +36,7 @@ export const LayerHost = () => {
                 다음은 어디서 만나면 좋을까요? <br/>
                 다음 약속 장소가 확정되면 확인할 수 있어요!
             </p>
-            <Button className="w-[112px] mt-[24px] border-border-default" as={Link} to={`/space/room/${roomId}/${meetingId}/create`} >새 약속 만들기</Button>
+            <Button data-ga-button="새 약속 만들기" className="w-[112px] mt-[24px] border-border-default" as={Link} to={`/space/room/${roomId}/${meetingId}/create`} >새 약속 만들기</Button>
         </>
     )
 }
@@ -63,7 +63,7 @@ export const LayerMapHost = () => {
                 약속 장소가 정해지면 주변 혼잡도와 <br/>
                 도로통제 정보를 확인할 수 있어요!
             </p>
-            <Button className="w-[112px] mt-[24px] border-border-default" as={Link} to={`/space/room/${roomId}/${meetingId}/create`} >새 약속 만들기</Button>
+            <Button data-ga-button="새 약속 만들기" className="w-[112px] mt-[24px] border-border-default" as={Link} to={`/space/room/${roomId}/${meetingId}/create`} >새 약속 만들기</Button>
         </>
     )
 }

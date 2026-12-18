@@ -11,7 +11,7 @@ export const ButtonReportError = ({ className } : CLASS_APPEND_COMPONENT) => {
 
     return (
         <>
-            <button className={className??""} onClick={ToggleSetReportErrorLayer}>
+            <button data-ga-button="오류 제보 열기" className={className??""} onClick={ToggleSetReportErrorLayer}>
                 <SvgOpinion/>
             </button>
 

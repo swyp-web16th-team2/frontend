@@ -86,13 +86,13 @@ export function RecommandPlaceDetail({ place }: RECOMMAND_PLACE_DETAIL) {
                     </p>
                     <div className="flex items-center">
                         <SvgCall/>
-                        <a href={phone ? `tel:${phone}` : undefined}>{phone ?? "-"}</a>
+                        <a data-ga-button="장소 전화 걸기" href={phone ? `tel:${phone}` : undefined}>{phone ?? "-"}</a>
                         {
-                            phone && <button disabled={!phone} onClick={OnClickCallNumberCopyCallback} className="ml-auto text-brand600">복사</button>
+                            phone && <button data-ga-button="전화번호 복사" disabled={!phone} onClick={OnClickCallNumberCopyCallback} className="ml-auto text-brand600">복사</button>
                         }
                     </div>
                 </address>
-                <Button onClick={() => SetIsPopup(true)} className="w-full mt-[32px] border-border-default">지도에서 열기</Button>
+                <Button data-ga-button="지도에서 열기" onClick={() => SetIsPopup(true)} className="w-full mt-[32px] border-border-default">지도에서 열기</Button>
             </article>
 
             {
@@ -104,9 +104,9 @@ export function RecommandPlaceDetail({ place }: RECOMMAND_PLACE_DETAIL) {
                             계속해서 둘러볼까요?
                         </h2>
                         <div className="flex flex-col gap-[12px] [&>button]:border-border-default">
-                            <Button onClick={() => OnClickOpenMapCallback("kakao")}>카카오맵으로 열기</Button>
-                            <Button onClick={() => OnClickOpenMapCallback("naver")}>네이버 지도로 열기</Button>
-                            <Button onClick={() => OnClickOpenMapCallback("google")}>Google 지도로 열기</Button>
+                            <Button data-ga-button="카카오맵으로 열기" onClick={() => OnClickOpenMapCallback("kakao")}>카카오맵으로 열기</Button>
+                            <Button data-ga-button="네이버 지도로 열기" onClick={() => OnClickOpenMapCallback("naver")}>네이버 지도로 열기</Button>
+                            <Button data-ga-button="구글 지도로 열기" onClick={() => OnClickOpenMapCallback("google")}>Google 지도로 열기</Button>
                         </div>
                     </article>
                 </BackgroundLayer>

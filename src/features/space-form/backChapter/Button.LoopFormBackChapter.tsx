@@ -25,7 +25,7 @@ export const BtnBackChapterFormCreateSpaceLoop = () => {
     }
 
     return (
-        <button type="button" aria-label="뒤로가기" onClick={OnClickBackCallback}>
+        <button data-ga-button="뒤로가기" type="button" aria-label="뒤로가기" onClick={OnClickBackCallback}>
             <SvgArrowLeft/>
         </button>
     )
@@ -45,7 +45,7 @@ export const BtnBackChapterFormInvitationUser = () => {
     }
 
     return (
-        <button type="button" aria-label="뒤로가기" onClick={OnClickBackCallback}>
+        <button data-ga-button="뒤로가기" type="button" aria-label="뒤로가기" onClick={OnClickBackCallback}>
             <SvgArrowLeft/>
         </button>
     )

@@ -18,7 +18,7 @@ export const RecommandPlaceSearchItem = ({ item } : STARTING_POINT_SEARCH_ITEM) 
 
     return (
         <li>
-            <div 
+            <div data-ga-button="추천 장소 검색 결과 선택"
             onClick={OnClickRegisterCallback}
             className={`flex justify-between items-center w-full h-[73px] px-[16px] rounded-[8px] ${isSelectedRecommandPlace?.externalPlaceId === item.externalPlaceId && "bg-gray50"}`}>
                 <dl className="text-left">

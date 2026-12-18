@@ -16,6 +16,6 @@ export const BtnSubmitMyProfile = () => {
     }
 
     return (
-        <Button onClick={OnClickSubmitCallback} type="button" disabled={!isNextMyProfile} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>다음</Button>   
+        <Button data-ga-button="내 프로필 제출" onClick={OnClickSubmitCallback} type="button" disabled={!isNextMyProfile} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>다음</Button>
     )
 }

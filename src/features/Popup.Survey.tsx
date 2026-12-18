@@ -48,7 +48,7 @@ export const PopupSurvey = () => {
             <Portal>
                 <BackgroundLayer>
                     <section className="relative w-[300px] py-[40px_20px] px-[20px] text-center bg-[linear-gradient(150deg,#DCEBFF_0%,#F1F6FF_100%)] rounded-[20px]">
-                        <button onClick={() => SetIsSurvey(false)} className="absolute top-[14px] right-[14px] flex justify-center items-center size-[40px]">
+                        <button data-ga-button="설문 닫기" onClick={() => SetIsSurvey(false)} className="absolute top-[14px] right-[14px] flex justify-center items-center size-[40px]">
                             <SvgClose className="fill-text-secondary"/>
                         </button>
                         <SvgMoitLogo className="inline-block mb-[20px]"/>
@@ -58,8 +58,8 @@ export const PopupSurvey = () => {
                         </h2>
                         <img className="inline-block w-[140px] h-[120px] my-[40px]" src={img} alt="의견 작성 이미지" />
                         {/* <p className="text-gray600 text-body">소중한 의견으로 모잇이 더 좋아져요!</p> */}
-                        <Button onClick={OnClickTodayNotOpenCallback} className="w-full rounded-none">오늘 하루 보지 않기</Button>
-                        <Button className="w-full h-[53px] mt-[8px] text-text-brand text-body bg-bg-surface rounded-[16px]">의견 작성하기</Button>
+                        <Button data-ga-button="오늘 하루 보지 않기" onClick={OnClickTodayNotOpenCallback} className="w-full rounded-none">오늘 하루 보지 않기</Button>
+                        <Button data-ga-button="의견 작성하기" className="w-full h-[53px] mt-[8px] text-text-brand text-body bg-bg-surface rounded-[16px]">의견 작성하기</Button>
                     </section>
                 </BackgroundLayer>
             </Portal>

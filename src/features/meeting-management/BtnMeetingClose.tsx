@@ -30,7 +30,7 @@ export const BtnMeetingClose = () => {
 
     return (
         <>
-            <Button onClick={() => SetIspopup(true)} className="w-full bg-bg-surface">오늘의 약속 종료</Button>
+            <Button data-ga-button="오늘의 약속 종료" onClick={() => SetIspopup(true)} className="w-full bg-bg-surface">오늘의 약속 종료</Button>
             {
                 isPopup && 
                 <BackgroundLayer>

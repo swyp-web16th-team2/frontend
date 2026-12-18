@@ -60,7 +60,7 @@ export const BtnLoopSubmitSpaceInfo = () => {
     return (
         <>
         {
-            <Button onClick={OnClickSubmitCallback} type="button" disabled={!isNextSpaceInfo} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>모임 만들기</Button>  
+            <Button data-ga-button="모임 만들기" onClick={OnClickSubmitCallback} type="button" disabled={!isNextSpaceInfo} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>모임 만들기</Button>
         }
 
 

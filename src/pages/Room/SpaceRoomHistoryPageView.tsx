@@ -82,7 +82,7 @@ const SpaceRoomHistoryPageView = () => {
                             약속이 종료된 다음 날부터 <br/>
                             함께한 멤버와 장소를 확인할 수 있어요!
                         </p>
-                        <Button as={Link} to={`/space/room/${roomId}/${meetingId}`} className="mt-[24px] px-[16px] border-border-default">이번 약속 확인하기</Button>
+                        <Button data-ga-button="이번 약속 확인하기" as={Link} to={`/space/room/${roomId}/${meetingId}`} className="mt-[24px] px-[16px] border-border-default">이번 약속 확인하기</Button>
                     </article>
                 }
                 

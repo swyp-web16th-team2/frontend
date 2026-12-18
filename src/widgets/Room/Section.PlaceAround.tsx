@@ -48,7 +48,7 @@ export const SectionPlaceAround = () => {
                         }
                     </ul>
                 </article>
-                <Button onClick={() => SetIsDetail(true)} className="w-full mt-[24px] border-border-default">주변 추천 장소 더보기</Button>
+                <Button data-ga-button="주변 추천 장소 더보기" onClick={() => SetIsDetail(true)} className="w-full mt-[24px] border-border-default">주변 추천 장소 더보기</Button>
             </section>
 
             {

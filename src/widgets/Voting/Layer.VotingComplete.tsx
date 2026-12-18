@@ -18,7 +18,7 @@ export const LayerVotingComplete = () => {
                 </p>
             </section>        
             <div className="h-[80px] pt-[12px]">  
-                <Button as={Link} to={`/space/voting/${spaceInquery?.spaceId}/result/${spaceInquery?.meeting.id}/wating`} className="w-full text-text-on-brand text-label bg-brand600">확인</Button>
+                <Button data-ga-button="투표 완료 확인" as={Link} to={`/space/voting/${spaceInquery?.spaceId}/result/${spaceInquery?.meeting.id}/wating`} className="w-full text-text-on-brand text-label bg-brand600">확인</Button>
             </div>
         </>
     )

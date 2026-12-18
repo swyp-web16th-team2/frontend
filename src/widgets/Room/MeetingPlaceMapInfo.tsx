@@ -107,7 +107,7 @@ export const MeetingPlaceMapInfo = () => {
                 const { Icon, label } = roadControlTypes[type];
                 return (
                     <RoadControlMarker key={id} map={map} latitude={latitude} longitude={longitude}>
-                        <button
+                        <button data-ga-button="도로통제 위치 보기"
                             type="button"
                             className="grid size-[40px] cursor-pointer place-items-center rounded-full bg-[#E23939] ring-4 ring-[#E23939]/30"
                             aria-label={`${label} 도로통제 정보 보기`}
@@ -126,7 +126,7 @@ export const MeetingPlaceMapInfo = () => {
                 {
                     isRoadInfo ? 
                     <>
-                        <button type="button" aria-label="장소 정보로 돌아가기" onClick={OnClickBackCallback} className="absolute top-[28px] left-[20px] flex justify-center items-center w-[42px] h-[40px] bg-bg-surface rounded-full">
+                        <button data-ga-button="장소 정보로 돌아가기" type="button" aria-label="장소 정보로 돌아가기" onClick={OnClickBackCallback} className="absolute top-[28px] left-[20px] flex justify-center items-center w-[42px] h-[40px] bg-bg-surface rounded-full">
                             <SvgArrowLeft/>
                         </button>
                     {
@@ -165,7 +165,7 @@ export const MeetingPlaceMapInfo = () => {
                                     mapData?.roadControl?.items.map(el => {
                                         const { Icon, label } = roadControlTypes[el.type];
                                         return (
-                                            <li key={`${el.id}-${el.description}`} className="flex justify-between items-center cursor-pointer"
+                                            <li data-ga-button="도로통제 상세 보기" key={`${el.id}-${el.description}`} className="flex justify-between items-center cursor-pointer"
                                             onClick={() => SetIsRoadInfoDetail(el)}
                                             >
                                                 <div className="flex justify-center items-center size-[48px] bg-bg-error rounded-[8px]">
@@ -209,7 +209,7 @@ export const MeetingPlaceMapInfo = () => {
                                 }
                                 </dd>
                             </dl>
-                            <dl className="bg-bg-canvas cursor-pointer" onClick={OnClickRoadInfoCallback}>
+                            <dl data-ga-button="도로통제 목록 보기" className="bg-bg-canvas cursor-pointer" onClick={OnClickRoadInfoCallback}>
                                 <dt>도로통제</dt>
                                 <dd>{mapData?.roadControl && mapData?.roadControl.items.length > 0 ? `${mapData.roadControl.count}건` : <span className="text-text-secondary">정보 없음</span>}</dd>
                             </dl>

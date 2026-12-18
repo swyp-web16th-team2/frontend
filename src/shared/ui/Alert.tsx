@@ -27,8 +27,8 @@ export const Alert = ({ title, contents, cancelBtnText, submitBtnText, cancenCal
                 <h3 className="text-sub-title">{title}</h3>
                 <p className="mt-[8px] text-text-secondary text-left text-body whitespace-pre-line">{contents}</p>
                 <div className="flex gap-[8px] mt-[24px] [&_button]:w-[168px]">
-                    <Button type="button" onClick={cancenCallback} className="text-text-primary border-border-default">{cancelBtnText??"닫기"}</Button>
-                    <Button type="button" onClick={submitCallback} className="text-text-on-brand bg-brand600">{submitBtnText??"확인"}</Button>
+                    <Button data-ga-button="알림 취소" type="button" onClick={cancenCallback} className="text-text-primary border-border-default">{cancelBtnText??"닫기"}</Button>
+                    <Button data-ga-button="알림 확인" type="button" onClick={submitCallback} className="text-text-on-brand bg-brand600">{submitBtnText??"확인"}</Button>
                 </div>
             </article>
         </div>

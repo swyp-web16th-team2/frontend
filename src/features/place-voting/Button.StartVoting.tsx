@@ -61,7 +61,7 @@ export const BtnStartVoting = ({ autoStart }: { autoStart: boolean }) => {
     return (
         <>
 
-        <Button disabled={!canStartVoting} onClick={() => SetIsSubmit(true)} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>투표 시작하기</Button>
+        <Button data-ga-button="투표 시작하기" disabled={!canStartVoting} onClick={() => SetIsSubmit(true)} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>투표 시작하기</Button>
         
         {
             isSubmit &&

@@ -18,6 +18,6 @@ export const BtnSubmitStartingPoint = ({ isInvitation } : BTN_SUBMIT_STARTING_PO
     }
 
     return (
-        <Button onClick={OnClickSubmitCallback} type="button" disabled={!isStartingPoint} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>여기서 출발해요</Button>   
+        <Button data-ga-button="출발지 확정하기" onClick={OnClickSubmitCallback} type="button" disabled={!isStartingPoint} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>여기서 출발해요</Button>
     )
 }

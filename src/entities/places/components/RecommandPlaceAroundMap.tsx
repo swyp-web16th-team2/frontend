@@ -136,7 +136,7 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
                 className="relative w-full h-full z-2"
             >
                 <h2 className="absolute top-[28px] left-1/2 -translate-x-1/2 inline-flex justify-center items-center h-[40px] px-[16px] text-label bg-bg-surface border border-border-default rounded-full z-2">주변 둘러보기</h2>
-                <button onClick={hideCallback} className="absolute top-[28px] left-[20px] inline-flex justify-center items-center w-[42px] h-[40px] bg-bg-surface border border-border-default rounded-full z-2">
+                <button data-ga-button="주변 지도 닫기" onClick={hideCallback} className="absolute top-[28px] left-[20px] inline-flex justify-center items-center w-[42px] h-[40px] bg-bg-surface border border-border-default rounded-full z-2">
                     <SvgArrowLeft/>
                 </button>
                 <div ref={mapRef} className="h-full w-full" aria-label={`${place} 주변 지도`} />
@@ -147,7 +147,7 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
    
                 <div ref={sheetRef}
                 className="absolute bottom-0 left-0 flex flex-col w-full h-[352px] px-[20px] bg-[#fff] rounded-[20px_20px_0_0] z-2">
-                    <button
+                    <button data-ga-button="장소 목록 높이 조절"
                         type="button"
                         aria-label="장소 목록 높이 조절"
                         onPointerDown={OnStartSheetCallback}
@@ -165,10 +165,10 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
                         <>
                             <article className="shrink-0 flex gap-[8px] mb-[24px] [&>button]:h-auto [&>button]:p-[8.5px_16px] [&>button]:border-border-default [&>button.on]:text-text-brand [&>button.on]:bg-bg-selected [&>button.on]:border-border-brand">
                                 <h2 className="sr-only">카테고리 탭버튼</h2>
-                                <Button onClick={() => selectCategory("ALL")} className={`${category === "ALL" && "on"}`}>전체</Button>
-                                <Button onClick={() => selectCategory("CAFE")} className={`${category === "CAFE" && "on"}`}>카페</Button>
-                                <Button onClick={() => selectCategory("FOOD")} className={`${category === "FOOD" && "on"}`}>식당</Button>
-                                <Button onClick={() => selectCategory("PLAY")} className={`${category === "PLAY" && "on"}`}>놀거리</Button>
+                                <Button data-ga-button="전체 장소 보기" onClick={() => selectCategory("ALL")} className={`${category === "ALL" && "on"}`}>전체</Button>
+                                <Button data-ga-button="카페 보기" onClick={() => selectCategory("CAFE")} className={`${category === "CAFE" && "on"}`}>카페</Button>
+                                <Button data-ga-button="식당 보기" onClick={() => selectCategory("FOOD")} className={`${category === "FOOD" && "on"}`}>식당</Button>
+                                <Button data-ga-button="놀거리 보기" onClick={() => selectCategory("PLAY")} className={`${category === "PLAY" && "on"}`}>놀거리</Button>
                             </article>
                             <article className="flex min-h-0 flex-1 flex-col text-left ">
                                 <h2 className="h-[24px] mb-[16px] text-text-secondary text-body">총 {totalCount}곳</h2>
@@ -176,7 +176,7 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
                                     {
                                         nearbyPlaces.map(({ externalPlaceId, name, category: type, categoryDetail, walkMinutes }) => (
                                             <li key={externalPlaceId}>
-                                                <button type="button" onClick={() => selectPlace(externalPlaceId)} className="flex w-full items-center gap-[16px] text-left cursor-pointer">
+                                                <button data-ga-button="주변 장소 선택" type="button" onClick={() => selectPlace(externalPlaceId)} className="flex w-full items-center gap-[16px] text-left cursor-pointer">
                                                     <div className="flex justify-center items-center size-[48px] bg-bg-canvas border border-border-default rounded-[8px]">
                                                         { type === "CAFE" && <SvgCafe/> }
                                                         { type === "FOOD" && <SvgFood/> }

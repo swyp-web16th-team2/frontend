@@ -60,9 +60,9 @@ export const CarouselVotingCompleteResult = () => {
             {
                 winningCandidates.length > 1 &&
                 <div className='inline-flex items-center gap-[24px] mt-[28px] text-gray700 text-body [&_svg]:fill-gray700 z-3 [&>button]:disabled:[&_svg]:fill-bg-disabled [&>button]:disabled:pointer-events-none'>
-                    <button onClick={() => swiperRef?.current?.slidePrev()} disabled={swiperIdx === 0}><SvgArrowLeft/></button>
+                    <button data-ga-button="이전 장소" onClick={() => swiperRef?.current?.slidePrev()} disabled={swiperIdx === 0}><SvgArrowLeft/></button>
                     <span>{swiperIdx+1} / {2}</span>
-                    <button onClick={() => swiperRef?.current?.slideNext()} disabled={swiperIdx === 1}><SvgArrowRight/></button>
+                    <button data-ga-button="다음 장소" onClick={() => swiperRef?.current?.slideNext()} disabled={swiperIdx === 1}><SvgArrowRight/></button>
                 </div>
             }
         </>

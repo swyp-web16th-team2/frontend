@@ -37,14 +37,14 @@ export const ListTasteCollection = () => {
             {
                 arr.slice(0, tasteMore ? arr.length-1 : 14).map(el => {
                     return <li key={`오늘의취향-${el}`}>
-                        <Button onClick={() => {
+                        <Button data-ga-button="취향 선택 전환" onClick={() => {
                             OnClickSelectedTaste(el);
                         }}  type="button" className={`h-[40px] px-[16px] border ${selectedTaste.includes(el) ? "text-text-brand bg-brand50 border-border-brand" : "text-text-primary border-border-default"}`}>{el}</Button>
                     </li>
                 })
             }
             {
-                <li onClick={() => SetTasteMore(!tasteMore)}><button type="button" className={`p-[8.5px_16px] text-text-primary text-label bg-bg-canvas border border-border-default rounded-full`}>{tasteMore ? "닫기" :"더보기"}</button></li>
+                <li onClick={() => SetTasteMore(!tasteMore)}><button data-ga-button={tasteMore ? "취향 목록 닫기" : "취향 더보기"} type="button" className={`p-[8.5px_16px] text-text-primary text-label bg-bg-canvas border border-border-default rounded-full`}>{tasteMore ? "닫기" :"더보기"}</button></li>
             }
         </ul>
     )

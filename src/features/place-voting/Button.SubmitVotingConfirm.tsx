@@ -41,7 +41,7 @@ export const ButtonSubmitVotingConfirm = () => {
 
     return (
         <>
-            <Button onClick={() => SetIsPopup(true)} className="w-full text-text-on-brand bg-brand600">이 장소로 확정할게요!</Button>
+            <Button data-ga-button="약속 장소 확정하기" onClick={() => SetIsPopup(true)} className="w-full text-text-on-brand bg-brand600">이 장소로 확정할게요!</Button>
 
             {
                 isPopup && 

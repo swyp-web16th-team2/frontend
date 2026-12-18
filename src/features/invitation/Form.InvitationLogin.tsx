@@ -26,7 +26,7 @@ export const FormInvitationLogin = ({ item, hideCallback } : FORM_INVITATION_LOG
         <FormProvider {...method}>
             <form className="absolute top-0 left-0 w-full h-dvh bg-[#fff] overflow-hidden">
                 <section className="relative top-0 left-0 starting:-translate-x-full w-full h-full text-center bg-[#fff] duration-200 ease-out transition-transform ">
-                    <div className="h-[48px] text-left"><Button onClick={hideCallback}><SvgArrowLeft/></Button></div>
+                    <div className="h-[48px] text-left"><Button data-ga-button="로그인 닫기" onClick={hideCallback}><SvgArrowLeft/></Button></div>
                     <h2 className="text-title-b">
                         <span className="block mb-[8px] text-text-secondary text-body">{spaceInquery?.spaceName}</span>
                         비밀번호를 입력해 주세요

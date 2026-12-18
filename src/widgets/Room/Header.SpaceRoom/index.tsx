@@ -37,7 +37,7 @@ export const HeaderSpaceRoom = () => {
     return (
         <>
             <header className="flex justify-end items-center h-[48px]">
-                <button onClick={OnClickToggleLayer} className="size-[40px] text-text-secondary text-body bg-gray50 border border-border-default rounded-[8px] overflow-hidden">
+                <button data-ga-button="모임 설정 열기" onClick={OnClickToggleLayer} className="size-[40px] text-text-secondary text-body bg-gray50 border border-border-default rounded-[8px] overflow-hidden">
                     {
                         me?.profile.photoUrl ? <img className="size-full" src={me?.profile.photoUrl} alt={`${me?.profile.nickname} 프로필 이미지`} /> : me?.profile.nickname[0]
                     }

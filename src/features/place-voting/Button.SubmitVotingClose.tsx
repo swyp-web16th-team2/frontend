@@ -42,7 +42,7 @@ export const ButtonSubmitVotingClose = () => {
 
     return (
         <>
-            <Button onClick={() => SetIsPopup(true)} disabled={!canCloseVoting} className="w-full text-text-on-brand bg-brand600">투표 종료하기</Button>
+            <Button data-ga-button="투표 종료하기" onClick={() => SetIsPopup(true)} disabled={!canCloseVoting} className="w-full text-text-on-brand bg-brand600">투표 종료하기</Button>
 
             {
                 isPopup && 

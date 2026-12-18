@@ -47,7 +47,7 @@ export const BtnSpaceFormHeaderShare = ({ className, children } : CLASS_APPEND_C
 
     return (
         <>
-            <button onClick={() => SetIsPopup(true)} className={twMerge("", className??"")}>
+            <button data-ga-button="초대장 공유 열기" onClick={() => SetIsPopup(true)} className={twMerge("", className??"")}>
                 <SvgShared/>
             </button>
             {isPopup && PopupElement()}

@@ -74,7 +74,7 @@ export const BtnRecommendPlace = ({ children } : LAYOUT_CHILD) => {
     
     return (
         <>
-            <Button onClick={() => {
+            <Button data-ga-button="장소 추천하기" onClick={() => {
                 setIsRecommendMounted(true);
                 SetIsRecommendOpen(true);
             }} className="w-full mt-[20px] border border-border-default" type="button">장소 추천하기</Button>
@@ -85,7 +85,7 @@ export const BtnRecommendPlace = ({ children } : LAYOUT_CHILD) => {
                         <div className="relative h-full overflow-hidden">
                             <section onTransitionEnd={OnTransitionEndCallback} className={`pointer-events-auto absolute inset-0 flex flex-col bg-white starting:-translate-x-full transition-transform duration-200 ease-out ${isRecommendOpen ? "translate-x-0" : "-translate-x-full"}`}>
                                 <div className="flex items-center h-[48px]">
-                                    <button type="button" onClick={() => {
+                                    <button data-ga-button="장소 추천 뒤로가기" type="button" onClick={() => {
                                         SetIsRecommendOpen(false)
                                     }}>
                                         <SvgArrowLeft/>
@@ -103,7 +103,7 @@ export const BtnRecommendPlace = ({ children } : LAYOUT_CHILD) => {
                                 </ul>
                                 {children}
                                 <div className="h-[68px] mt-auto">
-                                    <Button type="button" disabled={!isSelectedRecommandPlace} onClick={() => SetIsSelectedSubmit(true)} className="w-full h-[48px] text-white bg-brand600 rounded-full">이 장소 제안할래요</Button>
+                                    <Button data-ga-button="장소 제안하기" type="button" disabled={!isSelectedRecommandPlace} onClick={() => SetIsSelectedSubmit(true)} className="w-full h-[48px] text-white bg-brand600 rounded-full">이 장소 제안할래요</Button>
                                 </div>
                             </section>
                         </div>

@@ -21,7 +21,7 @@ export const LetterInvitation = () => {
             spaceName={spaceInquery?.meeting.name??""}
             spacePromiseSchedule={FormatPromiseSchedule(spaceInquery?.meeting.scheduledAt??"")}
         >
-            <Button as={Link} to={`/space/invitation/${roomId}/profiles`} className="relative w-full bg-brand600 text-white">이 약속에 함께 할래요!</Button>
+            <Button data-ga-button="약속 참여하기" as={Link} to={`/space/invitation/${roomId}/profiles`} className="relative w-full bg-brand600 text-white">이 약속에 함께 할래요!</Button>
         </LetterPaper>
     )
 }

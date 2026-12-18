@@ -38,7 +38,7 @@ export const InvitationProfiles = () => {
                         {
                             profiles.map(el => {
                                 return <li key={`${el.id}-${el.nickname}`}>
-                                    <div onClick={() => SetSelectedProfile(el)} className="relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border border-border-default rounded-[16px] overflow-hidden">
+                                    <div data-ga-button="프로필 선택" onClick={() => SetSelectedProfile(el)} className="relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border border-border-default rounded-[16px] overflow-hidden">
                                         {
                                             el.photoUrl ? <img className="w-full h-full" src={el.photoUrl} alt={`${el.nickname} 프로필 이미지`} /> : el.nickname[0]
                                         }
@@ -51,7 +51,7 @@ export const InvitationProfiles = () => {
                     </article>
                 </section>
                 <div className="pt-[12px]">
-                    <Button as={Link} to={`/space/invitation/${spaceInquery?.spaceId}/form/profile`} className="w-full border-border-default">새 프로필 만들기</Button>
+                    <Button data-ga-button="새 프로필 만들기" as={Link} to={`/space/invitation/${spaceInquery?.spaceId}/form/profile`} className="w-full border-border-default">새 프로필 만들기</Button>
                 </div>
 
             {
@@ -60,7 +60,7 @@ export const InvitationProfiles = () => {
                     <form onSubmit={e => e.preventDefault()} className="absolute top-0 left-0 w-full h-dvh bg-[#fff] overflow-hidden">    
                         <section className="relative top-0 left-0 flex flex-col w-full h-full text-center bg-[#fff] ">
                             <div className="flex justify-between items-center h-[48px] text-left">
-                                <Button onClick={() => SetSelectedProfile(null)}><SvgArrowLeft/></Button>
+                                <Button data-ga-button="프로필 선택 뒤로가기" onClick={() => SetSelectedProfile(null)}><SvgArrowLeft/></Button>
                                 <ButtonReportError/>
                             </div>
                             <h2 className="text-title-b">

@@ -47,7 +47,7 @@ export const LayerMyTasteSave = () => {
                 </p>
             </section>        
             <div className="h-[80px] pt-[12px]">  
-                <Button onClick={OnClickMoveCallback} className="w-full text-text-on-brand text-label bg-brand600">확인</Button>
+                <Button data-ga-button="취향 저장 확인" onClick={OnClickMoveCallback} className="w-full text-text-on-brand text-label bg-brand600">확인</Button>
             </div>
         </>
 

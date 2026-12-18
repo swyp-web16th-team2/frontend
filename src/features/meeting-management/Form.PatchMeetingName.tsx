@@ -58,7 +58,7 @@ export const FormPatchMeetingName = ({ hideCallback, SetSnackBarText } : FORM_PA
                         <form onSubmit={e => e.preventDefault()}>
                             <InputMeetingName/>
                             <div className="mt-[20px]">
-                                <ButtonSubmitPatchSchedule hideCallback={() => {
+                                <ButtonSubmitPatchSchedule analyticsLabel="약속 이름 저장" hideCallback={() => {
                                     SetSnackBarText("약속 이름을 변경했어요!")
                                     SetIsMount(false)
                                 }}/>

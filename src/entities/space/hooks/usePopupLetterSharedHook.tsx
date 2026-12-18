@@ -292,11 +292,11 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
                                 모임에 참여할 수 있어요!
                             </p>
                             <div className="flex justify-center gap-[32px] mt-[32px] [&>button]:flex [&>button]:flex-col [&>button]:items-center [&>button>span]:mt-[16px]">
-                                <button type="button" onClick={OnClickKakaoShareCallback} disabled={isKakaoSharePreparing} aria-busy={isKakaoSharePreparing} className="disabled:opacity-40">
+                                <button data-ga-button="카카오톡 초대장 공유" type="button" onClick={OnClickKakaoShareCallback} disabled={isKakaoSharePreparing} aria-busy={isKakaoSharePreparing} className="disabled:opacity-40">
                                     <SvgKakaoLogo/>
                                     <span className="text-text-secondary text-body">카카오톡</span>
                                 </button>
-                                <button onClick={OnClickUrlCopyCallback} type="button">
+                                <button data-ga-button="초대장 링크 복사" onClick={OnClickUrlCopyCallback} type="button">
                                     <SvgUrlCopy/>
                                     <span className="text-text-secondary text-body">URL 복사</span>
                                 </button>

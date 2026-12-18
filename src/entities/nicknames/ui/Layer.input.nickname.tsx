@@ -121,7 +121,7 @@ export const LayerInputNickname = ({ hideCallback } : LAYER_INPUT_NICK_NAME) => 
                     >
                         <>{ !errorMessage && <span>{currentUserNickNameLength??0}/8</span>}</>
                     </InputText>
-                    <Button disabled={!inputRef.current?.value} onClick={OnClickNicknameSubmitCallback} className="w-full mt-[20px] text-text-on-brand bg-brand600" type="button">이걸로 할래요</Button>
+                    <Button data-ga-button="닉네임 확정하기" disabled={!inputRef.current?.value} onClick={OnClickNicknameSubmitCallback} className="w-full mt-[20px] text-text-on-brand bg-brand600" type="button">이걸로 할래요</Button>
                 </article>
             </BackgroundLayer>
         </Portal>

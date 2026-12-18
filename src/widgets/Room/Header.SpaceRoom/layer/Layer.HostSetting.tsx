@@ -50,14 +50,14 @@ export const LayerHostSetting = ({ hideCallback } : HOST_SETTING_BOX) => {
             <section className={`absolute top-0 left-0 ${isOpen ? "translate-x-0" : "-translate-x-full"} w-full h-full bg-bg-canvas starting:-translate-x-full transition-transform duration-250 z-2`} onTransitionEnd={OnTransitionEndCallback}>
                 <h2 className="sr-only">모임장 전용 메뉴</h2>
                 <div className="relative flex justify-center items-center h-[48px] text-section bg-[#fff]">
-                    <button onClick={() => setIsOpen(false)} className="absolute top-1/2 left-[20px] -translate-y-1/2">
+                    <button data-ga-button="모임 설정 닫기" onClick={() => setIsOpen(false)} className="absolute top-1/2 left-[20px] -translate-y-1/2">
                         <SvgArrowLeft />
                     </button>
                     설정
                 </div>
                 <article className="flex flex-col items-center p-[24px_20px] bg-[#fff]">
                     <h2 className="order-2 flex items-center gap-[8px] mt-[20px] text-sub-title">
-                        {me?.profile.nickname} <SvgPencil className="cursor-pointer" onClick={() => SetIsMenu("PROFILE")}/>
+                        {me?.profile.nickname} <SvgPencil data-ga-button="닉네임 수정 열기" className="cursor-pointer" onClick={() => SetIsMenu("PROFILE")}/>
                     </h2>
                     <p className="order-3 mt-[4px] text-text-secondary text-body">
                         리더
@@ -76,9 +76,9 @@ export const LayerHostSetting = ({ hideCallback } : HOST_SETTING_BOX) => {
                         약속 관리
                     </h2>
                     <div className="flex flex-col items-start text-section space-y-[8px] [&>*]:h-[48px] [&>*]:leading-[48px]">
-                        <button onClick={() => SetIsMenu("SCHEDULE")}>약속 날짜 변경</button>
-                        <button onClick={() => SetIsMenu("NAME")}>약속 이름 변경</button>
-                        <Link to={`/space/room/${roomId}/${meetingId}/create`}>새 약속 만들기</Link>
+                        <button data-ga-button="약속 날짜 변경" onClick={() => SetIsMenu("SCHEDULE")}>약속 날짜 변경</button>
+                        <button data-ga-button="약속 이름 변경" onClick={() => SetIsMenu("NAME")}>약속 이름 변경</button>
+                        <Link data-ga-button="새 약속 만들기" to={`/space/room/${roomId}/${meetingId}/create`}>새 약속 만들기</Link>
                     </div>
                 </article>
 

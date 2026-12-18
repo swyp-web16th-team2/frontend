@@ -120,7 +120,7 @@ export const ButtonSubmitLogin = ({ profileId } : BUTTON_SUBMIT_LOGIN) => {
         {
             errorText && <SnackBar icon={<SvgInfoEmpty/>} className="absolute top-[-60px]" contents={errorText} /> 
         }
-            <Button onClick={handleSubmit(OnClickLoginCallback)} disabled={!isPassword} type="button" className="relative w-full text-text-on-brand bg-brand600">
+            <Button data-ga-button="프로필 로그인" onClick={handleSubmit(OnClickLoginCallback)} disabled={!isPassword} type="button" className="relative w-full text-text-on-brand bg-brand600">
                 {isSubmitting ? <LoadingSpinner className="size-[20px]"/> : "다음"}
                 
             </Button>

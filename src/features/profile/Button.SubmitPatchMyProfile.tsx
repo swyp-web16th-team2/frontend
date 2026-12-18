@@ -46,7 +46,7 @@ export const ButtonSubmitPatchMyProfile = ({ hideCallback } : { hideCallback : (
 
     return (
         <>
-            <Button disabled={isSubmitting || !isDirty || !currentMyNickname?.trim()} className="w-full text-text-on-brand bg-brand600" type="submit" onClick={handleSubmit(OnClickSubmitCallback)}>
+            <Button data-ga-button="프로필 수정 저장" disabled={isSubmitting || !isDirty || !currentMyNickname?.trim()} className="w-full text-text-on-brand bg-brand600" type="submit" onClick={handleSubmit(OnClickSubmitCallback)}>
                 {
                     isPending ? <LoadingSpinner className="size-[20px]"/> : "이걸로 할래요"
                 }

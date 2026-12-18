@@ -32,7 +32,7 @@ export const TextField = ({ className, disabled, cancelButtonCallback, ref: exte
                     externalRef.current = element;
                 }
             }} className={twMerge("w-[358px] h-[48px] pr-[51px]",className??"")}/>
-            <button type="button" onClick={OnClickInputResetCallback} className={`absolute top-1/2 right-[17px] -translate-y-1/2 ${disabled && "pointer-events-none"}`}><SvgCircleClose className="fill-text-secondary"/></button>
+            <button data-ga-button="입력 내용 지우기" type="button" onClick={OnClickInputResetCallback} className={`absolute top-1/2 right-[17px] -translate-y-1/2 ${disabled && "pointer-events-none"}`}><SvgCircleClose className="fill-text-secondary"/></button>
         </div>
     )
 }

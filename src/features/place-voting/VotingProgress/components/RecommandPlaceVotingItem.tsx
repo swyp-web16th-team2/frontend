@@ -36,7 +36,7 @@ export const RecommandPlaceVotingItem = ({ item, idx } : RECOMMAND_PLACE_VOTING_
             </div>
             <div className="flex w-full flex-1 flex-col w-[254px]">
                 <CardInfo item={item} />
-                <button onClick={OnClickToggleSelectedVotingCallback} className={`flex justify-center items-center gap-[6px] w-full h-[64px] leading-[64px] mt-auto ${isSelectedVoting ? "text-brand600" : "text-text-secondary fill-text-secondary"} text-body bg-bg-surface rounded-[16px]`}>
+                <button data-ga-button="장소 투표 선택 전환" onClick={OnClickToggleSelectedVotingCallback} className={`flex justify-center items-center gap-[6px] w-full h-[64px] leading-[64px] mt-auto ${isSelectedVoting ? "text-brand600" : "text-text-secondary fill-text-secondary"} text-body bg-bg-surface rounded-[16px]`}>
                     {
                         isSelectedVoting ? <SvgCircleCheckedBrand/> : <SvgCircleCheckedBrandDefault className="fill-text-secondary"/>
                     }
