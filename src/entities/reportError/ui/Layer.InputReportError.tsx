@@ -1,17 +1,30 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { HTTPError } from "ky";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useLocation, useParams } from "react-router-dom";
 
+import { API_POST_BUG_REPORT } from "@/entities/reportError/api/api.post.bug.report";
 import { ReportErrorSchema } from "@/model/model.report.error";
 import { SvgCircleCheckedBrand } from "@/shared/icon/svg.circle.checked";
 import { SvgCircleClose } from "@/shared/icon/svg.circle.close";
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer"
 import { Button } from "@/shared/ui/Button";
 import { Inner } from "@/shared/ui/Inner";
-import { Portal } from "@/shared/ui/Portal"
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
+import { Portal } from "@/shared/ui/Portal"
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function IsUuid(value: string | undefined): value is string {
+    return typeof value === "string" && UUID_PATTERN.test(value);
+}
 
 export const LayerInputReportError = ({hideCallback} : { hideCallback : () => void }) => {
+
+    const { pathname } = useLocation();
+
+    const { roomId, meetingId } = useParams();
 
     const [ isMount, SetIsMount ] = useState(false);
 
@@ -43,9 +56,23 @@ export const LayerInputReportError = ({hideCallback} : { hideCallback : () => vo
     }
 
     /** 제보 내용 제출 콜백 */
-    function OnClickSubmitCallback({ reportError } : REPORT_ERROR_ITEM) {
-        console.log(reportError, "제출 완료");
-        SetIsReportComplete(true);
+    async function OnClickSubmitCallback({ reportError } : REPORT_ERROR_ITEM) {
+        try {
+            await API_POST_BUG_REPORT({
+                content: reportError,
+                pagePath: pathname,
+                ...(IsUuid(roomId) ? { roomId } : {}),
+                ...(IsUuid(meetingId) ? { meetingId } : {}),
+            });
+            SetIsReportComplete(true);
+        } catch (err) {
+            if (err instanceof HTTPError) {
+                const errorData = err.data as { code?: string; message?: string } | undefined;
+                alert(`${errorData?.code ?? "ERROR"}\n\n${errorData?.message ?? "잠시 후 다시 시도해 주세요."}`);
+                return;
+            }
+            alert("잠시 후 다시 시도해 주세요.");
+        }
     }
 
     useEffect(() => {
