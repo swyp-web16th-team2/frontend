@@ -38,7 +38,7 @@ vi.mock('@/entities/profile/hooks/useMyProfileHook', () => ({
 vi.mock('@/entities/taste/hooks/useVotingTasteCollectionHook', () => ({
   useVotingTasteCollectionHook: () => ({
     tasteCollection: api.collection, mambers: [], RefetchTastesCollection: api.refetch,
-    canStartVoting: api.collection.completedMembers >= 2,
+    canStartVoting: api.isHost && api.collection.completedMembers >= 2,
   }),
 }))
 vi.mock('@/entities/voting/hooks/useVotingCandidatesHook', () => ({
@@ -134,6 +134,18 @@ test.each([1, 2, 3])('4명 중 %i명 입력 시 마감 전후 자동 시작 조�
   } else expect(api.navigation).not.toHaveBeenCalled()
 })
 
+test('모임원은 두 번째 멤버가 입력을 완료하면 모임장의 투표 시작 가능 안내를 본다', () => {
+  api.isHost = false
+  api.collection = { ...api.collection, completedMembers: 1, votingAutoStartAt: '' }
+  const { rerender } = render(<VotingWating />)
+  expect(screen.getByText('다른 멤버들의 취향 입력을 기다리고 있어요!')).toBeTruthy()
+
+  api.collection.completedMembers = 2
+  rerender(<VotingWating />)
+  expect(screen.getByText('이제 모임장이 투표를 시작할 수 있어요!')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: '투표 시작하기' })).toBeNull()
+})
+
 // 멤버 화면은 입력 변경 시 취향을 다시 조회하고, 투표 시작 시 입구로 이동한 뒤 화면을 떠나면 소켓을 끊어야 한다.
 test('멤버는 취향 입력 갱신 후 투표 시작 신호로 입장한다', () => {
   api.isHost = false
@@ -195,7 +207,7 @@ test.each([2, 3, 4, 5, 6, 7, 8])('%i명 중 절반이 투표하면 조기 종료
   api.members = members
   api.tally = { submittedBallotCount: Math.floor(members / 2), canCloseVoting: false }
   const view = render(<VotingCompleteWating />)
-  expect(button('투표 종료하기').disabled).toBe(true)
+  expect((await screen.findByRole<HTMLButtonElement>('button', { name: '투표 종료하기' })).disabled).toBe(true)
   expect(screen.getByText(/한 명 더 투표하면/)).toBeTruthy()
   api.tally = { submittedBallotCount: members, canCloseVoting: true, allMembersVoted: true }
   view.rerender(<VotingCompleteWating />)
@@ -253,7 +265,7 @@ test.each([3, 4, 5, 6, 7, 8])('%i명 중 과반수가 투표하고 서버가 허
   api.tally = { submittedBallotCount: Math.floor(members / 2) + 1, canCloseVoting: true, allMembersVoted: false }
   render(<VotingCompleteWating />)
   expect(screen.getByText('다른 멤버를 더 기다려도 돼요')).toBeTruthy()
-  expect(button('투표 종료하기').disabled).toBe(false)
+  expect((await screen.findByRole<HTMLButtonElement>('button', { name: '투표 종료하기' })).disabled).toBe(false)
   fireEvent.click(button('투표 종료하기'))
   expect(api.close).not.toHaveBeenCalled()
   fireEvent.click(button('지금 종료하기'))

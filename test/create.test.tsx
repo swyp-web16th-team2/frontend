@@ -1,10 +1,11 @@
 import { test, expect, vi } from 'vitest'
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
+import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderForm, button } from './form'
 import { ImputMemberCount } from '@/features/space-form/Input.memberCount'
 import { BtnLoopSubmitSpaceInfo } from '@/features/space-form/Button.LoopSubmitSpaceInfo'
 
+import { useSpaceFormPaginationStore } from '@/shared/store/useSpaceFormPaginationStore'
 import { FormCreateSpace } from '@/features/space-form/Form.CreateSpace'
 
 vi.mock('@/entities/nicknames/hooks/useRandomNicknameHook', () => ({ useRandomNicknameHook: () => ({ nickname: '' }) }))
@@ -28,7 +29,7 @@ test('닉네임 레이어와 네 자리 PIN에 따라 다음 버튼이 활성화
   render(<FormCreateSpace />)
   expect(button('다음').disabled).toBe(true)
   await user.click(screen.getByPlaceholderText<HTMLInputElement>(/닉네임을 입력해주세요/))
-  expect(button('이걸로 할래요').disabled).toBe(true)
+  expect((await screen.findByRole<HTMLButtonElement>('button', { name: '이걸로 할래요' })).disabled).toBe(true)
   await user.type(screen.getByPlaceholderText(/나만의 닉네임/), '하늘')
   await user.click(button('이걸로 할래요'))
   expect(screen.getByPlaceholderText<HTMLInputElement>(/닉네임을 입력해주세요/).value).toBe('하늘')
@@ -61,14 +62,18 @@ test('프로필 이미지와 달력에서 선택한 일정을 전송하고 초�
   vi.stubGlobal('URL', class extends URL { static createObjectURL() { return 'blob:preview' } })
   render(<FormCreateSpace />)
   fireEvent.click(screen.getByPlaceholderText<HTMLInputElement>(/닉네임을 입력해주세요/))
-  fireEvent.input(screen.getByPlaceholderText(/나만의 닉네임/), { target: { value: '하늘' } })
+  fireEvent.input(await screen.findByPlaceholderText(/나만의 닉네임/), { target: { value: '하늘' } })
   fireEvent.click(button('이걸로 할래요'))
   fireEvent.input(screen.getByPlaceholderText(/숫자 4자리/), { target: { value: '1234' } })
   const file = new File(['photo'], 'sky.png', { type: 'image/png' })
   await userEvent.upload(document.querySelector<HTMLInputElement>('input[type=file]')!, file)
   expect(screen.getByAltText<HTMLImageElement>('sky.png').src).toBe('blob:preview')
+  expect(screen.queryByPlaceholderText(/약속 이름을/)).toBeNull()
   fireEvent.click(button('다음'))
-  fireEvent.input(screen.getByPlaceholderText(/약속 이름을/), { target: { value: '저녁' } })
+  fireEvent.input(await screen.findByPlaceholderText(/약속 이름을/), { target: { value: '저녁' } })
+  act(() => useSpaceFormPaginationStore.getState().SetCurrentIdx(0))
+  fireEvent.click(button('다음'))
+  expect(screen.getByPlaceholderText<HTMLInputElement>(/약속 이름을/).value).toBe('저녁')
   fireEvent.click(screen.getByText('2명').nextElementSibling!)
   expect(button('약속 만들기').disabled).toBe(true)
   fireEvent.click(screen.getByPlaceholderText(/약속 일정을/))

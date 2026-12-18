@@ -5,8 +5,10 @@ import { useController, useFormContext, useWatch } from "react-hook-form";
 import { Label } from "@/shared/ui/Label";
 import { Input } from "@/shared/ui/Input";
 import { InputText } from "@/shared/ui/InputText";
-import { LayerInputNickname } from "@/entities/nicknames/ui/Layer.input.nickname";
 import { TextField } from "@/shared/components/TextField";
+import { lazyWithSpinner } from "@/shared/ui/lazyWithSpinner"
+
+const LayerInputNickname = lazyWithSpinner(() => import("@/entities/nicknames/ui/Layer.input.nickname").then(module => module.LayerInputNickname))
 
 export const InputNickname = () => {
 

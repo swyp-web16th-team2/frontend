@@ -8,7 +8,10 @@ import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 import { ProgressTimer } from "@/entities/space/ui/ProgressTimer";
 import { useVotingCompleteSocketHook } from "@/entities/voting/hooks/useVotingCompleteSocketHook";
-import { ButtonSubmitVotingClose } from "@/features/place-voting/Button.SubmitVotingClose";
+
+import { lazyInline } from "@/shared/ui/lazyWithSpinner";
+
+const ButtonSubmitVotingClose = lazyInline(() => import("@/features/place-voting/Button.SubmitVotingClose").then(module => module.ButtonSubmitVotingClose));
 
 export const VotingCompleteWating = () => {
 

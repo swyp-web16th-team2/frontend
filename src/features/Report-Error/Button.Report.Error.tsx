@@ -1,7 +1,9 @@
 import { useState } from "react"
 
-import { LayerInputReportError } from "@/entities/reportError/ui/Layer.InputReportError";
 import { SvgOpinion } from "@/shared/icon/svg.opinion"
+import { lazyWithSpinner } from "@/shared/ui/lazyWithSpinner"
+
+const LayerInputReportError = lazyWithSpinner(() => import("@/entities/reportError/ui/Layer.InputReportError").then(module => module.LayerInputReportError))
 
 export const ButtonReportError = ({ className } : CLASS_APPEND_COMPONENT) => {
 

@@ -11,7 +11,9 @@ import { useSpaceHomeHook } from "@/entities/space/hooks/useSpaceHomeHook"
 
 import { PLACE_CATEGORY_LABELS } from "@/entities/places/util/constants";
 import { Portal } from "@/shared/ui/Portal";
-import { RecommandPlaceAroundMap } from "@/entities/places/components/RecommandPlaceAroundMap";
+import { lazyWithSpinner } from "@/shared/ui/lazyWithSpinner"
+
+const RecommandPlaceAroundMap = lazyWithSpinner(() => import("@/entities/places/components/RecommandPlaceAroundMap").then(module => module.RecommandPlaceAroundMap))
 
 export const SectionPlaceAround = () => {
 

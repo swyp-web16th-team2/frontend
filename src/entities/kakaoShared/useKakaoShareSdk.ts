@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 
-export const KakaoShareInitializer = () => {
+export const useKakaoShareSdk = (enabled: boolean) => {
 
     useEffect(() => {
 
-        if (window.Kakao?.isInitialized()) return;
+        if (!enabled || window.Kakao?.isInitialized?.()) return;
 
         const script = document.createElement("script");
         script.src = import.meta.env.VITE_KAKAO_SDK_URL;
@@ -23,7 +23,5 @@ export const KakaoShareInitializer = () => {
         return () => {
             document.head.removeChild(script);
         };
-    },[])
-
-    return <></>;
+    }, [enabled])
 };

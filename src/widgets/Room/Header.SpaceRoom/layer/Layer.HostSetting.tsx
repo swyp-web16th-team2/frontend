@@ -5,12 +5,14 @@ import { SvgPencil } from "@/shared/icon/svg.pencil";
 
 import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 
-import { FormPatchProfile } from "@/features/profile/Form.PatchProfile";
-import { FormPatchMeetingSchedule } from "@/features/meeting-management/Form.PatchMeetingSchedule";
-import { FormPatchMeetingName } from "@/features/meeting-management/Form.PatchMeetingName";
 import { Link, useParams } from "react-router-dom";
 import { SnackBar } from "@/shared/ui/SnackBar";
 import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
+import { lazyWithSpinner } from "@/shared/ui/lazyWithSpinner"
+
+const FormPatchProfile = lazyWithSpinner(() => import("@/features/profile/Form.PatchProfile").then(module => module.FormPatchProfile))
+const FormPatchMeetingSchedule = lazyWithSpinner(() => import("@/features/meeting-management/Form.PatchMeetingSchedule").then(module => module.FormPatchMeetingSchedule))
+const FormPatchMeetingName = lazyWithSpinner(() => import("@/features/meeting-management/Form.PatchMeetingName").then(module => module.FormPatchMeetingName))
 
 interface HOST_SETTING_BOX extends LAYOUT_CHILD {
     hideCallback : () => void

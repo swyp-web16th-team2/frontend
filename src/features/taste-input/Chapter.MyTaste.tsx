@@ -7,8 +7,10 @@ import { BtnClearRecommendReplace } from "@/features/place-search/Button.ClearRe
 import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
 import { SnackBar } from "@/shared/ui/SnackBar";
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
-import { ListRecommandPlaceSearch } from "@/features/place-search/List.RecommandPlaceSearch";
 import { useSpaceFormValidataHook } from "@/entities/space/hooks/useSpaceFormValidataHook";
+import { lazyWithSpinner } from "@/shared/ui/lazyWithSpinner"
+
+const ListRecommandPlaceSearch = lazyWithSpinner(() => import("@/features/place-search/List.RecommandPlaceSearch").then(module => module.ListRecommandPlaceSearch))
 
 export const ChapterMyTaste = () => {
 

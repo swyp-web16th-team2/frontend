@@ -1,15 +1,18 @@
+import { useState } from "react"
 import { twMerge } from "../util/twMerge"
 
 interface SLIDE_ITEM extends CLASS_APPEND_COMPONENT {
-    
+    active?: boolean
 }
 
-export const SlideItem = ({ children, className }:SLIDE_ITEM) => {
+export const SlideItem = ({ children, className, active = true }:SLIDE_ITEM) => {
+    // 처음 방문한 뒤에는 뒤로 이동해도 입력 상태와 취향 목록 순서를 유지한다.
+    const [visited, setVisited] = useState(active)
+    if (active && !visited) setVisited(true)
 
-    
     return (
         <li className={twMerge("shrink-0 w-full h-full", className??"")}>
-            {children}
+            {(active || visited) && children}
         </li>
     )
 }

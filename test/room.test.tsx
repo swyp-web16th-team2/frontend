@@ -81,7 +81,7 @@ test('멤버 프로필 클릭 후 닉네임을 바꾸면 헤더에 반영된다'
   })
   fireEvent.click(screen.getByAltText('하늘 프로필 이미지'))
   expect(screen.queryByText('모임장 전용 메뉴')).toBeNull()
-  expect(button('이걸로 할래요').disabled).toBe(true)
+  expect((await screen.findByRole<HTMLButtonElement>('button', { name: '이걸로 할래요' })).disabled).toBe(true)
   fireEvent.input(screen.getByPlaceholderText(/나만의 닉네임/), { target: { value: '바다' } })
   fireEvent.click(button('이걸로 할래요'))
   expect(await screen.findByAltText('바다 프로필 이미지')).toBeTruthy()
@@ -94,10 +94,10 @@ async function editMeeting(field: '이름' | '날짜') {
     spaceId: 'r', spaceName: data.spaceName, meeting: { ...profileFixture(true).meeting, name: data.meetingName, scheduledAt: data.scheduledAt },
   }))
   fireEvent.click(screen.getByAltText('하늘 프로필 이미지'))
-  expect(screen.getByText('모임장 전용 메뉴')).toBeTruthy()
+  expect(await screen.findByText('모임장 전용 메뉴')).toBeTruthy()
   expect(screen.getByText('새 약속 만들기').getAttribute('href')).toBe('/space/room/r/m/create')
   fireEvent.click(button('약속 ' + field + ' 변경'))
-  expect(button('이걸로 할래요').disabled).toBe(true)
+  expect((await screen.findByRole<HTMLButtonElement>('button', { name: '이걸로 할래요' })).disabled).toBe(true)
   if (field === '이름') {
     fireEvent.input(screen.getByPlaceholderText(/약속 이름을/), { target: { value: '점심' } })
   } else {

@@ -1,46 +1,33 @@
+import type { ComponentType } from 'react'
+import { LoadingSpinner } from '@/shared/ui/LoadingSpinner'
 import { RouterProvider, createBrowserRouter } from 'react-router-dom'
 
 import "./css/globals.css"
 
-import { LayoutWrapper } from './ui/LayoutWrapper'
-
 import IndexPageView from '@/pages/home/IndexPageView'
-import CreateSpaceFormPageView from '@/pages/space-create/CreateSpaceFormPageView'
-import CreateSpaceCompletePageView from '@/pages/space-create/CreateSpaceCompletePageView'
-import MyTasteSpaceFormPageView from '@/pages/space-create/MyTasteSpaceFormPageView'
-import SpaceInvitationPageView from '@/pages/Invitation/SpaceInvitationPageView'
-import SpaceInvitationFormProfilePageView from '@/pages/Invitation/SpaceInvitationFormProfilePageView'
-
-import MyTasteSavedPageView from '@/pages/taste-input/MyTasteSavedPageView'
-import SpaceVotingWatingPageView from '@/pages/Voting/SpaceVotingWatingPageView'
-import SelectedProfilePageView from '@/pages/Invitation/SelectedProfilePageView'
-import { LoaderRandomNickname } from '../entities/nicknames/loader/loader.random.nickname'
-import SpaceInvitationFormMytastePageView from '@/pages/Invitation/SpaceInvitationFormMytastePageView'
-
-import { LoaderSpaceTastesCollection } from '../entities/taste/loader/loader.space.tastes.collection'
 import ErrorPageView from '@/pages/ErrorPageView'
-import SpaceVotingEntrancePageView from '@/pages/Voting/SpaceVotingEntrancePageView'
-import SpaceVotingProgressPageView from '@/pages/Voting/SpaceVotingProgressPageView'
-import SpaceVotingCompletePageView from '@/pages/Voting/SpaceVotingCompletePageView'
-import SpaceVotingCompleteWatingPageView from '@/pages/Voting/SpaceVotingCompleteWatingPageView'
-import { LoaderSpaceHome } from '@/entities/space/loader/loader.space.home'
-import { LoaderSpaceInfo } from '@/entities/space/loader/loader.space.info'
-import { LoaderMyProfile } from '@/entities/profile/loader/loader.my.profile'
-import { LoaderSpaceProfiles } from '@/entities/profile/loader/loader.space.profiles'
-import SpaceVotingCompleteResultPageView from '@/pages/Voting/SpaceVotingCompleteResultPageView'
-import SpaceRoomPageView from '@/pages/Room/SpaceRoomPageView'
-import { SpaceRoomWrapper } from './components/SpaceRoomWrapper'
-import SpaceRoomMapPageView from '@/pages/Room/SpaceRoomMapPageView'
-import SpaceRoomHistoryPageView from '@/pages/Room/SpaceRoomHistoryPageView'
-import SpaceRoomCreateFormPageView from '@/pages/Room/SpaceRoomCreateFormPageView'
-import SpaceVotingConfirmationPageView from '@/pages/Voting/SpaceVotingConfirmationPageView'
+import type { LoaderFunctionArgs } from 'react-router-dom'
+import type { spaceLoaders } from './spaceLoaders'
+
+const spaceLoader = (key: keyof typeof spaceLoaders) => async (args: LoaderFunctionArgs) => {
+    const { spaceLoaders } = await import('./spaceLoaders')
+    return spaceLoaders[key](args)
+}
+
+const lazyPage = (load: () => Promise<{ default: ComponentType }>) => ({
+    Component: async () => (await load()).default,
+})
 
 const App = () => {
     return (
         <RouterProvider router={createBrowserRouter([
             {
                 path : "/",
-                element : <LayoutWrapper/>,
+                hydrateFallbackElement : (
+                    <div className="grid min-h-dvh place-items-center" role="status" aria-label="로딩 중">
+                        <LoadingSpinner/>
+                    </div>
+                ),
                 children : [
                     /** 렌딩 페이지 */
                     {
@@ -50,6 +37,7 @@ const App = () => {
                     /** 모임 관련 */
                     {
                         path : "space",
+                        lazy : { Component: async () => (await import('./ui/LayoutWrapper')).LayoutWrapper },
                         children : [
                             /** 모임 생성 관련*/
                             {
@@ -59,17 +47,17 @@ const App = () => {
                                     /** 닉네임, 모임명 입력 */
                                     {
                                         index : true,
-                                        loader : async () =>  LoaderRandomNickname(),
-                                        element : <CreateSpaceFormPageView/>, 
+                                        loader : spaceLoader('nickname'),
+                                        lazy : lazyPage(() => import('@/pages/space-create/CreateSpaceFormPageView')),
                                     },
                                     {
                                         path : ":roomId",
-                                        loader : async ({params}) => LoaderSpaceInfo(params.roomId as string),
+                                        loader : spaceLoader('info'),
                                         children : [
                                             /** 모임 생성 완료 */
                                             {
                                                 path : "complete",
-                                                element : <CreateSpaceCompletePageView/>
+                                                lazy : lazyPage(() => import('@/pages/space-create/CreateSpaceCompletePageView'))
                                             },
                                             /** 모임 생성 후 내 취향 입력 */
                                             {
@@ -77,11 +65,11 @@ const App = () => {
                                                 children : [
                                                     {
                                                         index : true,
-                                                        element : <MyTasteSpaceFormPageView/>,
+                                                        lazy : lazyPage(() => import('@/pages/space-create/MyTasteSpaceFormPageView')),
                                                     },
                                                     {
                                                         path : "saved",
-                                                        element : <MyTasteSavedPageView/>
+                                                        lazy : lazyPage(() => import('@/pages/taste-input/MyTasteSavedPageView'))
                                                     }
                                                 ]
                                             }
@@ -92,24 +80,18 @@ const App = () => {
                             /** 약속 장소 투표방 관련 */
                             {
                                 path : "voting/:roomId",
-                                loader : async ({params}) => {
-                                    await Promise.all([
-                                        LoaderSpaceInfo(params.roomId as string),
-                                        // LoaderMyProfile(params.roomId as string),
-                                        LoaderSpaceProfiles(params.roomId as string)
-                                    ])
-                                },
+                                loader : spaceLoader('voting'),
                                 children : [
                                     /** 취향 수집중 */
                                     {
                                         path : "wating",
-                                        loader : ({params}) => LoaderSpaceTastesCollection(params.roomId as string),
-                                        element : <SpaceVotingWatingPageView/>
+                                        loader : spaceLoader('tastes'),
+                                        lazy : lazyPage(() => import('@/pages/Voting/SpaceVotingWatingPageView'))
                                     },
                                     /** 투표방 입구 */
                                     {
                                         path : "entrance/:meetingId",
-                                        element : <SpaceVotingEntrancePageView/>
+                                        lazy : lazyPage(() => import('@/pages/Voting/SpaceVotingEntrancePageView'))
                                     },
                                     /** 투표방 */
                                     {
@@ -117,11 +99,11 @@ const App = () => {
                                         children : [
                                             {
                                                 index : true,
-                                                element : <SpaceVotingProgressPageView/>,
+                                                lazy : lazyPage(() => import('@/pages/Voting/SpaceVotingProgressPageView')),
                                             },
                                             {
                                                 path : "complete",
-                                                element : <SpaceVotingCompletePageView/>
+                                                lazy : lazyPage(() => import('@/pages/Voting/SpaceVotingCompletePageView'))
                                             }
                                         ]
                                     },
@@ -132,16 +114,16 @@ const App = () => {
                                             /**  투표 완료 대기방 */
                                             {
                                                 path : "wating",
-                                                element : <SpaceVotingCompleteWatingPageView/>
+                                                lazy : lazyPage(() => import('@/pages/Voting/SpaceVotingCompleteWatingPageView'))
                                             },
                                             /** 투표 장소 확정 방 */
                                             {
                                                 path : "confirm",
-                                                element : <SpaceVotingCompleteResultPageView/>
+                                                lazy : lazyPage(() => import('@/pages/Voting/SpaceVotingCompleteResultPageView'))
                                             },
                                             {
                                                 path : "complete",
-                                                element : <SpaceVotingConfirmationPageView/>
+                                                lazy : lazyPage(() => import('@/pages/Voting/SpaceVotingConfirmationPageView'))
                                             }
                                         ]
                                     }
@@ -150,17 +132,17 @@ const App = () => {
                             /** 모임 초대장 관련 */
                             {
                                 path : "invitation/:roomId",
-                                loader : async ({params}) => LoaderSpaceInfo(params.roomId as string),
+                                loader : spaceLoader('info'),
                                 children : [
                                     /** 초대장 페이지 */
                                     {
-                                        
+
                                         index : true,
-                                        element : <SpaceInvitationPageView/>,
+                                        lazy : lazyPage(() => import('@/pages/Invitation/SpaceInvitationPageView')),
                                     },
                                     {
                                         path : "profiles",
-                                        element : <SelectedProfilePageView/>
+                                        lazy : lazyPage(() => import('@/pages/Invitation/SelectedProfilePageView'))
                                     },
                                     /** 초대 받은 유저가 프로필 정보 및 취향 입력하는 form 페이지 */
                                     {
@@ -168,20 +150,20 @@ const App = () => {
                                         children : [
                                             {
                                                 path : "profile",
-                                                loader : async () =>  LoaderRandomNickname(),
-                                                element : <SpaceInvitationFormProfilePageView/>,
+                                                loader : spaceLoader('nickname'),
+                                                lazy : lazyPage(() => import('@/pages/Invitation/SpaceInvitationFormProfilePageView')),
                                             },
                                             {
                                                 path : "mytaste",
-                                                loader : async ({params}) => LoaderMyProfile(params.roomId as string),
+                                                loader : spaceLoader('profile'),
                                                 children : [
                                                     {
                                                         index : true,
-                                                        element : <SpaceInvitationFormMytastePageView/>,
+                                                        lazy : lazyPage(() => import('@/pages/Invitation/SpaceInvitationFormMytastePageView')),
                                                     },
                                                     {
                                                         path : "saved",
-                                                        element : <MyTasteSavedPageView/>
+                                                        lazy : lazyPage(() => import('@/pages/taste-input/MyTasteSavedPageView'))
                                                     }
                                                 ]
                                             }
@@ -194,34 +176,32 @@ const App = () => {
                                 path : "room/:roomId/:meetingId",
                                 children : [
                                     {
-                                        element : <SpaceRoomWrapper/>,
+                                        lazy : { Component: async () => (await import("./components/SpaceRoomWrapper")).SpaceRoomWrapper },
                                         children : [
                                             /** 모임 홈 */
                                             {
                                                 index : true,
-                                                loader : ({params}) => {
-                                                    return LoaderSpaceHome(params.roomId as string, params.meetingId as string)
-                                                },
-                                                element :  <SpaceRoomPageView/>
+                                                loader : spaceLoader('home'),
+                                                lazy : lazyPage(() => import('@/pages/Room/SpaceRoomPageView'))
                                             },
                                             /** 모임 지도 */
                                             {
                                                 path : "map",
-                                                element : <SpaceRoomMapPageView/>
+                                                lazy : lazyPage(() => import('@/pages/Room/SpaceRoomMapPageView'))
                                             },
                                             /** 모임 히스토리 */
                                             {
                                                 path : "history",
-                                                element : <SpaceRoomHistoryPageView/>
+                                                lazy : lazyPage(() => import('@/pages/Room/SpaceRoomHistoryPageView'))
                                             }
-                                        ]    
+                                        ]
                                     },
                                     {
                                         path : "create",
                                         children : [
                                             {
                                                 index : true,
-                                                element : <SpaceRoomCreateFormPageView/>,
+                                                lazy : lazyPage(() => import('@/pages/Room/SpaceRoomCreateFormPageView')),
                                             },
                                             // {
                                             //     path : "mytaste",
@@ -240,7 +220,7 @@ const App = () => {
                     }
                 ]
             }
-        ], { basename: import.meta.env.BASE_URL })} 
+        ], { basename: import.meta.env.BASE_URL })}
         />
     )
 }

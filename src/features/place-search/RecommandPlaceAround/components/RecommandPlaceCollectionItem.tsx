@@ -2,10 +2,12 @@ import { useState } from "react";
 
 import { Portal } from "@/shared/ui/Portal";
 
-import { RecommandPlaceAroundMap } from "../../../../entities/places/components/RecommandPlaceAroundMap";
 
 import { CardTitle } from "@/entities/voting/ui/Card.Title";
 import { CardInfo } from "@/entities/voting/ui/Card.Info/Card.Info";
+import { lazyWithSpinner } from "@/shared/ui/lazyWithSpinner"
+
+const RecommandPlaceAroundMap = lazyWithSpinner(() => import("@/entities/places/components/RecommandPlaceAroundMap").then(module => module.RecommandPlaceAroundMap))
 
 interface RECOMMAND_PLACE_COLLECTION_ITEM {
     item : ITEM.CANDIDATES   

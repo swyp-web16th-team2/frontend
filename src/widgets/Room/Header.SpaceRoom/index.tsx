@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 
 import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 
-import { LayerHostSetting } from "./layer/Layer.HostSetting";
-import { FormPatchProfile } from "@/features/profile/Form.PatchProfile";
 import { SnackBar } from "@/shared/ui/SnackBar";
 import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
+import { lazyWithSpinner } from "@/shared/ui/lazyWithSpinner"
+
+const LayerHostSetting = lazyWithSpinner(() => import("./layer/Layer.HostSetting").then(module => module.LayerHostSetting))
+const FormPatchProfile = lazyWithSpinner(() => import("@/features/profile/Form.PatchProfile").then(module => module.FormPatchProfile))
 
 export const HeaderSpaceRoom = () => {
 

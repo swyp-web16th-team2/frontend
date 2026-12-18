@@ -4,8 +4,6 @@ import type { Socket } from "socket.io-client"
 
 import { useParams } from "react-router-dom"
 
-import { toPng } from "html-to-image";
-
 import { useSharedLetterStore } from "../store/useSharedLetterStore";
 
 import { SvgKakaoLogo } from "@/shared/icon/svg.kakao";
@@ -15,6 +13,7 @@ import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
 import { Portal } from "@/shared/ui/Portal";
 import { SnackBar } from "@/shared/ui/SnackBar";
 import { SvgCircleCheckedBrandDefault } from "@/shared/icon/svg.circle.checked";
+import { useKakaoShareSdk } from "@/entities/kakaoShared/useKakaoShareSdk";
 import { API_GET_IS_KAKAO_SHARED } from "@/entities/kakaoShared/api/api.get.isKakaoShared";
 import { useSpaceInqueryHook } from "./useSpaceInqueryHook";
 
@@ -53,6 +52,8 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
 }
 
 export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, isOpen, captureLetterPaper } : USE_POPUP_LETTER_SHARED_HOOK) => {
+
+    useKakaoShareSdk(isOpen);
 
     const [sharedSuccessText, SetSharedSuccessText] = useState("");
 
@@ -139,6 +140,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
 
             try {
                 const work = (async () => {
+                    const [{ toPng }] = await Promise.all([import("html-to-image"), document.fonts?.ready]);
                     const capture = (element: HTMLElement) => toPng(element, {
                         pixelRatio: 2,
                         cacheBust: false,
@@ -147,8 +149,6 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
                             boxShadow: "none"
                         }
                     });
-
-                    await document.fonts?.ready;
 
                     const dataUrl = captureLetterPaper
                         ? await captureLetterPaper(capture)

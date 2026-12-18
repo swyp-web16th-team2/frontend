@@ -10,10 +10,10 @@ import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginati
 import { CarouselSlide, SlideItem } from "@/shared/ui/CarouselSlide";
 
 import { ChapterMyStartingPoint } from "@/features/starting-point/Chapter.MyStartingPoint";
-import { ChapterMyTaste } from "@/features/taste-input/Chapter.MyTaste";
 import { BtnSubmitStartingPoint } from "@/features/starting-point/Button.SubmitMyStartingPoint";
-import { BtnSubmitMyTaste } from "@/features/taste-input/Button.SubmitMyTaste";
 // import { useSpaceInqueryHook } from "@/entities/space/(get)/hooks/useSpaceInqueryHook";
+
+import { ChapterMyTaste, BtnSubmitMyTaste } from "@/features/taste-input/LazyMyTasteStep";
 
 export const FormLoopSpaceMyTaste = () => {
 
@@ -49,7 +49,7 @@ export const FormLoopSpaceMyTaste = () => {
                         <SlideItem>
                             <ChapterMyStartingPoint />
                         </SlideItem>
-                        <SlideItem>
+                        <SlideItem active={currentIdx === 2}>
                             <ChapterMyTaste/>
                         </SlideItem>
                     </>

@@ -8,10 +8,14 @@ import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginati
 import { CarouselSlide, SlideItem } from "@/shared/ui/CarouselSlide";
 
 import { ChapterMyProfile } from "@/features/profile/Chapter.MyProfile";
-import { ChapterSpaceInfo } from "@/features/space-form/Chapter.SpaceInfo";
 import { BtnSubmitMyProfile } from "@/features/profile/Button.SubmitMyProfile";
-import { BtnSubmitSpaceInfo } from "@/features/space-form/Button.SubmitSpaceInfo";
 import { useRandomNicknameHook } from "@/entities/nicknames/hooks/useRandomNicknameHook";
+
+import { lazyInline } from "@/shared/ui/lazyWithSpinner";
+
+const loadStep = () => import("@/features/space-form/SpaceInfoStep");
+const ChapterSpaceInfo = lazyInline(() => loadStep().then(step => step.ChapterSpaceInfo));
+const BtnSubmitSpaceInfo = lazyInline(() => loadStep().then(step => step.BtnSubmitSpaceInfo));
 
 export const FormCreateSpace = () => {
 
@@ -48,7 +52,7 @@ export const FormCreateSpace = () => {
                         <SlideItem>
                             <ChapterMyProfile/>
                         </SlideItem>
-                        <SlideItem>
+                        <SlideItem active={currentIdx === 1}>
                             <ChapterSpaceInfo/>
                         </SlideItem>
                     </>

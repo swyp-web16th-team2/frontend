@@ -1,14 +1,12 @@
-import { useRef } from "react"
+import { lazy, Suspense, useRef, useState } from "react"
 
 import { useController, useFormContext } from "react-hook-form"
-import { shift } from "@floating-ui/dom"
-import DatePicker from "react-datepicker"
-
-import "react-datepicker/dist/react-datepicker.css"
-
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner"
 import { Label } from "@/shared/ui/Label"
 import { TextField } from "@/shared/components/TextField"
 import { InputText } from "@/shared/ui/InputText"
+
+const PromiseSchedulePicker = lazy(() => import("./PromiseSchedulePicker"))
 
 const scheduleFormatter = new Intl.DateTimeFormat("ko-KR", {
     year: "numeric",
@@ -24,13 +22,13 @@ export const InputPromiseSchedule = () => {
 
     const { field, fieldState: { error } } = useController({ control, name: "spacePromiseSchedule" });
     
-    const datePickerRef = useRef<DatePicker>(null);
+    const [isPickerOpen, setIsPickerOpen] = useState(false);
     const scheduleInputRef = useRef<HTMLInputElement>(null);
     const selected = field.value ? new Date(field.value) : null;
     const scheduleText = selected ? scheduleFormatter.format(selected) : "";
 
     function openDatePicker() {
-        datePickerRef.current?.setOpen(true);
+        setIsPickerOpen(true);
     }
 
     function OnClickLabelCallback(e: React.MouseEvent<HTMLLabelElement>) {
@@ -63,30 +61,21 @@ export const InputPromiseSchedule = () => {
                         }
                     }}
                 />
-                <DatePicker
-                    ref={datePickerRef}
-                    wrapperClassName="absolute inset-0 pointer-events-none opacity-0"
-                    tabIndex={-1}
-                    customInput={<input inert inputMode="none" />}
-                    preventOpenOnFocus
-                    onCalendarClose={() => {
-                        if (document.activeElement === document.body) {
-                            scheduleInputRef.current?.focus();
-                        }
-                    }}
-                    portalId="promise-schedule-picker"
-                    popperModifiers={[shift({ padding: 12 })]}
-                    selected={selected}
-                    minDate={new Date()}
-                    onChange={(date: Date | null) => {
-                        field.onChange(date?.toISOString() ?? "");
-                        if (date) clearErrors(field.name);
-                    }}
-                    showTimeSelect
-                    timeIntervals={30}
-                    timeFormat="HH:mm"
-                    dateFormat="yyyy-MM-dd HH:mm"
-                />
+                {isPickerOpen && (
+                    <Suspense fallback={<LoadingSpinner className="absolute! right-3 top-2"/>}>
+                        <PromiseSchedulePicker
+                            selected={selected}
+                            onClose={() => {
+                                setIsPickerOpen(false);
+                                if (document.activeElement === document.body) scheduleInputRef.current?.focus();
+                            }}
+                            onChange={date => {
+                                field.onChange(date?.toISOString() ?? "");
+                                if (date) clearErrors(field.name);
+                            }}
+                        />
+                    </Suspense>
+                )}
             </div>
             <InputText errorText={error?.message ?? ""} />
         </>

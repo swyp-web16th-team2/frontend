@@ -13,7 +13,7 @@ import { useVotingTasteCollectionHook } from "@/entities/taste/hooks/useVotingTa
 
 export const VotingWating = () => {
 
-    const { mambers, tasteCollection, canStartVoting } = useVotingTasteCollectionHook();
+    const { mambers, tasteCollection } = useVotingTasteCollectionHook();
 
     const { spaceInquery } = useSpaceInqueryHook();
 
@@ -33,9 +33,10 @@ export const VotingWating = () => {
     const expiredAt = isTimerTestMode ? testExpiredAt : votingAutoStartAt;
     const [expiredDeadline, setExpiredDeadline] = useState<string | null>(null);
     const expired = expiredDeadline === expiredAt;
+    const hasEnoughMembers = (tasteCollection?.completedMembers ?? 0) >= 2;
     const autoStart = expired && tasteCollection?.meetingStatus === "COLLECTING"
         && tasteCollection.meetingId === spaceInquery?.meeting.id
-        && tasteCollection.completedMembers >= 2
+        && hasEnoughMembers
         && tasteCollection.completedMembers < tasteCollection.expectedMembers;
 
     useEffect(() => {
@@ -74,21 +75,13 @@ export const VotingWating = () => {
                 </section>
                 
                 <div className="relative w-full h-[80px] mt-auto pt-[8px]">
-                    <>
-                            
-                        {
-                            me?.profile.isHost ?
-                            <>
-                                <BtnStartVoting key={spaceInquery?.meeting.id} autoStart={autoStart}/>
-                            </>
-                            
-                            : <p className="text-text-secondary text-center text-body">
-                                
-                                {canStartVoting ? "지금부터 리더가 투표를 시작할 수 있어요!" : "다른 멤버들의 취향 입력을 기다리고 있어요!"}
-                            </p>
-                        }
-                    </>
-
+                    {me?.profile.isHost ? (
+                        <BtnStartVoting key={spaceInquery?.meeting.id} autoStart={autoStart} />
+                    ) : (
+                        <p className="text-text-secondary text-center text-body">
+                            {hasEnoughMembers ? "이제 모임장이 투표를 시작할 수 있어요!" : "다른 멤버들의 취향 입력을 기다리고 있어요!"}
+                        </p>
+                    )}
                 </div>
             </div>
         </>
