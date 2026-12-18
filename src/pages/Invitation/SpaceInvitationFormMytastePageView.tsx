@@ -13,7 +13,7 @@ const SpaceInvitationFormMytastePageView = () => {
                 <Inner className="bg-[#fff]">
                     <div className="relative overflow-hidden">
                         <main>
-                            <HeaderInvitationForm btnBackHideIdx={1}/>
+                            <HeaderInvitationForm />
                             <FormInvitationMytaste/>
                             <div id="portal-snackbar"/>
                         </main>

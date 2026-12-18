@@ -4,6 +4,8 @@ import { useShallow } from "zustand/shallow";
 import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginationStore";
 
 import { SvgArrowLeft } from "@/shared/icon/svg.arrow.left";
+import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 
 export const BtnBackChapterFormCreateSpace = () => {
 
@@ -55,7 +57,9 @@ export const BtnBackChapterFormMytaste = () => {
 
 export const BtnBackChapterFormInvitationUser = () => {
 
-    const navigation = useNavigate();
+    const { spaceInquery } = useSpaceInqueryHook();
+
+    const { navigation } = useNavigateHook();
 
     const { currentIdx, SetCurrendIdx } = useSpaceFormPaginationStore(useShallow(state => ({
         currentIdx : state.currentIdx,
@@ -64,11 +68,11 @@ export const BtnBackChapterFormInvitationUser = () => {
 
     function OnClickBackCallback() {
 
-        if(currentIdx === 0) {
-            window.history.length > 1 ? navigation(-1) : navigation("/");
+        if(currentIdx === 2) {
+            SetCurrendIdx(currentIdx-1);
         }
         else {
-            SetCurrendIdx(currentIdx-1);
+            navigation(`/space/invitation/${spaceInquery?.spaceId}/profiles`);
         }
     }
 

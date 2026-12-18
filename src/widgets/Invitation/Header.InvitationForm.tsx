@@ -6,19 +6,13 @@ import { BtnSpaceFormHeaderShare } from "@/features/invitation/Button.SpaceFormH
 import { Pagination } from "@/shared/ui/Pagination";
 import { ButtonReportError } from "@/features/Report-Error/Button.Report.Error";
 
-interface HEADER_INVITATION_PROFILE_FORM {
-    btnBackHideIdx? : number
-}
-
-export const HeaderInvitationForm = ({ btnBackHideIdx } : HEADER_INVITATION_PROFILE_FORM) => {
+export const HeaderInvitationForm = () => {
 
     const currentIdx = useSpaceFormPaginationStore(state => state.currentIdx);
 
     return (
         <header className="sticky top-0 flex justify-between items-center w-full h-[48px] bg-[#fff] z-1">
-            {
-                currentIdx !== btnBackHideIdx && <BtnBackChapterFormInvitationUser/>
-            }
+            <BtnBackChapterFormInvitationUser/>
             <div className="absolute top-1/2 left-1/2 -translate-1/2">
                 <Pagination length={3} idx={currentIdx} />
             </div>
