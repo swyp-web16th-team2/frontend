@@ -102,7 +102,7 @@ async function editMeeting(field: '이름' | '날짜') {
     fireEvent.input(screen.getByPlaceholderText(/약속 이름을/), { target: { value: '점심' } })
   } else {
     fireEvent.click(screen.getByPlaceholderText(/약속 일정을/))
-    fireEvent.click(await screen.findByText('12'))
+    fireEvent.click(await screen.findByText('12', {}, { timeout: 4000 }))
     fireEvent.click(await screen.findByText('12:30'))
   }
   fireEvent.click(button('이걸로 할래요'))

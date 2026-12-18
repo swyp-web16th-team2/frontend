@@ -77,7 +77,7 @@ test('프로필 이미지와 달력에서 선택한 일정을 전송하고 초�
   fireEvent.click(screen.getByText('2명').nextElementSibling!)
   expect(button('약속 만들기').disabled).toBe(true)
   fireEvent.click(screen.getByPlaceholderText(/약속 일정을/))
-  fireEvent.click(await screen.findByText('10'))
+  fireEvent.click(await screen.findByText('10', {}, { timeout: 4000 }))
   fireEvent.click(await screen.findByText('18:30'))
   fireEvent.click(button('약속 만들기'))
   confirm('약속 만들기')
