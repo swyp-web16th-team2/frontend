@@ -1,3 +1,4 @@
+import { copyLibFiles } from "@qwik.dev/partytown/utils"
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import { defineConfig } from 'vite'
@@ -10,6 +11,12 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
+    {
+      name: "copy-partytown",
+      async writeBundle({ dir }) {
+        if (dir) await copyLibFiles(path.resolve(dir, "~partytown"), { debugDir: false })
+      },
+    },
   ],
 
   preview : {
