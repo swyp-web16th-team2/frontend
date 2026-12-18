@@ -14,9 +14,6 @@ importers:
       '@hookform/resolvers':
         specifier: ^7.0.9
         version: 7.0.9(react-hook-form@7.92.0(@types/react@19.3.0)(react@19.3.1))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
-      '@parksuhyun9321/worker-task':
-        specifier: ^1.0.11
-        version: 1.0.11
       '@qwik.dev/partytown':
         specifier: ^1.0.6
         version: 1.0.6
@@ -876,9 +873,6 @@ packages:
     resolution: {integrity: sha512-VPoCAhKvCQTlG7vxqaBXcmuvbh77BfnGXj8g0pbvVXpm1F/R8rDVwqIWcEbMzrI1JvJlm8v7T9uMVQb6UctMRg==}
     cpu: [x64]
     os: [win32]
-
-  '@parksuhyun9321/worker-task@1.0.11':
-    resolution: {integrity: sha512-urV8jOFYXVum4rkwLy5nYe3FtvpzQHJ9yr5N+sEF+ZT35l6LezBjtrn0LEgOG4dnmsejEAqGiULJpzPjdeS9lQ==}
 
   '@pm2/js-api@0.8.1':
     resolution: {integrity: sha512-n9tDOz1ojyDOs05XthEXrLFVQYbbh2oAN19UakLPyEZDrUyEq05h8wIZU8+dNXBQY/KeFlWMLVA76nnX52ofRg==}
@@ -4553,8 +4547,6 @@ snapshots:
 
   '@oxc-resolver/binding-win32-x64-msvc@11.21.2':
     optional: true
-
-  '@parksuhyun9321/worker-task@1.0.11': {}
 
   '@pm2/js-api@0.8.1':
     dependencies:

@@ -1,14 +1,4 @@
-import WorkerTask from '@parksuhyun9321/worker-task'
 import { partytownSnippet } from '@qwik.dev/partytown/integration'
-
-function prepareAnalytics({ id }: { id: string }) {
-    return {
-        src: `https://www.googletagmanager.com/gtag/js?id=${id}`,
-        commands: [['js', new Date()], ['config', id]],
-    }
-}
-
-const analyticsTask = WorkerTask<{ id: string }, ReturnType<typeof prepareAnalytics>>(prepareAnalytics)
 
 declare global {
     interface Window {
@@ -17,17 +7,9 @@ declare global {
     }
 }
 
-export async function initAnalytics() {
+export function initAnalytics() {
     const id = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim()
     if (!import.meta.env.PROD || !id || !/^G-[A-Z0-9]+$/.test(id) || window.gtag) return
-
-    const pending: unknown[][] = []
-    window.gtag = (...args) => pending.push(args)
-    document.addEventListener('click', trackButtonClick, true)
-
-    const { src, commands } = typeof Worker === 'undefined'
-        ? prepareAnalytics({ id })
-        : await analyticsTask.PostMessage({ id }).catch(() => prepareAnalytics({ id }))
 
     window.dataLayer ??= []
     window.gtag = function () {
@@ -35,11 +17,13 @@ export async function initAnalytics() {
         // eslint-disable-next-line prefer-rest-params
         window.dataLayer!.push(arguments)
     }
-    for (const command of [...commands, ...pending]) window.gtag(...command)
+    window.gtag('js', new Date())
+    window.gtag('config', id)
+    document.addEventListener('click', trackButtonClick, true)
 
     const script = document.createElement('script')
     script.type = 'text/partytown'
-    script.src = src
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
     const bootstrap = document.createElement('script')
     bootstrap.textContent = partytownSnippet({
         forward: [['dataLayer.push', { preserveBehavior: true }]],
