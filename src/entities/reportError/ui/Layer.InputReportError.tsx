@@ -16,7 +16,7 @@ import { Portal } from "@/shared/ui/Portal"
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function isUuid(value: string | undefined): value is string {
+function IsUuid(value: string | undefined): value is string {
     return typeof value === "string" && UUID_PATTERN.test(value);
 }
 
@@ -61,8 +61,8 @@ export const LayerInputReportError = ({hideCallback} : { hideCallback : () => vo
             await API_POST_BUG_REPORT({
                 content: reportError,
                 pagePath: pathname,
-                ...(isUuid(roomId) ? { roomId } : {}),
-                ...(isUuid(meetingId) ? { meetingId } : {}),
+                ...(IsUuid(roomId) ? { roomId } : {}),
+                ...(IsUuid(meetingId) ? { meetingId } : {}),
             });
             SetIsReportComplete(true);
         } catch (err) {
