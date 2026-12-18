@@ -329,6 +329,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
 
         popupHideCallback();
         successCallback();
+        
         SetSharedSuccessText("초대장을 공유했어요!");
 
         const timer = setTimeout(() => {
