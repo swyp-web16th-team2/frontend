@@ -53,7 +53,7 @@ test('인원을 반복해 더하고 빼도 2~8명을 벗어나지 않는다', ()
 
 const scheduledAt = '2030-05-10T09:30:00.000Z'
 const values = { myNickname: '하늘', myPassword: '1234', spaceName: '저녁', spaceExpectMembers: 3 }
-const confirm = () => fireEvent.click(within(document.getElementById('portal-root')!).getByText('모임 만들기'))
+const confirm = (name: string) => fireEvent.click(within(document.getElementById('portal-root')!).getByRole('button', { name }))
 
 // 이미지 미리보기부터 생성 완료까지 진행하며 업로드된 사진 URL과 달력에서 고른 시각이 생성 요청에 포함되는지 확인한다.
 test('프로필 이미지와 달력에서 선택한 일정을 전송하고 초대장으로 이동한다', async () => {
@@ -75,7 +75,7 @@ test('프로필 이미지와 달력에서 선택한 일정을 전송하고 초�
   fireEvent.click(await screen.findByText('10'))
   fireEvent.click(await screen.findByText('18:30'))
   fireEvent.click(button('약속 만들기'))
-  confirm()
+  confirm('약속 만들기')
   await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/create/room/complete'))
   expect(api.upload.mock.calls[0][0].get('file')).toBe(file)
   expect(api.create).toHaveBeenCalledWith({
@@ -88,7 +88,7 @@ test('프로필 이미지와 달력에서 선택한 일정을 전송하고 초�
 test('기존 모임에서 새 약속을 만들면 모임 정보를 갱신한다', async () => {
   renderForm(<BtnLoopSubmitSpaceInfo />, { ...values, spacePromiseSchedule: scheduledAt })
   fireEvent.click(button('모임 만들기'))
-  confirm()
+  confirm('모임 만들기')
   await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/create/room/complete?isLoop=true'))
   expect(api.loop).toHaveBeenCalledWith('room', { meetingName: '저녁', scheduledAt, expectedMembers: 3 })
   expect(api.refetch).toHaveBeenCalledOnce()

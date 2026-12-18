@@ -82,7 +82,7 @@ export const BtnSubmitSpaceInfo = () => {
                     contents="약속을 만들면 함께 하고 싶은 멤버에게 공유할 수 있도록 초대장을 만들어 드릴게요!"
                     cancenCallback={() => SetIsAlert(false)}
                     submitCallback={OnClickAlertSubmitCallback}
-                    submitBtnText="모임 만들기"
+                    submitBtnText="약속 만들기"
                     cancelBtnText="취소"
                 />
             </BackgroundLayer>
