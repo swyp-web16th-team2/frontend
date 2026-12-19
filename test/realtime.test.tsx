@@ -219,8 +219,10 @@ test.each([2, 3, 4, 5, 6, 7, 8])('%i명 중 절반이 투표하면 조기 종료
   const view = render(<VotingCompleteWating />)
   expect((await screen.findByRole<HTMLButtonElement>('button', { name: '투표 종료하기' })).disabled).toBe(true)
   expect(screen.getByText(/한 명 더 투표하면/)).toBeTruthy()
+  expect(screen.getByText(/투표를 진행하고 있어요/)).toBeTruthy()
   api.tally = { submittedBallotCount: members, canCloseVoting: true, allMembersVoted: true }
   view.rerender(<VotingCompleteWating />)
+  expect(screen.getByText(/모두 투표를 완료했어요/)).toBeTruthy()
   expect(screen.getByText('투표를 종료해 주세요!')).toBeTruthy()
   fireEvent.click(button('투표 종료하기'))
   fireEvent.click(button('지금 종료하기'))

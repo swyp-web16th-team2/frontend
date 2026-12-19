@@ -33,7 +33,7 @@ export const VotingCompleteWating = () => {
             <section className="min-h-[calc(100dvh-124px)] pt-[20px] text-center">
                 <h2 className="text-title-b" aria-live="polite">
                     {closed ? "투표가 종료됐어요" : `${spaceInquery?.spaceName} 멤버들이`} <br/>
-                    {closed ? "장소 확정을 기다려 주세요" : waitingForHost ? "모두 투표를 완료했어요!" : "투표를 진행하고 있어요"}
+                    {closed ? "장소 확정을 기다려 주세요" : allMembersVoted ? "모두 투표를 완료했어요!" : "투표를 진행하고 있어요"}
                 </h2>
                 <div className="my-[12px_32px]">
                     { !closed && votingEndsAt && <ProgressTimer date={votingEndsAt} label={waitingForHost ? "투표 종료까지" : undefined} /> }
