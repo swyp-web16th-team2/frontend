@@ -27,6 +27,8 @@ export const LayerInputNickname = ({ hideCallback } : LAYER_INPUT_NICK_NAME) => 
 
     const currentValue = useWatch({ control, name : "myNickname" });
 
+    const [ draftNickname, SetDraftNickname ] = useState(() => currentValue ?? "");
+
     const currentUserNickNameLength = useWatch({ control, name : "myNickNameLength" });
 
     /** transition 종료시 이벤트 */
@@ -51,6 +53,7 @@ export const LayerInputNickname = ({ hideCallback } : LAYER_INPUT_NICK_NAME) => 
         if(input) {
             const value = e.currentTarget.value
             input.value = value
+            SetDraftNickname(value);
             setValue("myNickNameLength",value.length);
 
             if(input.classList.contains("border-border-error")) {
@@ -61,6 +64,7 @@ export const LayerInputNickname = ({ hideCallback } : LAYER_INPUT_NICK_NAME) => 
 
     /** input창 비우기 이벤트 */
     function OnClickInputClearCallback() {
+        SetDraftNickname("");
         setValue("myNickNameLength", 0);
     }
 
@@ -71,7 +75,9 @@ export const LayerInputNickname = ({ hideCallback } : LAYER_INPUT_NICK_NAME) => 
 
         if(!input) return
 
-        if(!input.value) {
+        const trimmedValue = input.value.trim();
+
+        if(!trimmedValue) {
             if(!input.classList.contains("border-border-error")) input.classList.add("border-border-error!");
             SetErrorMessage("최대 8자까지 이름을 입력해주세요.");
             return 
@@ -81,7 +87,7 @@ export const LayerInputNickname = ({ hideCallback } : LAYER_INPUT_NICK_NAME) => 
 
         if(errorMessage) SetErrorMessage("");
 
-        setValue("myNickname", input.value);
+        setValue("myNickname", trimmedValue);
         
         SetIsMount(false);
     }
@@ -121,7 +127,7 @@ export const LayerInputNickname = ({ hideCallback } : LAYER_INPUT_NICK_NAME) => 
                     >
                         <>{ !errorMessage && <span>{currentUserNickNameLength??0}/8</span>}</>
                     </InputText>
-                    <Button data-ga-button="닉네임 확정하기" disabled={!inputRef.current?.value} onClick={OnClickNicknameSubmitCallback} className="w-full mt-[20px] text-text-on-brand bg-brand600" type="button">이걸로 할래요</Button>
+                    <Button data-ga-button="닉네임 확정하기" disabled={!draftNickname.trim()} onClick={OnClickNicknameSubmitCallback} className="w-full mt-[20px] text-text-on-brand bg-brand600" type="button">이걸로 할래요</Button>
                 </article>
             </BackgroundLayer>
         </Portal>

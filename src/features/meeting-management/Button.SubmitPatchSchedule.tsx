@@ -12,6 +12,7 @@ export const ButtonSubmitPatchSchedule = ({ hideCallback, analyticsLabel } : { a
     const { isDirty, isSubmitting } = useFormState({ control });
     
     const currentSchedule = useWatch({ control, name: "spacePromiseSchedule" });
+    const currentMeetingName = useWatch({ control, name: "meetingName" });
 
     const { EditSpaceMeeting, isPending } = usePatchSpaceMeetingMutation()
 
@@ -43,7 +44,7 @@ export const ButtonSubmitPatchSchedule = ({ hideCallback, analyticsLabel } : { a
 
     return (
         <>
-            <Button data-ga-button={analyticsLabel} disabled={isSubmitting || !isDirty || !currentSchedule?.trim()} className="w-full text-text-on-brand bg-brand600" type="submit" onClick={handleSubmit(OnClickSubmitCallback)}>
+            <Button data-ga-button={analyticsLabel} disabled={isSubmitting || !isDirty || !currentSchedule?.trim() || (currentMeetingName !== undefined && !currentMeetingName.trim())} className="w-full text-text-on-brand bg-brand600" type="submit" onClick={handleSubmit(OnClickSubmitCallback)}>
                 {
                     isPending ? <LoadingSpinner className="size-[20px]"/> : "이걸로 할래요"
                 }

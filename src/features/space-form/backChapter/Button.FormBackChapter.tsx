@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/shallow";
 
 import { useSpaceFormPaginationStore } from "@/shared/store/useSpaceFormPaginationStore";
@@ -35,6 +35,10 @@ export const BtnBackChapterFormCreateSpace = () => {
 
 export const BtnBackChapterFormMytaste = () => {
 
+    const [ params ] = useSearchParams();
+
+    const isLoop = params.get("isLoop") === "true";
+
     const { currentIdx, SetCurrendIdx } = useSpaceFormPaginationStore(useShallow(state => ({
         currentIdx : state.currentIdx,
         SetCurrendIdx : state.SetCurrentIdx
@@ -45,7 +49,7 @@ export const BtnBackChapterFormMytaste = () => {
         SetCurrendIdx(currentIdx-1);
     }
 
-    if(currentIdx === 2) return <></>
+    if(currentIdx <= (isLoop ? 1 : 2)) return <></>
 
     return (
         
