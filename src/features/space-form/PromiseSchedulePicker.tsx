@@ -3,6 +3,16 @@ import DatePicker from "react-datepicker"
 
 import "react-datepicker/dist/react-datepicker.css"
 
+const TIME_INTERVAL_MINUTES = 30;
+
+function getNextAvailableSlot(base: Date): Date {
+    const next = new Date(base);
+    const totalMinutes = next.getHours() * 60 + next.getMinutes();
+    const nextSlotMinutes = (Math.floor(totalMinutes / TIME_INTERVAL_MINUTES) + 1) * TIME_INTERVAL_MINUTES;
+    next.setHours(0, nextSlotMinutes, 0, 0);
+    return next;
+}
+
 interface PickerProps {
     selected: Date | null
     onClose: () => void
@@ -10,6 +20,8 @@ interface PickerProps {
 }
 
 export default function PromiseSchedulePicker({ selected, onClose, onChange }: PickerProps) {
+    const minDate = getNextAvailableSlot(new Date());
+
     return (
         <DatePicker
             startOpen
@@ -21,10 +33,15 @@ export default function PromiseSchedulePicker({ selected, onClose, onChange }: P
             portalId="promise-schedule-picker"
             popperModifiers={[shift({ padding: 12 })]}
             selected={selected}
-            minDate={new Date()}
-            onChange={onChange}
+            minDate={minDate}
+            openToDate={selected ? undefined : minDate}
+            filterTime={(time: Date) => time.getTime() > Date.now()}
+            onChange={(date: Date | null) => {
+                const nextDate = date && date.getTime() <= Date.now() ? getNextAvailableSlot(new Date()) : date;
+                onChange(nextDate);
+            }}
             showTimeSelect
-            timeIntervals={30}
+            timeIntervals={TIME_INTERVAL_MINUTES}
             timeFormat="HH:mm"
             dateFormat="yyyy-MM-dd HH:mm"
         />

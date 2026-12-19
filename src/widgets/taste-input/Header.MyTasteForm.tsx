@@ -21,7 +21,7 @@ export const HeaderMyTasteForm = () => {
             </div>
             
             <div className="absolute top-1/2 left-1/2 -translate-1/2">
-                <Pagination length={params.get("isLoop") ? 3 : 4} idx={currentIdx} />
+                <Pagination length={params.get("isLoop") === "true" ? 3 : 4} idx={currentIdx} />
             </div>
             
             <div className="flex items-center gap-[12px]">

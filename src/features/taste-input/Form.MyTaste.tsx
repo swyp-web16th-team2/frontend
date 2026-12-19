@@ -19,7 +19,7 @@ export const FormSpaceMyTaste = () => {
 
     const [ params ] = useSearchParams();
 
-    const isLoop = params.get("isLoop");
+    const isLoop = params.get("isLoop") === "true";
 
 
     const method = useForm<FORM.SPACE_INFO_ITEM & FORM.SPACE_TASTE_COLLECTION & FORM.SPACE_STARTING_POINT_ITEM>({
