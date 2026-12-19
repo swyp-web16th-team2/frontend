@@ -1,4 +1,4 @@
-import { HTTPError } from "ky";
+import { showSubmitError } from "@/shared/util/submitError"
 import { Button } from "@/shared/ui/Button"
 import { useFormContext, useFormState, useWatch } from "react-hook-form";
 
@@ -35,9 +35,7 @@ export const ButtonSubmitPatchSchedule = ({ hideCallback, analyticsLabel } : { a
             hideCallback();
         }
         catch(err) {
-            if(err instanceof HTTPError) {
-                alert(`${err.data.code}\n\n${err.data.message}`);
-            }
+            showSubmitError(err)
         }
     }
 

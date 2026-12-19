@@ -23,6 +23,7 @@ const App = () => {
         <RouterProvider router={createBrowserRouter([
             {
                 path : "/",
+                errorElement: <ErrorPageView reload/>,
                 hydrateFallbackElement : (
                     <div className="grid min-h-dvh place-items-center" role="status" aria-label="로딩 중">
                         <LoadingSpinner/>

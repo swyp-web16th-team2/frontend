@@ -1,3 +1,4 @@
+import { isAvailableSchedule, scheduleError } from "@/model/model.space"
 import { lazy, Suspense, useRef, useState } from "react"
 
 import { useController, useFormContext } from "react-hook-form"
@@ -20,7 +21,11 @@ const scheduleFormatter = new Intl.DateTimeFormat("ko-KR", {
 export const InputPromiseSchedule = () => {
     const { control, resetField, clearErrors } = useFormContext<FORM.SPACE_CREATE_ITEM>();
 
-    const { field, fieldState: { error } } = useController({ control, name: "spacePromiseSchedule" });
+    const { field, fieldState: { error } } = useController({
+        control,
+        name: "spacePromiseSchedule",
+        rules: { validate: value => isAvailableSchedule(value) || scheduleError },
+    });
     
     const [isPickerOpen, setIsPickerOpen] = useState(false);
     const scheduleInputRef = useRef<HTMLInputElement>(null);

@@ -84,6 +84,7 @@ test('첫 방문, 재방문, 당일, 다음날의 멤버 안내 문구', () => {
 // 일반 멤버가 프로필을 누르면 모임장 메뉴 없이 닉네임 변경 레이어가 열리고 저장한 이름이 헤더 이미지 설명에 반영돼야 한다.
 test('멤버 프로필 클릭 후 닉네임을 바꾸면 헤더에 반영된다', async () => {
   room(<HeaderSpaceRoom />)
+  expect(screen.getByRole('button', { name: '초대장 공유 열기' })).toBeTruthy()
   vi.mocked(API_PATCH_MY_PROFILE).mockImplementation(async ({ nickname, photoUrl }) => {
     const me = profileFixture(false)
     return { ...me, profile: { ...me.profile, nickname, photoUrl: photoUrl ?? '' } }

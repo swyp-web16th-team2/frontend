@@ -1,3 +1,5 @@
+import { VotingProgress } from "@/widgets/Voting/Voting.Progress"
+import { SubmitErrorToast } from "@/shared/ui/SubmitErrorToast"
 import { BtnLetterShare } from "@/features/invitation/Button.LetterShare"
 import { CardTitle } from "@/entities/voting/ui/Card.Title"
 import { beforeEach, expect, test, vi } from 'vitest'
@@ -363,4 +365,61 @@ test('마감 API와 소켓이 모두 성공해도 결과 페이지로 한 번만
   update('voting_closed')
   await waitFor(() => expect(api.applyVotingClose).toHaveBeenCalledWith(closed))
   expect(api.navigation).toHaveBeenCalledExactlyOnceWith('/space/voting/r/result/m/confirm')
+})
+
+test("미투표자의 화면에서 마감되면 진행 화면을 대기 화면으로 교체한다", () => {
+  api.isHost = false
+  render(<VotingProgress />)
+  expect(screen.queryByText(/1 \/ 0/)).toBeNull()
+  update("voting_closed")
+  expect(api.navigation).toHaveBeenCalledExactlyOnceWith("/space/voting/r/result/m/wating", { replace: true })
+})
+
+test("미투표자가 확정 후 새로고침해도 장소 확인 화면으로 이동한다", () => {
+  api.isHost = false
+  api.tally = { meetingStatus: "CONFIRMED" }
+  render(<VotingProgress />)
+  update("place_confirmed")
+  expect(api.navigation).toHaveBeenCalledExactlyOnceWith("/space/voting/r/result/m/complete", { replace: true })
+})
+
+test("미투표자에게 종료 후 남은 시간이나 전원 투표 문구를 표시하지 않는다", () => {
+  api.isHost = false
+  api.tally = { meetingStatus: "VOTE_CLOSED", votingEndsAt: "2030-05-10T09:30:00Z" }
+  render(<VotingCompleteWating />)
+  expect(screen.getByText(/투표가 종료됐어요/)).toBeTruthy()
+  expect(screen.queryByText(/시간 .*분/)).toBeNull()
+  update("place_confirmed")
+  expect(api.navigation).toHaveBeenCalledWith("/space/voting/r/result/m/complete")
+})
+
+test("투표 통신 실패 시 선택을 유지하고 재시도 안내를 표시한다", async () => {
+  const store = useVotingProgressStore.getState()
+  store.SetVotingTotal(3)
+  store.SelectedVoting(0, "station")
+  api.ballot.mockRejectedValueOnce(new TypeError("Failed to fetch"))
+  render(<><SubmitErrorToast/><ButtonSubmitVoting/></>)
+  fireEvent.click(button("이렇게 투표할게요"))
+  fireEvent.click(button("투표하기"))
+  expect((await screen.findByRole("alert")).textContent).toContain("다시 시도")
+  expect(useVotingProgressStore.getState().currentVoting.get(0)).toBe("station")
+  expect(button("투표하기").disabled).toBe(false)
+  expect(api.navigation).not.toHaveBeenCalled()
+})
+
+test("오프라인에서는 카카오톡으로 이동하지 않고 URL 복사를 안내한다", async () => {
+  const sendDefault = vi.fn()
+  vi.stubGlobal("Kakao", { isInitialized: () => true, Share: { sendDefault } })
+  const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false)
+  try {
+    const { successCallback } = sharePopup()
+    await waitFor(() => expect(button("카카오톡").disabled).toBe(false))
+    fireEvent.click(button("카카오톡"))
+    expect(sendDefault).not.toHaveBeenCalled()
+    expect(screen.getByRole("alert").textContent).toContain("URL 복사")
+    expect(screen.getByDisplayValue(location.origin + "/space/invitation/r")).toBeTruthy()
+    expect(successCallback).not.toHaveBeenCalled()
+  } finally {
+    online.mockRestore()
+  }
 })

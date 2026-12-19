@@ -25,11 +25,13 @@ export const CarouselVotingProgress = () => {
         SetVotingTotal : state.SetVotingTotal
     })));
 
+    // 득표 수만 갱신되면 작성 중인 선택은 유지한다.
+    const candidateIds = JSON.stringify(candidates.map(candidate => candidate.id));
     useEffect(() => {
        SetVotingTotal(candidates.length);
 
        return () => { UnInit() }
-    },[candidates])
+    },[candidateIds, candidates.length, SetVotingTotal, UnInit])
 
     return (
         <>
@@ -43,7 +45,7 @@ export const CarouselVotingProgress = () => {
             >
                 {
                     candidates.map((el, i) => (
-                        <SwiperSlide tag="li" className="flex! flex-col items-center w-[254px]!">
+                        <SwiperSlide key={el.id} tag="li" className="flex! flex-col items-center w-[254px]!">
                             <RecommandPlaceVotingItem idx={i} key={`투표하기-${el.name}-${el.address}-${i}`} item={el as ITEM.CANDIDATES} />                            
                         </SwiperSlide>
                     ))

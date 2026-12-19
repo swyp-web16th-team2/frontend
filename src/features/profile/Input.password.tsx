@@ -59,9 +59,9 @@ export const InputPassword = () => {
                     }}
                     placeholder="숫자 4자리 비밀번호를 입력해 주세요."
                 />
-                <button data-ga-button="비밀번호 표시 전환" type="button" onClick={OnClickPasswordVisible} className="absolute top-1/2 right-0 -translate-1/2">
+                <button aria-label="비밀번호 표시" aria-pressed={isVisible} data-ga-button="비밀번호 표시 전환" type="button" onClick={OnClickPasswordVisible} className="absolute top-1/2 right-0 -translate-1/2">
                     {
-                        isVisible ? <SvgPasswordHide/> : <SvgPasswordShow/>
+                        isVisible ? <SvgPasswordShow/> : <SvgPasswordHide/>
                     }
                 </button>
             </div>

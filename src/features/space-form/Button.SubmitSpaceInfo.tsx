@@ -1,4 +1,5 @@
-import { HTTPError } from "ky";
+import { isAvailableSchedule, scheduleError } from "@/model/model.space"
+import { showSubmitError } from "@/shared/util/submitError"
 import { useState } from "react"
 
 import { useFormContext } from "react-hook-form"
@@ -17,7 +18,7 @@ import { API_POST_PROFILE_IMG } from "@/entities/upload/api/api.profile.img"
 
 export const BtnSubmitSpaceInfo = () => {
 
-    const { getValues } = useFormContext<FORM.SPACE_MY_PROFILE_ITEM & FORM.SPACE_INFO_ITEM>();
+    const { getValues, setError } = useFormContext<FORM.SPACE_MY_PROFILE_ITEM & FORM.SPACE_INFO_ITEM>();
 
     const [ isAlert, SetIsAlert ] = useState(false);
 
@@ -43,6 +44,12 @@ export const BtnSubmitSpaceInfo = () => {
 
             const profileImg = myProfileImg ? await API_POST_PROFILE_IMG(myProfileImg as FormData) : null
 
+            if (!isAvailableSchedule(spacePromiseSchedule)) {
+                SetIsLoadingView(false)
+                setError("spacePromiseSchedule", { message: scheduleError })
+                return
+            }
+
             const data : PARAMS.API_POST_SPACE_CREATE = {
                 spaceName,
                 scheduledAt : spacePromiseSchedule,
@@ -62,9 +69,7 @@ export const BtnSubmitSpaceInfo = () => {
         }
         catch(err) {
             SetIsLoadingView(false);
-            if(err instanceof HTTPError) {
-                alert(`${err.data.code}\n\n${err.data.message}`);
-            }
+            showSubmitError(err)
         }
     }
 

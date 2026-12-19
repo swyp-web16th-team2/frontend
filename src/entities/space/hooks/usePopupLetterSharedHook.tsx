@@ -55,6 +55,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
 
     useKakaoShareSdk(isOpen);
 
+    const [shareError, setShareError] = useState("")
     const [sharedSuccessText, SetSharedSuccessText] = useState("");
 
     const [kakaoSharePrepareState, SetKakaoSharePrepareState] = useState<{ key : string, status : KAKAO_SHARE_PREPARE_STATUS } | null>(null);
@@ -208,16 +209,27 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
 
     /** iOS에서는 클릭 이벤트 안에서 바로 앱 실행 링크로 이동해야 카카오톡이 열리므로, 이미지 캡처·업로드는 클릭 전에 미리 끝내 둡니다. */
     function OnClickKakaoShareCallback(e : React.MouseEvent) {
-        if (!window.Kakao?.Share) {
-            console.log("usePopupLetterSharedHook : Kakao Share SDK가 준비되지 않았습니다.");
-            return;
+        const fallback = "카카오톡 공유가 어려워요. URL 복사를 이용해 주세요."
+        if (navigator.onLine === false || !window.Kakao?.Share) {
+            setShareError(fallback)
+            return
         }
+        setShareError("")
 
         if (e.timeStamp - lastKakaoShareClickAtRef.current < 1000) return;
         lastKakaoShareClickAtRef.current = e.timeStamp;
         kakaoShareRequestedRef.current = true;
         recoveredByGetRef.current = false;
 
+        try {
+            sendInvitation()
+        } catch {
+            kakaoShareRequestedRef.current = false
+            setShareError(fallback)
+        }
+    }
+
+    function sendInvitation() {
         const prepared = preparedKakaoShareRef.current?.key === shareContentKey
             ? preparedKakaoShareRef.current
             : null;
@@ -253,9 +265,10 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
         void PrepareKakaoShare();
     }
 
-    function OnClickUrlCopyCallback() {
-        navigator.clipboard.writeText(shareUrl)
-        .then(() => {
+    async function OnClickUrlCopyCallback() {
+        try {
+            await navigator.clipboard.writeText(shareUrl)
+            setShareError("")
             SetSharedSuccessText("URL을 복사했어요!");
             successCallback();
             popupHideCallback();
@@ -264,17 +277,16 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
                 SetSharedSuccessText("");
                 clearTimeout(timer);
             }, 2000);
-        })
-        .catch(err => {
-            console.log("usePopupLetterSharedHook : clipboard 공유 실패", err)
-            popupHideCallback()
-        })
+        } catch {
+            setShareError("복사할 수 없어요. 아래 주소를 직접 복사해 주세요.")
+        }
     }
 
     /** 백그라운드 레이어 클릭 이벤트(닉네임 버튼 닫기) */
     function OnClickLayerCallback(e : React.MouseEvent<HTMLDivElement>) {
         if(e.target !== e.currentTarget) return
 
+        setShareError("")
         popupHideCallback();
     }
 
@@ -301,6 +313,12 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
                                     <span className="text-text-secondary text-body">URL 복사</span>
                                 </button>
                             </div>
+                            {shareError && (
+                                <div role="alert" className="mt-[16px] text-label">
+                                    <p>{shareError}</p>
+                                    <input aria-label="초대 주소" className="mt-[8px] w-full" readOnly value={shareUrl} onFocus={e => e.target.select()}/>
+                                </div>
+                            )}
                         </article>
                     </BackgroundLayer>
                     {/* {

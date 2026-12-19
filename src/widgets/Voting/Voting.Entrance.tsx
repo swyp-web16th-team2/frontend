@@ -1,3 +1,4 @@
+import { useVotingCompleteSocketHook } from "@/entities/voting/hooks/useVotingCompleteSocketHook"
 import { Link, useParams } from 'react-router-dom';
 
 import { Button } from "@/shared/ui/Button";
@@ -5,6 +6,7 @@ import { Button } from "@/shared/ui/Button";
 import { CarouselRecoomandPlaceAround } from '@/features/place-search/RecommandPlaceAround';
 
 export const VotingEntrance = () => {
+    useVotingCompleteSocketHook(true)
 
     const { roomId, meetingId } = useParams();
 

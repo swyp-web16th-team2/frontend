@@ -1,3 +1,4 @@
+import { BtnSpaceFormHeaderShare } from "@/features/invitation/Button.SpaceFormHeaderShare"
 import { useEffect, useState } from "react";
 
 import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
@@ -38,7 +39,8 @@ export const HeaderSpaceRoom = () => {
 
     return (
         <>
-            <header className="flex justify-end items-center h-[48px]">
+            <header className="flex justify-end items-center gap-[12px] h-[48px]">
+                <BtnSpaceFormHeaderShare/>
                 <button data-ga-button="모임 설정 열기" onClick={OnClickToggleLayer} className="size-[40px] text-text-secondary text-body bg-gray50 border border-border-default rounded-[8px] overflow-hidden">
                     {
                         me?.profile.photoUrl ? <img className="size-full" src={me?.profile.photoUrl} alt={`${me?.profile.nickname} 프로필 이미지`} /> : me?.profile.nickname[0]

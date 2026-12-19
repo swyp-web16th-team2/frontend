@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { HTTPError } from "ky"
+import { showSubmitError } from "@/shared/util/submitError"
 
 
 import { SvgInfo } from "@/shared/icon/svg.info"
@@ -55,9 +55,7 @@ export const ButtonSubmitVoting = () => {
         }
         catch(err) {
             SetIsLoading(false);
-            if(err instanceof HTTPError) {
-                alert(`${err.data.code}\n\n${err.data.message}`);
-            }
+            showSubmitError(err)
         }   
     }
     

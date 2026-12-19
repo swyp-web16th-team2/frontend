@@ -22,20 +22,21 @@ export const VotingCompleteWating = () => {
 
     const onClosed = useVotingCompleteSocketHook();
 
-    const { votingEndsAt: candidateDeadline, allMembersVoted } = useVotingCandidatesHook();
+    const { votingEndsAt: candidateDeadline, allMembersVoted, meetingStatus } = useVotingCandidatesHook();
     const votingEndsAt = candidateDeadline ?? spaceInquery?.meeting.votingEndsAt;
-    const waitingForHost = me?.profile.isHost === false && allMembersVoted;
+    const closed = meetingStatus === "VOTE_CLOSED"
+    const waitingForHost = me?.profile.isHost === false && (allMembersVoted || closed);
 
     return (
         <>
             <HeaderMeetingShare className="bg-brand50" showShare={!waitingForHost}/>
             <section className="min-h-[calc(100dvh-124px)] pt-[20px] text-center">
                 <h2 className="text-title-b" aria-live="polite">
-                    {spaceInquery?.spaceName} 멤버들이 <br/>
-                    {waitingForHost ? "모두 투표를 완료했어요!" : "투표를 진행하고 있어요"}
+                    {closed ? "투표가 종료됐어요" : `${spaceInquery?.spaceName} 멤버들이`} <br/>
+                    {closed ? "장소 확정을 기다려 주세요" : waitingForHost ? "모두 투표를 완료했어요!" : "투표를 진행하고 있어요"}
                 </h2>
                 <div className="my-[12px_32px]">
-                    { votingEndsAt && <ProgressTimer date={votingEndsAt} label={waitingForHost ? "투표 종료까지" : undefined} /> }
+                    { !closed && votingEndsAt && <ProgressTimer date={votingEndsAt} label={waitingForHost ? "투표 종료까지" : undefined} /> }
                 </div>
                 <CarouselVotingCompleteWating/>
             </section>

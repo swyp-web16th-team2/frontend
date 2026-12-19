@@ -50,7 +50,7 @@ export const FormPatchMeetingSchedule = ({ hideCallback, SetSnackBarText } : { h
                         <h2 className="mb-[20px] text-sub-title">
                             언제로 변경할까요?
                         </h2>
-                        <form onSubmit={e => e.preventDefault()} className="[&>_p]:hidden">
+                        <form onSubmit={e => e.preventDefault()} className="[&>p:empty]:hidden">
                             <InputPromiseSchedule/>
                             <div className="mt-[20px]">
                                 <ButtonSubmitPatchSchedule analyticsLabel="약속 날짜 저장" hideCallback={() => {

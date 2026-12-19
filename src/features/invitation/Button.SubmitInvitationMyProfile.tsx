@@ -6,7 +6,7 @@ import { API_POST_PROFILE_IMG } from "@/entities/upload/api/api.profile.img";
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 
 import { Button } from "@/shared/ui/Button";
-import { HTTPError } from "ky";
+import { showSubmitError } from "@/shared/util/submitError"
 import { useFormContext } from "react-hook-form";
 import { useParams } from "react-router-dom";
 
@@ -40,11 +40,7 @@ export const ButtonSubmitInvitationMyProfile = () => {
             navigation(sessionRoute(result.spaceId, result.meeting, "new"))
         }
         catch(err) {
-            if(err instanceof HTTPError) {
-                alert(`${err.data.code}\n\n${err.data.message}`);
-            }
-            
-            // alert("알수없는 에러")
+            showSubmitError(err)
         }
     }
 

@@ -1,3 +1,4 @@
+import { isAvailableSchedule, scheduleError } from "@/model/model.space"
 import { HTTPError } from "ky";
 import { useState } from "react"
 import { useParams } from "react-router-dom"
@@ -16,7 +17,7 @@ import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook"
 
 export const BtnLoopSubmitSpaceInfo = () => {
 
-    const { getValues } = useFormContext<FORM.SPACE_INFO_ITEM>();
+    const { getValues, setError } = useFormContext<FORM.SPACE_INFO_ITEM>();
 
     const { roomId } = useParams();
 
@@ -36,6 +37,12 @@ export const BtnLoopSubmitSpaceInfo = () => {
     async function OnClickAlertSubmitCallback() {
 
         const { spaceName, spaceExpectMembers, spacePromiseSchedule } = getValues();
+
+        if (!isAvailableSchedule(spacePromiseSchedule)) {
+            SetIsComplete(false)
+            setError("spacePromiseSchedule", { message: scheduleError })
+            return
+        }
 
         const data : PARAMS.API_POST_CREATE_SPACE_MEETING = {
             meetingName : spaceName,

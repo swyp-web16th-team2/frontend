@@ -10,14 +10,17 @@ const MyProfileSchemaModel = {
   myProfileImg : z.instanceof(FormData).optional()
 }
 
+export const scheduleError = "현재 시각 이후의 일정을 선택해 주세요."
+export const isAvailableSchedule = (value: string) => Date.parse(value) >= Date.now()
+
 const SpaceInfoSchemaModel = {
   /** 스페이스 명 */
   spaceName : z.string().trim().min(1, "최대 8자까지 이름을 입력해주세요.").min(2, "최소 두자 이상 8자 이하로 입력해주세요.").max(8, "최대 8자까지 입력할 수 있어요."),
 
   /** 약속 일정 */
-  spacePromiseSchedule : z.string().min(1, "약속 일정을 설정해주세요.").transform(date => {
-    return new Date(date).toISOString()
-  }),
+  spacePromiseSchedule : z.string().min(1, "약속 일정을 설정해주세요.")
+    .refine(isAvailableSchedule, scheduleError)
+    .transform(date => new Date(date).toISOString()),
 
   /** 스페이스 멤버 */
   spaceExpectMembers : z.number().min(2, "나를 포함해 최소 2명까지 참여할 수 있어요.").max(8, "나를 포함해 최대 8명까지 참여할 수 있어요."),
