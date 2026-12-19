@@ -1,3 +1,4 @@
+import { meetingDDay } from "@/entities/space/mutation/usePatchSpaceMutation"
 import SpaceRoomPageView from '@/pages/Room/SpaceRoomPageView'
 import { API_GET_SPACE_HOME } from '@/entities/space/api/api.get.space.home'
 import { API_GET_MY_PROFILE } from "@/entities/profile/api/api.get.my.profile"
@@ -97,6 +98,7 @@ test('멤버 프로필 클릭 후 닉네임을 바꾸면 헤더에 반영된다'
 })
 
 async function editMeeting(field: '이름' | '날짜') {
+  if (field === '날짜') localStorage.setItem('space-room:visited:m', 'true')
   room(<><HeaderSpaceRoom /><SectionSpaceInfo /></>, { isHost: true })
   vi.mocked(API_PATCH_SPACE).mockImplementation(async (_, data) => ({
     spaceId: 'r', spaceName: data.spaceName, meeting: { ...profileFixture(true).meeting, name: data.meetingName, scheduledAt: data.scheduledAt },
@@ -118,6 +120,10 @@ async function editMeeting(field: '이름' | '날짜') {
   const date = field === '날짜' ? '2030-05-12T03:30:00.000Z' : scheduledAt
   await waitFor(() => expect(client.getQueryData<ITEM.PROFILE>(profileKey)?.meeting).toMatchObject({ name, scheduledAt: date }))
   await screen.findByText(field === '이름' ? /이번 점심/ : /5월 12일 .*오후 12시/)
+  if (field === '날짜') {
+    expect(screen.getByText(/약속까지 11일 남았어요/)).toBeTruthy()
+    expect(client.getQueryData<ITEM.HOME>([...key, 'home'])?.dDay).toBe(11)
+  }
   expect(API_PATCH_SPACE).toHaveBeenCalledWith('r', { spaceName: '친구들', meetingName: name, scheduledAt: date })
 }
 
@@ -187,4 +193,11 @@ test('신규 모임원의 홈에서 장소 확정 전까지만 10초마다 상�
   expect(screen.getByText(/서울역 에서 만나/)).toBeTruthy()
   await act(async () => { await vi.advanceTimersByTimeAsync(20000) })
   expect(API_GET_SPACE_HOME).toHaveBeenCalledExactlyOnceWith('r')
+})
+
+test('QA-74 한국 시간 12월 19일 밤에 약속을 20일에서 21일로 미루면 1일에서 2일로 바뀐다', () => {
+  const now = Date.parse('2026-12-19T23:59:59+09:00')
+  expect(meetingDDay('2026-12-20T18:00:00+09:00', now)).toBe(1)
+  expect(meetingDDay('2026-12-21T19:00:00+09:00', now)).toBe(2)
+  expect(meetingDDay('2026-12-21T19:00:00+09:00', now + 1000)).toBe(1)
 })

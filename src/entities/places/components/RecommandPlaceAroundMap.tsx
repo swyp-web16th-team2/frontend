@@ -45,18 +45,20 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
     const searchLongitude = draggedCenter?.longitude ?? x;
     const searchLatitude = draggedCenter?.latitude ?? y;
     const { data: originData } = useSearchPlaceAroundHook(place, "ALL", x, y);
-    const { data } = useSearchPlaceAroundHook(place, category, searchLongitude, searchLatitude);
+    const isSearchingFromOrigin = searchLongitude === x && searchLatitude === y;
+    const origin = useMemo(() => ({ x, y }), [x, y]);
+    const { data } = useSearchPlaceAroundHook(place, category, searchLongitude, searchLatitude,
+        isSearchingFromOrigin ? undefined : origin);
     const searchRadiusM = originData?.radiusM;
     const isWithinSearchArea = useCallback((longitude: number, latitude: number) =>
         searchRadiusM !== undefined && isInsideMapSearchArea(x, y, searchRadiusM, longitude, latitude),
     [x, y, searchRadiusM]);
-    const isSearchingFromOrigin = searchLongitude === x && searchLatitude === y;
     const nearbyPlaces = useMemo(() => {
         if (!data) return EMPTY_PLACES;
         if (isSearchingFromOrigin) return data.items;
         return data.items.filter(({ longitude, latitude }) => isWithinSearchArea(longitude, latitude));
     }, [data, isSearchingFromOrigin, isWithinSearchArea]);
-    const totalCount = isSearchingFromOrigin ? data?.totalCount ?? 0 : nearbyPlaces.length;
+    const totalCount = nearbyPlaces.length;
     const selectedPlaceId = focus?.type === "place" ? focus.id : undefined;
     const selectedPlace = nearbyPlaces.find(({ externalPlaceId }) => externalPlaceId === selectedPlaceId);
     const centerTarget = focus?.type === "category" ? nearbyPlaces[0] : selectedPlace;

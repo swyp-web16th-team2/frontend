@@ -1,13 +1,19 @@
 const EARTH_RADIUS_M = 6_371_000;
 const RADIANS = Math.PI / 180;
 
-export function isInsideMapSearchArea(
-    x: number, y: number, radiusM: number, longitude: number, latitude: number,
+export function distanceMeters(
+    x: number, y: number, longitude: number, latitude: number,
 ) {
     const a = Math.sin((latitude - y) * RADIANS / 2) ** 2
         + Math.cos(y * RADIANS) * Math.cos(latitude * RADIANS)
         * Math.sin((longitude - x) * RADIANS / 2) ** 2;
-    return a <= Math.sin(radiusM / EARTH_RADIUS_M / 2) ** 2;
+    return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(Math.min(1, a)));
+}
+
+export function isInsideMapSearchArea(
+    x: number, y: number, radiusM: number, longitude: number, latitude: number,
+) {
+    return distanceMeters(x, y, longitude, latitude) <= radiusM;
 }
 
 export function getMapSearchBoundary(x: number, y: number, radiusM: number) {

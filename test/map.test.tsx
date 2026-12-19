@@ -1,3 +1,5 @@
+import { nearbyWithinWalk } from "@/entities/places/hooks/useSearchPlaceAroundHook"
+import { SectionPlaceAround } from '@/widgets/Room/Section.PlaceAround'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { renderForm, button } from './form'
@@ -10,6 +12,10 @@ vi.mock('@/shared/util/LoadKakaoMaps', () => ({ LoadKakaoMaps: async () => windo
 vi.mock('@/entities/places/api/api.get.places.nearby', () => ({ API_GET_PLACES_NEARBY: vi.fn() }))
 vi.mock('@/entities/space/api/api.get.space.map', () => ({ API_GET_SPACE_MAP: vi.fn() }))
 vi.mock('react-router-dom', () => ({ useParams: () => ({ roomId: 'r' }) }))
+
+vi.mock('@/entities/space/hooks/useSpaceHomeHook', () => ({
+  useSpaceHomeHook: () => ({ roomInfo: { meetingName: '저녁', confirmedPlace: center } }),
+}))
 
 const center = { name: '서울역', address: '서울', longitude: 126.97, latitude: 37.55 }
 function mapData(items: ITEM.ROAD_CONTROL_ITEM[], level?: NonNullable<API_SUCCESS.API_GET_SPACE_MAP['congestion']>['level']): API_SUCCESS.API_GET_SPACE_MAP {
@@ -118,4 +124,28 @@ test('도로통제 목록과 지도 마커에서 상세 정보를 열고 돌아�
   fireEvent.click(marker)
   expect(screen.getByText('한강대로')).toBeTruthy()
   expect(marker.getAttribute('aria-pressed')).toBe('true')
+})
+
+test('QA-66 홈과 더보기에서 도보 10분은 포함하고 11~13분은 제외한다', async () => {
+  const items: ITEM.PLACE_AROUND[] = [10, 11, 12, 13].map(walkMinutes => ({
+    ...center, name: '장소' + walkMinutes, externalPlaceId: String(walkMinutes), category: 'CAFE',
+    categoryDetail: null, phone: null, distanceM: walkMinutes * 50, kakaoPlaceUrl: null, walkMinutes,
+  }))
+  vi.mocked(API_GET_PLACES_NEARBY).mockResolvedValue({ radiusM: 700, totalCount: 20, items })
+  renderForm(<SectionPlaceAround />)
+  await screen.findByText('장소10')
+  expect(screen.queryAllByText(/장소1[123]/)).toHaveLength(0)
+  fireEvent.click(button('주변 추천 장소 더보기'))
+  await screen.findByText('총 1곳')
+  expect(screen.getAllByText('장소10')).toHaveLength(2)
+  expect(screen.queryAllByText(/장소1[123]/)).toHaveLength(0)
+})
+
+test('QA-66 지도 이동 후에도 약속 장소에서 도보 10분 이내인 곳만 남긴다', () => {
+  const items: ITEM.PLACE_AROUND[] = [0.0045, 0.005].map(offset => ({
+    ...center, latitude: center.latitude + offset, externalPlaceId: String(offset), category: 'CAFE',
+    categoryDetail: null, phone: null, distanceM: 50, kakaoPlaceUrl: null, walkMinutes: 1,
+  }))
+  const filtered = nearbyWithinWalk({ radiusM: 700, totalCount: 2, items }, { x: center.longitude, y: center.latitude })
+  expect(filtered.items.map(item => item.walkMinutes)).toEqual([10])
 })
