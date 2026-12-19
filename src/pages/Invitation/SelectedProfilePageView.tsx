@@ -2,6 +2,7 @@ import { ButtonReportError } from "@/features/Report-Error/Button.Report.Error";
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
+import { PopupSurvey } from "@/features/Popup.Survey"
 import { InvitationProfiles } from "@/widgets/Invitation/Invitation.Profiles";
 
 const SelectedProfilePageView = () => {
@@ -18,6 +19,8 @@ const SelectedProfilePageView = () => {
                     </main>
                 </Inner>
             </BackgroundWrapper>
+
+            <PopupSurvey/>
         </>
     )
 }

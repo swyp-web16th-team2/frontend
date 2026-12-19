@@ -9,15 +9,16 @@ import { SvgClose } from "@/shared/icon/svg.close"
 
 import img from "@/assets/character-message.png"
 import { useStorageHook } from "@/shared/hooks/useStorageHook"
-import { Link, useParams } from "react-router-dom"
+import { Link } from "react-router-dom"
+import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook"
 
 export const PopupSurvey = () => {
 
-    const { roomId, meetingId } = useParams();
+    const { spaceInquery } = useSpaceInqueryHook();
 
     const [ isSurver, SetIsSurvey ] = useState(true);
 
-    const { GetLocalStorage, SetLocalStorage, DeleteLocalStorage } = useStorageHook(`moit-today-not-open-${roomId}-${meetingId}`);
+    const { GetLocalStorage, SetLocalStorage, DeleteLocalStorage } = useStorageHook(`moit-today-not-open-${spaceInquery?.spaceId}-${spaceInquery?.meeting.id}`);
 
     const period = new Date(new Date().setHours(24, 0, 0, 0)).toISOString();
     // const period = new Date(Date.now() + 5000).toISOString();
@@ -39,7 +40,7 @@ export const PopupSurvey = () => {
             SetIsSurvey(false);
         }
 
-    },[roomId, meetingId])
+    },[spaceInquery])
 
     return (
         <>
