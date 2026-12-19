@@ -1,9 +1,13 @@
 import { test, expect, vi } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderForm, button } from './form'
 import { ImputMemberCount } from '@/features/space-form/Input.memberCount'
+import { InputPromiseSchedule } from '@/features/space-form/Input.PromiseSchedule'
 import { BtnLoopSubmitSpaceInfo } from '@/features/space-form/Button.LoopSubmitSpaceInfo'
+import { HeaderMyTasteForm } from '@/widgets/taste-input/Header.MyTasteForm'
+import { FormSpaceMyTaste } from '@/features/taste-input/Form.MyTaste'
 
 import { useSpaceFormPaginationStore } from '@/shared/store/useSpaceFormPaginationStore'
 import { FormCreateSpace } from '@/features/space-form/Form.CreateSpace'
@@ -21,7 +25,14 @@ vi.mock('@/entities/space/api/api.post.create.space.meeting', () => ({ API_POST_
 vi.mock('@/entities/upload/api/api.profile.img', () => ({ API_POST_PROFILE_IMG: api.upload }))
 vi.mock('@/shared/hooks/useNavigateHook', () => ({ useNavigateHook: () => ({ navigation: api.navigation, pathname: '/space/create' }) }))
 vi.mock('@/entities/space/hooks/useSpaceInqueryHook', () => ({ useSpaceInqueryHook: () => ({ RefetchSpaceImnquery: api.refetch }) }))
-vi.mock('react-router-dom', () => ({ useParams: () => ({ roomId: 'room' }) }))
+vi.mock('react-router-dom', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('react-router-dom')>()
+  return {
+    ...actual,
+    useParams: () => ({ roomId: 'room' }),
+    useSearchParams: () => [new URLSearchParams(window.location.search)],
+  }
+})
 
 test('최초 스페이스 생성 시 하단 버튼으로 닉네임을 변경할 수 있다', async () => {
   const user = userEvent.setup()
@@ -111,8 +122,8 @@ test('프로필 이미지와 달력에서 선택한 일정을 전송하고 초�
 // 기존 모임 ID로 약속을 추가한 뒤 모임 정보를 다시 조회하고 재모임 초대장 경로로 이동하는지 확인한다.
 test('기존 모임에서 새 약속을 만들면 모임 정보를 갱신한다', async () => {
   renderForm(<BtnLoopSubmitSpaceInfo />, { ...values, spacePromiseSchedule: scheduledAt })
-  fireEvent.click(button('모임 만들기'))
-  confirm('모임 만들기')
+  fireEvent.click(button('약속 만들기'))
+  confirm('약속 만들기')
   await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/create/room/complete?isLoop=true'))
   expect(api.loop).toHaveBeenCalledWith('room', { meetingName: '저녁', scheduledAt, expectedMembers: 3 })
   expect(api.refetch).toHaveBeenCalledOnce()
@@ -120,7 +131,6 @@ test('기존 모임에서 새 약속을 만들면 모임 정보를 갱신한다'
 
 test("오늘은 지난 시간을 막고 내일은 자정부터 선택할 수 있다", async () => {
   vi.setSystemTime(new Date(2030, 4, 10, 14, 12))
-  const { InputPromiseSchedule } = await import("@/features/space-form/Input.PromiseSchedule")
   const form = renderForm(<InputPromiseSchedule />, { spacePromiseSchedule: "" })
   fireEvent.click(screen.getByPlaceholderText(/약속 일정을/))
   fireEvent.click(await screen.findByText("10"))
@@ -140,20 +150,91 @@ test("오늘은 지난 시간을 막고 내일은 자정부터 선택할 수 있
 test("확인창을 열어 둔 동안 약속 시간이 지나면 생성 요청을 차단한다", () => {
   vi.setSystemTime(new Date(Date.parse(scheduledAt) - 1000))
   const form = renderForm(<BtnLoopSubmitSpaceInfo />, { ...values, spacePromiseSchedule: scheduledAt })
-  fireEvent.click(button("모임 만들기"))
+  fireEvent.click(button("약속 만들기"))
   vi.setSystemTime(new Date(Date.parse(scheduledAt) + 1000))
-  confirm("모임 만들기")
+  confirm("약속 만들기")
   expect(api.loop).not.toHaveBeenCalled()
   expect(form.getFieldState("spacePromiseSchedule").error?.message).toContain("현재 시각")
 })
 
 test("23시 30분이 지나면 오늘은 비활성화하고 내일 자정을 허용한다", async () => {
   vi.setSystemTime(new Date(2030, 4, 10, 23, 31))
-  const { InputPromiseSchedule } = await import("@/features/space-form/Input.PromiseSchedule")
   const form = renderForm(<InputPromiseSchedule />, { spacePromiseSchedule: "" })
   fireEvent.click(screen.getByPlaceholderText(/약속 일정을/))
   expect((await screen.findByText("10")).className).toContain("--disabled")
   fireEvent.click(screen.getByText("11"))
   fireEvent.click(await screen.findByText("00:00"))
   expect(new Date(form.getValues("spacePromiseSchedule"))).toEqual(new Date(2030, 4, 11))
+})
+
+// 오늘 날짜에서는 현재 시각 이전 시간을 누를 수 없고, 미래 날짜로 바꿨다가 오늘로 돌아와도 과거 시각이 선택되지 않는다.
+test('약속 일정 선택 시 오늘의 과거 시간은 비활성화되고 선택할 수 없다', async () => {
+  vi.setSystemTime(new Date(2030, 4, 1, 15, 10, 0))
+  const form = renderForm(<InputPromiseSchedule />, { spacePromiseSchedule: '' })
+  fireEvent.click(screen.getByPlaceholderText(/약속 일정을/))
+
+  const pastOption = await screen.findByRole('option', { name: '15:00' }, { timeout: 4000 })
+  const futureOption = screen.getByRole('option', { name: '15:30' })
+  expect(pastOption.getAttribute('aria-disabled')).toBe('true')
+  expect(futureOption.getAttribute('aria-disabled')).toBeNull()
+
+  fireEvent.click(pastOption)
+  expect(form.getValues('spacePromiseSchedule')).toBe('')
+
+  fireEvent.click(screen.getByRole('gridcell', { name: /May 1st, 2030/ }))
+  expect(form.getValues('spacePromiseSchedule')).toBe(new Date(2030, 4, 1, 15, 30, 0).toISOString())
+
+  fireEvent.click(screen.getByRole('gridcell', { name: /May 10th, 2030/ }))
+  const futureMorningOption = screen.getByRole('option', { name: '09:00' })
+  expect(futureMorningOption.getAttribute('aria-disabled')).toBeNull()
+  fireEvent.click(futureMorningOption)
+  expect(form.getValues('spacePromiseSchedule')).toBe(new Date(2030, 4, 10, 9, 0, 0).toISOString())
+
+  fireEvent.click(screen.getByPlaceholderText(/약속 일정을/))
+  fireEvent.click(await screen.findByRole('gridcell', { name: /May 1st, 2030/ }, { timeout: 4000 }))
+  expect(form.getValues('spacePromiseSchedule')).toBe(new Date(2030, 4, 1, 15, 30, 0).toISOString())
+})
+
+// 23시 30분 이후에는 오늘 선택 가능한 시간이 없으므로 오늘 날짜 자체가 비활성화되고 내일 시간부터 선택된다.
+test('23시 30분 이후에는 오늘 날짜가 비활성화되고 내일 시간만 선택할 수 있다', async () => {
+  vi.setSystemTime(new Date(2030, 4, 1, 23, 40, 0))
+  const form = renderForm(<InputPromiseSchedule />, { spacePromiseSchedule: '' })
+  fireEvent.click(screen.getByPlaceholderText(/약속 일정을/))
+
+  const todayCell = await screen.findByRole('gridcell', { name: /May 1st, 2030/ }, { timeout: 4000 })
+  expect(todayCell.getAttribute('aria-disabled')).toBe('true')
+
+  const midnightOption = screen.getByRole('option', { name: '00:00' })
+  expect(midnightOption.getAttribute('aria-disabled')).toBeNull()
+  fireEvent.click(midnightOption)
+  expect(form.getValues('spacePromiseSchedule')).toBe(new Date(2030, 4, 2, 0, 0, 0).toISOString())
+})
+
+test('닉네임 변경 시 공백만 입력하면 저장 버튼이 비활성화된다', async () => {
+  const user = userEvent.setup()
+  render(<FormCreateSpace />)
+  await user.click(button('닉네임 변경하기'))
+  const input = await screen.findByPlaceholderText(/나만의 닉네임/)
+  await user.clear(input)
+  await user.type(input, '   ')
+  expect(button('이걸로 할래요').disabled).toBe(true)
+})
+
+test('재모임(isLoop) 취향 입력 첫 단계에서는 뒤로가기 버튼이 숨겨진다', () => {
+  window.history.replaceState(null, '', '/space/create/room/mytaste?isLoop=true')
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(
+    <QueryClientProvider client={qc}>
+      <HeaderMyTasteForm />
+      <FormSpaceMyTaste />
+    </QueryClientProvider>,
+  )
+  expect(useSpaceFormPaginationStore.getState().currentIdx).toBe(1)
+  expect(screen.queryByRole('button', { name: '뒤로가기' })).toBeNull()
+  expect(screen.getByRole('button', { name: '여기서 출발해요' })).toBeTruthy()
+
+  act(() => useSpaceFormPaginationStore.getState().SetCurrentIdx(2))
+  fireEvent.click(screen.getByRole('button', { name: '뒤로가기' }))
+  expect(useSpaceFormPaginationStore.getState().currentIdx).toBe(1)
+  expect(screen.queryByRole('button', { name: '뒤로가기' })).toBeNull()
 })

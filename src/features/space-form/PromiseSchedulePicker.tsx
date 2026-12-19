@@ -4,26 +4,29 @@ import DatePicker from "react-datepicker"
 
 import "react-datepicker/dist/react-datepicker.css"
 
+const TIME_INTERVAL_MINUTES = 30;
+
+function getNextAvailableSlot(base: Date): Date {
+    const next = new Date(base);
+    const totalMinutes = next.getHours() * 60 + next.getMinutes();
+    const nextSlotMinutes = (Math.floor(totalMinutes / TIME_INTERVAL_MINUTES) + 1) * TIME_INTERVAL_MINUTES;
+    next.setHours(0, nextSlotMinutes, 0, 0);
+    return next;
+}
+
 interface PickerProps {
     selected: Date | null
     onClose: () => void
     onChange: (date: Date | null) => void
 }
 
-const interval = 30
-const slotMs = interval * 60_000
-
-function firstSlot() {
-    return new Date(Math.ceil(Date.now() / slotMs) * slotMs)
-}
-
 export default function PromiseSchedulePicker({ selected, onClose, onChange }: PickerProps) {
-    const [earliest, setEarliest] = useState(firstSlot)
+    const [minDate, setMinDate] = useState(() => getNextAvailableSlot(new Date()));
 
     useEffect(() => {
-        const timer = setTimeout(() => setEarliest(firstSlot()), earliest.getTime() - Date.now() + 1)
-        return () => clearTimeout(timer)
-    }, [earliest])
+        const timer = setTimeout(() => setMinDate(getNextAvailableSlot(new Date())), minDate.getTime() - Date.now());
+        return () => clearTimeout(timer);
+    }, [minDate]);
 
     return (
         <DatePicker
@@ -36,19 +39,15 @@ export default function PromiseSchedulePicker({ selected, onClose, onChange }: P
             portalId="promise-schedule-picker"
             popperModifiers={[shift({ padding: 12 })]}
             selected={selected}
-            minDate={earliest}
-            filterTime={time => time.getTime() >= Date.now()}
+            minDate={minDate}
+            openToDate={selected ? undefined : minDate}
+            filterTime={(time: Date) => time.getTime() > Date.now()}
             onChange={(date: Date | null) => {
-                // 날짜만 바꾸면 이전에 선택한 시각 또는 자정이 그대로 전달된다.
-                const first = firstSlot()
-                if (date && date < first) {
-                    if (date.toDateString() === first.toDateString()) onChange(first)
-                    return
-                }
-                onChange(date)
+                const nextDate = date && date.getTime() <= Date.now() ? getNextAvailableSlot(new Date()) : date;
+                onChange(nextDate);
             }}
             showTimeSelect
-            timeIntervals={interval}
+            timeIntervals={TIME_INTERVAL_MINUTES}
             timeFormat="HH:mm"
             dateFormat="yyyy-MM-dd HH:mm"
         />

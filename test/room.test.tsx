@@ -202,3 +202,12 @@ test('QA-74 한국 시간 12월 19일 밤에 약속을 20일에서 21일로 미�
   expect(meetingDDay('2026-12-21T19:00:00+09:00', now)).toBe(2)
   expect(meetingDDay('2026-12-21T19:00:00+09:00', now + 1000)).toBe(1)
 })
+
+test('약속 이름 변경 시 공백만 입력하면 저장 버튼이 비활성화된다', async () => {
+  room(<><HeaderSpaceRoom /><SectionSpaceInfo /></>, { isHost: true })
+  fireEvent.click(screen.getByAltText('하늘 프로필 이미지'))
+  fireEvent.click(await screen.findByRole('button', { name: '약속 이름 변경' }))
+  const input = await screen.findByPlaceholderText(/약속 이름을/)
+  fireEvent.input(input, { target: { value: '   ' } })
+  expect((screen.getByRole('button', { name: '이걸로 할래요' }) as HTMLButtonElement).disabled).toBe(true)
+})

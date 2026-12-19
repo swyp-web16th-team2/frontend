@@ -67,7 +67,7 @@ export const BtnLoopSubmitSpaceInfo = () => {
     return (
         <>
         {
-            <Button data-ga-button="모임 만들기" onClick={OnClickSubmitCallback} type="button" disabled={!isNextSpaceInfo} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>모임 만들기</Button>
+            <Button data-ga-button="약속 만들기" onClick={OnClickSubmitCallback} type="button" disabled={!isNextSpaceInfo} className={`w-full h-[48px] text-white bg-brand600 rounded-full`}>약속 만들기</Button>
         }
 
 
@@ -75,11 +75,11 @@ export const BtnLoopSubmitSpaceInfo = () => {
                 isComplete && 
                 <BackgroundLayer>
                     <Alert
-                        title="이 모임을 만들까요?"
-                        contents="장소 추천은 최대 1개까지 가능하며, 추천한 장소는 투표 후보로 함께 보여요!"
+                        title="이 약속을 만들까요?"
+                        contents="약속을 만들면 함께 하고 싶은 멤버에게 공유할 수 있도록 초대장을 만들어 드릴게요!"
                         cancenCallback={() => SetIsComplete(false)}
                         submitCallback={OnClickAlertSubmitCallback}
-                        submitBtnText="모임 만들기"
+                        submitBtnText="약속 만들기"
                         cancelBtnText="취소"
                     />
                 </BackgroundLayer>

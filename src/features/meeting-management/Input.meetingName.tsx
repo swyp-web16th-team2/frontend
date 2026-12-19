@@ -14,7 +14,7 @@ export const InputMeetingName = () => {
     return (
         <>
             <Label htmlFor="meetingName" required>약속 이름</Label>
-            <TextField maxLength={8} onInput={OnValueLimit} className={`${errors?.spaceName?.message && "border-border-error!"}`} {...register("meetingName")} id="meetingName" placeholder="약속 이름을 입력해주세요." cancelButtonCallback={() => resetField("meetingName")} />
+            <TextField maxLength={8} onInput={OnValueLimit} className={`${errors?.meetingName?.message && "border-border-error!"}`} {...register("meetingName")} id="meetingName" placeholder="약속 이름을 입력해주세요." cancelButtonCallback={() => resetField("meetingName")} />
             <InputText
                 text="최대 8자까지 입력할 수 있어요"
                 errorText={errors.meetingName?.message??""}
