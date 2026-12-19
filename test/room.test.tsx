@@ -45,10 +45,10 @@ beforeEach(() => {
   client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
 })
 
-function room(children: React.ReactNode, overrides: Partial<Pick<ITEM.HOME, "isHost" | "canEnd">> = {}) {
+function room(children: React.ReactNode, overrides: Partial<Pick<ITEM.HOME, "isHost" | "canEnd">> = {}, profileHost = !!overrides.isHost) {
   const home = { meetingId: 'm', spaceId: 'r', meetingName: '저녁', scheduledAt, dDay: 9, ...overrides }
   client.setQueryData([...key, 'home'], home)
-  client.setQueryData(profileKey, profileFixture(!!home.isHost))
+  client.setQueryData(profileKey, profileFixture(profileHost))
   return render(
     <QueryClientProvider client={client}>
       <MemoryRouter initialEntries={['/space/room/r/m']}>
@@ -115,6 +115,12 @@ async function editMeeting(field: '이름' | '날짜') {
 
 // 이름과 날짜를 각각 수정해 요청에 다른 필드가 유지되고 프로필 캐시와 홈 화면에 변경값이 반영되는지 확인한다.
 test.each(['이름', '날짜'] as const)('모임장 설정에서 약속 %s 변경 후 프로필 정보를 갱신한다', editMeeting)
+
+test.each([false, true])('모임원은 canEnd가 true여도 종료할 수 없다 (홈 isHost %s)', isHost => {
+  room(<SectionSpaceInfo />, { isHost, canEnd: true }, false)
+  expect(screen.queryByText('오늘의 약속 종료')).toBeNull()
+  expect(screen.queryByText(/약속을 종료해 주세요/)).toBeNull()
+})
 
 // 약속 종료 후 홈에서 종료 버튼이 사라지고 히스토리를 다시 조회해 다음 날 공개 안내가 표시되는지 확인한다.
 test('모임장이 약속을 종료하면 홈 상태와 히스토리를 갱신한다', async () => {

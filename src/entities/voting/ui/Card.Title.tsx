@@ -23,7 +23,7 @@ export const CardTitle = ({ sourceType, proposerNicknames, aiCategory } : CARD_I
                 <> 
                     {!aiCategory && <> <SvgSiren/> {proposerNicknames.length > 1 ? `우리 멤버 믿고 가자` : `${proposerNicknames[0]} 믿고 가자`} </>}
                     { aiCategory === "MIDPOINT" && <><SvgSparkle/> 공평한 중간 위치</> }
-                    { aiCategory === "NEARBY" && <><SvgFire/> 제일 핫한</> }
+                    { aiCategory === "NEARBY" && <><SvgFire/> 지금 제일 HOT한</> }
                     { aiCategory === "COMMON_TASTE" && <><SvgHeart/> 우리 취향 천생연분</> }
                 
                 </>

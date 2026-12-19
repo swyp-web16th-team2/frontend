@@ -136,7 +136,9 @@ export const RecommandPlaceAroundMap = ({ place, x, y, hideCallback }: RECOMMAND
                 className="relative w-full h-full z-2"
             >
                 <h2 className="absolute top-[28px] left-1/2 -translate-x-1/2 inline-flex justify-center items-center h-[40px] px-[16px] text-label bg-bg-surface border border-border-default rounded-full z-2">주변 둘러보기</h2>
-                <button data-ga-button="주변 지도 닫기" onClick={hideCallback} className="absolute top-[28px] left-[20px] inline-flex justify-center items-center w-[42px] h-[40px] bg-bg-surface border border-border-default rounded-full z-2">
+                <button type="button" data-ga-button="주변 지도 닫기"
+                    aria-label={selectedPlace ? "주변 장소 목록으로 돌아가기" : "주변 지도 닫기"}
+                    onClick={selectedPlace ? clearSelectedPlace : hideCallback} className="absolute top-[28px] left-[20px] inline-flex justify-center items-center w-[42px] h-[40px] bg-bg-surface border border-border-default rounded-full z-2">
                     <SvgArrowLeft/>
                 </button>
                 <div ref={mapRef} className="h-full w-full" aria-label={`${place} 주변 지도`} />

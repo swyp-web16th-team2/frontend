@@ -83,7 +83,7 @@ export const BtnRecommendPlace = ({ children } : LAYOUT_CHILD) => {
                 <Portal portalId="replace-search-portal">
                     <div className="pointer-events-none fixed inset-0 z-50 mx-auto max-w-[390px] px-[20px]">
                         <div className="relative h-full overflow-hidden">
-                            <section onTransitionEnd={OnTransitionEndCallback} className={`pointer-events-auto absolute inset-0 flex flex-col bg-white starting:-translate-x-full transition-transform duration-200 ease-out ${isRecommendOpen ? "translate-x-0" : "-translate-x-full"}`}>
+                            <section onTransitionEnd={OnTransitionEndCallback} className={`pointer-events-auto absolute inset-0 flex flex-col overflow-y-auto bg-white starting:-translate-x-full transition-transform duration-200 ease-out ${isRecommendOpen ? "translate-x-0" : "-translate-x-full"}`}>
                                 <div className="flex items-center h-[48px]">
                                     <button data-ga-button="장소 추천 뒤로가기" type="button" onClick={() => {
                                         SetIsRecommendOpen(false)
@@ -96,13 +96,13 @@ export const BtnRecommendPlace = ({ children } : LAYOUT_CHILD) => {
                                     멤버들과 함께 방문하고 싶은 <br/>
                                     장소를 알려주세요
                                 </h2>
-                                <SearchBar defaultValue={inputRecommendPlace??""} onInput={OnInputCallback} placeholder="장소를 입력해주세요"/>
-                                <ul className="h-[42px] my-[12px_32px] text-text-secondary text-label [&>li]:relative [&>li]:pl-[19px] [&>li]:break-keep [&>li:before]:content-[''] [&>li:before]:absolute [&>li:before]:top-[8px] [&>li:before]:left-[9px] [&>li:before]:inline-block [&>li:before]:size-[3px] [&>li:before]:bg-text-secondary [&>li:before]:rounded-full">
+                                <SearchBar defaultValue={inputRecommendPlace??""} onInput={OnInputCallback} placeholder="지하철역, 장소 또는 지역을 입력해 주세요"/>
+                                <ul className="min-h-[42px] my-[12px_32px] text-text-secondary text-label [&>li]:relative [&>li]:pl-[19px] [&>li]:break-keep [&>li:before]:content-[''] [&>li:before]:absolute [&>li:before]:top-[8px] [&>li:before]:left-[9px] [&>li:before]:inline-block [&>li:before]:size-[3px] [&>li:before]:bg-text-secondary [&>li:before]:rounded-full">
                                     <li>장소는 최대 1개까지 추천할 수 있어요.</li>
                                     <li>추천한 장소는 투표 후보로 함께 보여요.</li>
                                 </ul>
-                                {children}
-                                <div className="h-[68px] mt-auto">
+                                <div className="relative flex-1 min-h-[100px]">{children}</div>
+                                <div className="h-[68px] shrink-0">
                                     <Button data-ga-button="장소 제안하기" type="button" disabled={!isSelectedRecommandPlace} onClick={() => SetIsSelectedSubmit(true)} className="w-full h-[48px] text-white bg-brand600 rounded-full">이 장소 제안할래요</Button>
                                 </div>
                             </section>

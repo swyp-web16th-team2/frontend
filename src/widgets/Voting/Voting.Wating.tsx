@@ -79,7 +79,7 @@ export const VotingWating = () => {
                         <BtnStartVoting key={spaceInquery?.meeting.id} autoStart={autoStart} />
                     ) : (
                         <p className="text-text-secondary text-center text-body">
-                            {hasEnoughMembers ? "이제 모임장이 투표를 시작할 수 있어요!" : "다른 멤버들의 취향 입력을 기다리고 있어요!"}
+                            {hasEnoughMembers ? "지금부터 리더가 투표를 시작할 수 있어요!" : "다른 멤버들의 취향 입력을 기다리고 있어요!"}
                         </p>
                     )}
                 </div>

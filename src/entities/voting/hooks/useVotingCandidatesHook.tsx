@@ -32,6 +32,7 @@ export const useVotingCandidatesHook = () => {
 
     return {
         candidates : data?.candidates??[],
+        votingEndsAt: data?.votingEndsAt,
         allMembersVoted : data?.allMembersVoted,
         canCloseVoting : data?.canCloseVoting,
         submittedBallotCount : data?.submittedBallotCount??0,

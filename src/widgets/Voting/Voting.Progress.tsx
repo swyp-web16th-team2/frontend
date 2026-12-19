@@ -14,7 +14,7 @@ export const VotingProgress = () => {
 
     const { spaceInquery } = useSpaceInqueryHook();
 
-    const { candidates } = useVotingCandidatesHook();
+    const { candidates, votingEndsAt: candidateDeadline } = useVotingCandidatesHook();
 
     const max = (() => {
         /** 9개 이상 일시 최대 3개 */
@@ -28,7 +28,7 @@ export const VotingProgress = () => {
         
     })()
 
-    const votingEndsAt = spaceInquery?.meeting.votingEndsAt;
+    const votingEndsAt = candidateDeadline ?? spaceInquery?.meeting.votingEndsAt;
 
     return (
         <>

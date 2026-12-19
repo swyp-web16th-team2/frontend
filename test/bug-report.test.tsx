@@ -91,6 +91,7 @@ test('오류 제보 제출 시 현재 경로와 UUID 파라미터를 함께 전�
     })
   })
 
+  expect(screen.getByText('오류 제보를 보냈어요!')).toBeTruthy()
   expect(screen.getByRole('button', { name: '계속해서 모잇 이용하기' })).toBeTruthy()
 })
 
@@ -163,4 +164,11 @@ test('API 요청이 실패하면 오류를 알리고 완료 화면으로 전환�
     )
   })
   expect(screen.queryByRole('button', { name: '계속해서 모잇 이용하기' })).toBeNull()
+})
+
+test('오류 제보 닫기 버튼은 제출 없이 입력창을 닫는다', () => {
+  const hide = vi.fn()
+  renderReportLayer('/space/create', hide)
+  fireEvent.click(screen.getByRole('button', { name: '오류 제보 닫기' }))
+  expect(hide).toHaveBeenCalledOnce()
 })

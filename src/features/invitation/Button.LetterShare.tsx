@@ -17,7 +17,7 @@ export const BtnLetterShare = () => {
 
     const nextUrl = `${roomId}/mytaste${params.get("isLoop") ? "?isLoop=true" : ""}`;
 
-    const { PopupElement, Connect, Disconnect, OnClickKakaoShareCallback, SnackbarElement, isKakaoSharePreparing } = usePopupLetterSharedHook({
+    const { PopupElement, Connect, Disconnect, SnackbarElement } = usePopupLetterSharedHook({
         successCallback : () => SetIsShared(true),
         popupHideCallback : () => SetIsPopup(false),
         isOpen : true,
@@ -37,7 +37,7 @@ export const BtnLetterShare = () => {
             {
                 isShared ? 
                 <div className="relative flex justify-between gap-[8px] mt-auto [&>*]:w-[171px]">
-                    <Button data-ga-button="카카오톡 초대장 공유" onClick={OnClickKakaoShareCallback} disabled={isKakaoSharePreparing} aria-busy={isKakaoSharePreparing} className="text-text-brand bg-brand50 disabled:opacity-40">초대장 공유하기</Button>
+                    <Button data-ga-button="초대장 공유하기" type="button" onClick={OnClickShareCallback} className="text-text-brand bg-brand50">초대장 공유하기</Button>
                     <Button data-ga-button="초대장 다음 단계" as={Link} to={`/space/create/${nextUrl}`} className="text-text-on-brand bg-brand600">다음</Button>
                 </div>
                 :

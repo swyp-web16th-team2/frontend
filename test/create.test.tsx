@@ -23,6 +23,19 @@ vi.mock('@/shared/hooks/useNavigateHook', () => ({ useNavigateHook: () => ({ nav
 vi.mock('@/entities/space/hooks/useSpaceInqueryHook', () => ({ useSpaceInqueryHook: () => ({ RefetchSpaceImnquery: api.refetch }) }))
 vi.mock('react-router-dom', () => ({ useParams: () => ({ roomId: 'room' }) }))
 
+test('최초 스페이스 생성 시 하단 버튼으로 닉네임을 변경할 수 있다', async () => {
+  const user = userEvent.setup()
+  render(<FormCreateSpace />)
+  await user.click(button('닉네임 변경하기'))
+  const input = await screen.findByPlaceholderText(/나만의 닉네임/)
+  await user.clear(input)
+  await user.type(input, '바다')
+  await user.click(button('이걸로 할래요'))
+  fireEvent.transitionEnd(input)
+  expect(screen.queryByPlaceholderText(/나만의 닉네임/)).toBeNull()
+  expect(screen.getByPlaceholderText<HTMLInputElement>(/닉네임을 입력해주세요/).value).toBe('바다')
+})
+
 // 닉네임 입력창을 눌러 레이어를 열고, PIN을 세 자리에서 네 자리로 채웠다가 지울 때 다음 버튼 상태를 확인한다.
 test('닉네임 레이어와 네 자리 PIN에 따라 다음 버튼이 활성화된다', async () => {
   const user = userEvent.setup()

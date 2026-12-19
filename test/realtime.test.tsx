@@ -1,3 +1,5 @@
+import { BtnLetterShare } from "@/features/invitation/Button.LetterShare"
+import { CardTitle } from "@/entities/voting/ui/Card.Title"
 import { beforeEach, expect, test, vi } from 'vitest'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useNavigate, useParams } from 'react-router-dom'
@@ -16,12 +18,15 @@ const socket = vi.hoisted(() => ({
   emit: vi.fn((_event: string, _room: string, ack: (status: { subscribed: boolean }) => void) => ack({ subscribed: true })),
 }))
 type Tally = Partial<Pick<ReturnType<typeof import('@/entities/voting/hooks/useVotingCandidatesHook').useVotingCandidatesHook>,
-  'submittedBallotCount' | 'canCloseVoting' | 'allMembersVoted'>>
+  'submittedBallotCount' | 'canCloseVoting' | 'allMembersVoted' | 'votingEndsAt'>>
 
 const api = vi.hoisted(() => ({
   navigation: vi.fn(), refetch: vi.fn(), start: vi.fn(), ballot: vi.fn(), confirm: vi.fn(),
   collection: { completedMembers: 0, expectedMembers: 4, meetingStatus: 'COLLECTING', meetingId: 'm', votingAutoStartAt: '' },
   isHost: true, members: 4, tally: {} as Tally, close: vi.fn(),
+}))
+vi.mock('@/features/invitation/Button.SpaceFormHeaderShare', () => ({
+  BtnSpaceFormHeaderShare: () => <button>공유하기</button>,
 }))
 vi.mock('socket.io-client', () => ({ io: () => socket }))
 vi.mock('react-router-dom', async original => ({ ...await original(), useParams: vi.fn() }))
@@ -142,7 +147,7 @@ test('모임원은 두 번째 멤버가 입력을 완료하면 모임장의 투�
 
   api.collection.completedMembers = 2
   rerender(<VotingWating />)
-  expect(screen.getByText('이제 모임장이 투표를 시작할 수 있어요!')).toBeTruthy()
+  expect(screen.getByText('지금부터 리더가 투표를 시작할 수 있어요!')).toBeTruthy()
   expect(screen.queryByRole('button', { name: '투표 시작하기' })).toBeNull()
 })
 
@@ -168,6 +173,7 @@ test.each([[2, 1], [4, 1], [5, 2], [8, 2], [9, 3]])('후보 %i개일 때 최대 
   ids.forEach((id, i) => store.SelectedVoting(i, id))
   render(<ButtonSubmitVoting />)
   fireEvent.click(button('이렇게 투표할게요'))
+  expect(screen.getByText(new RegExp('내가 선택한 ' + limit + '곳에'))).toBeTruthy()
   fireEvent.click(button('투표하기'))
   await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/progress/m/complete'))
   expect(api.ballot).toHaveBeenCalledWith('r', 'm', ids.slice(0, limit))
@@ -271,4 +277,42 @@ test.each([3, 4, 5, 6, 7, 8])('%i명 중 과반수가 투표하고 서버가 허
   fireEvent.click(button('지금 종료하기'))
   await waitFor(() => expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/result/m/confirm'))
   expect(api.close).toHaveBeenCalledExactlyOnceWith('r', 'm')
+})
+
+test('모임원은 후보 응답의 마감 시간을 보고 전원 투표 후 장소 확정 안내를 받는다', () => {
+  api.isHost = false
+  api.tally = { votingEndsAt: new Date(Date.now() + 7200000).toISOString(), allMembersVoted: false }
+  const view = render(<VotingCompleteWating />)
+  expect(screen.getByText(/투표 마감까지 02시간 00분/)).toBeTruthy()
+  expect(screen.getByText(/투표를 진행하고 있어요/)).toBeTruthy()
+  update('ballot_updated')
+  expect(api.refetch).toHaveBeenCalledOnce()
+  expect(screen.getByText("공유하기")).toBeTruthy()
+  api.tally.allMembersVoted = true
+  view.rerender(<VotingCompleteWating />)
+  expect(screen.getByText(/모두 투표를 완료했어요/)).toBeTruthy()
+  expect(screen.getByText('리더가 장소를 확정하면 결과를 확인할 수 있어요!')).toBeTruthy()
+  expect(screen.getByText(/투표 종료까지 02시간 00분/)).toBeTruthy()
+  expect(screen.queryByText("공유하기")).toBeNull()
+  expect(screen.queryByText(/다른 멤버들의 투표/)).toBeNull()
+})
+
+test('최초 공유 후에도 카카오톡과 URL 복사를 선택할 수 있다', async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined)
+  vi.stubGlobal('navigator', Object.create(navigator, { clipboard: { value: { writeText } } }))
+  render(<MemoryRouter><BtnLetterShare /></MemoryRouter>)
+  for (let count = 1; count <= 2; count++) {
+    fireEvent.click(button('초대장 공유하기'))
+    expect(button('카카오톡')).toBeTruthy()
+    fireEvent.click(button('URL 복사'))
+    await screen.findByRole('link', { name: '다음' })
+    await waitFor(() => expect(screen.queryByText('URL 복사')).toBeNull())
+    expect(writeText).toHaveBeenCalledTimes(count)
+    expect(writeText).toHaveBeenCalledWith(window.location.origin + '/space/invitation/r')
+  }
+})
+
+test('주변 추천 장소에는 시안의 카테고리 문구가 표시된다', () => {
+  render(<CardTitle sourceType="AI" aiCategory="NEARBY" proposerNicknames={[]} />)
+  expect(screen.getByText('지금 제일 HOT한')).toBeTruthy()
 })

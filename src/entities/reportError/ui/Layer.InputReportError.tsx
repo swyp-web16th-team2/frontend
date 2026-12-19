@@ -42,7 +42,7 @@ export const LayerInputReportError = ({hideCallback} : { hideCallback : () => vo
         if(!isMount) hideCallback();
     }
 
-    /** 백그라운드 레이어 클릭 이벤트(닉네임 버튼 닫기) */
+    /** 백그라운드 레이어 클릭 이벤트(오류 제보 닫기) */
     function OnClickLayerCallback(e : React.MouseEvent<HTMLDivElement>) {
         if(e.target !== e.currentTarget) return
 
@@ -96,7 +96,7 @@ export const LayerInputReportError = ({hideCallback} : { hideCallback : () => vo
                         <form>
                             <div className="relative w-full py-[17px] pl-[17px] pr-[58px] border border-border-default rounded-[8px]">
                                 <textarea {...register("reportError")} className="w-full h-[72px] text-body resize-none custom-scroll outline-none focus:border-border-focus placeholder:text-text-secondary" placeholder={`어떤 문제가 생겼는지 알려주세요.\n예) 투표하기를 눌렀는데, 다음 화면으로 넘어가지 않아요.`} />
-                                <button data-ga-button="오류 제보 닫기" type="button" className="absolute top-[24px] right-[17px]">
+                                <button data-ga-button="오류 제보 닫기" aria-label="오류 제보 닫기" onClick={OnClickContinueCallback} type="button" className="absolute top-[24px] right-[17px]">
                                     <SvgCircleClose className="fill-text-secondary"/>
                                 </button>
                             </div>
@@ -113,10 +113,9 @@ export const LayerInputReportError = ({hideCallback} : { hideCallback : () => vo
                                 <>
                                     <section className="relative flex flex-col justify-center items-center w-full h-[calc(100dvh-80px)] text-center">
                                         <SvgCircleCheckedBrand className="inline-block size-[60px]"/>
-                                        <h2 className="my-[24px_8px] text-text-primary text-title-b">투표를 완료했어요!</h2>
+                                        <h2 className="my-[24px_8px] text-text-primary text-title-b">오류 제보를 보냈어요!</h2>
                                         <p className="text-text-secondary text-body">
-                                            다른 멤버들도 투표를 완료할 때까지 <br/>
-                                            잠시만 기다려주세요!
+                                            알려주신 내용을 확인할게요. 감사합니다!
                                         </p>
                                     </section>
                                     <div className="h-[80px] pt-[12px]">

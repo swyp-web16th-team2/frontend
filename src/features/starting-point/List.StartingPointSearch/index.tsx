@@ -27,7 +27,7 @@ export const ListStartingPointSearch = () => {
 
     return (
         <>
-            <ol className="relative h-[250px] overflow-y-auto unscrollbar [&>li.on]:bg-gray50 [&>li.on>svg]:block [&>li]:cursor-pointer">
+            <ol className="absolute inset-0 overflow-y-auto unscrollbar [&>li.on]:bg-gray50 [&>li.on>svg]:block [&>li]:cursor-pointer">
                 {
                     list.map(page => {
                         if(!page) return <></>

@@ -76,6 +76,10 @@ test('주변 둘러보기에서 지도를 열고 각 카테고리의 장소를 �
     expect(API_GET_PLACES_NEARBY).toHaveBeenCalledWith(category, 126.97, 37.55)
   }
   expect(panTo).toHaveBeenCalledWith({ latitude: 37.55, longitude: 126.97 })
+  fireEvent.click(screen.getByText('ALL 결과'))
+  fireEvent.click(button('주변 장소 목록으로 돌아가기'))
+  expect(screen.getByText('ALL 결과')).toBeTruthy()
+  expect(button('주변 지도 닫기')).toBeTruthy()
 })
 
 // 서버의 혼잡도 네 단계가 각각 올바른 한글 문구로 표시되고 통제 건수가 0이면 목록이 열리지 않아야 한다.

@@ -4,6 +4,7 @@ import { FormatShortPromiseSchedule } from "@/entities/space/lib/formatShortProm
 
 import { SvgSiren2 } from "@/shared/icon/svg.siren";
 import { useSpaceHomeHook } from "@/entities/space/hooks/useSpaceHomeHook";
+import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 import { BtnMeetingClose } from "@/features/meeting-management/BtnMeetingClose";
 
 const meetingDateFormatter = new Intl.DateTimeFormat("sv-SE", {
@@ -13,7 +14,7 @@ const meetingDateFormatter = new Intl.DateTimeFormat("sv-SE", {
     day: "2-digit",
 });
 
-function SpaceInfoHeading({ roomInfo }: { roomInfo: ITEM.HOME }) {
+function SpaceInfoHeading({ roomInfo, canEnd }: { roomInfo: ITEM.HOME; canEnd: boolean }) {
     const visitKey = `space-room:visited:${roomInfo.meetingId}`;
     const [isFirstVisit] = useState(() => localStorage.getItem(visitKey) === null);
 
@@ -21,7 +22,7 @@ function SpaceInfoHeading({ roomInfo }: { roomInfo: ITEM.HOME }) {
         localStorage.setItem(visitKey, "true");
     }, [visitKey]);
 
-    if (roomInfo.isHost && roomInfo.canEnd) {
+    if (canEnd) {
         return (
             <h2 className="text-title-b">
                 즐거운 시간을 보내셨나요?<br/>
@@ -60,11 +61,14 @@ export const SectionSpaceInfo = () => {
 
     const { roomInfo } = useSpaceHomeHook();
 
+    const { me } = useMyProfileHook();
+
     if (!roomInfo) return null;
+    const canEnd = roomInfo.isHost && roomInfo.canEnd && me?.profile.isHost === true && me.profile.spaceId === roomInfo.spaceId;
     
     return (
         <section>
-            <SpaceInfoHeading key={roomInfo.meetingId} roomInfo={roomInfo}/>
+            <SpaceInfoHeading key={roomInfo.meetingId} roomInfo={roomInfo} canEnd={canEnd}/>
             <article className="flex flex-col min-h-[187px] mt-[24px] p-[20px] bg-brand50 rounded-[16px]">
                 <h2 className="order-3 text-title-m break-keep">{roomInfo?.confirmedPlace?.name} 에서 만나!</h2>
                 <p className="order-2 mt-[32px] text-text-secondary text-section">{FormatShortPromiseSchedule(roomInfo?.scheduledAt??"")}</p>
@@ -74,7 +78,7 @@ export const SectionSpaceInfo = () => {
                     </div>
                     <span className="text-text-secondary text-section">{roomInfo?.memberCount}명 참여</span>
                 </div>
-                {roomInfo.canEnd && (
+                {canEnd && (
                     <div className="order-4 w-full mt-[20px]">
                         <BtnMeetingClose/>
                     </div>

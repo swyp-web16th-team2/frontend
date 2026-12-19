@@ -19,6 +19,7 @@ const items: ITEM.SEARCH_PLACE[] = places.map(place => ({ ...place, category: '�
 
 async function search() {
   vi.mocked(API_GET_SEARCH_PLACE).mockResolvedValue({ items, meta: { page: 1, size: 2, isEnd: false, totalCount: 2 } })
+  expect(screen.getByPlaceholderText('지하철역, 장소 또는 지역을 입력해 주세요')).toBeTruthy()
   fireEvent.input(screen.getByRole('textbox'), { target: { value: '서 울' } })
   await screen.findByText('서울역', {}, { timeout: 2000 })
   expect(API_GET_SEARCH_PLACE).toHaveBeenCalledWith('서울', 1)

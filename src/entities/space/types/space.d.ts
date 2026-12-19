@@ -452,7 +452,7 @@ declare global {
             dDay: number;
 
             /** 현재 세션이 모임장인지 여부 */
-            isHost: true;
+            isHost: boolean;
 
             /** 확정 장소. CONFIRMED·ENDED 상태일 때만 값이 있고 확정 전에는 null */
             confirmedPlace: HOME_CONFIRMED_PLACE | null;

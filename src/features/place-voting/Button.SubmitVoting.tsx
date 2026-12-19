@@ -73,7 +73,7 @@ export const ButtonSubmitVoting = () => {
                 <BackgroundLayer>
                     <Alert 
                         title={(votingTotal >= 5 && currentVotingLength < 2) ? "1개만 투표할까요?" : "선택한 장소에 투표할까요?"} 
-                        contents={(votingTotal >= 5 && currentVotingLength < 2) ? "투표하기를 누르면 내가 선택한 1곳에\n투표가 진행돼요." : "투표하기를 누르면 내가 선택한 2곳에 1표씩\n투표가 진행돼요."}
+                        contents={currentVotingLength === 1 ? "투표하기를 누르면 내가 선택한 1곳에\n투표가 진행돼요." : `투표하기를 누르면 내가 선택한 ${currentVotingLength}곳에 1표씩\n투표가 진행돼요.`}
                         cancelBtnText="다시 고르기"
                         submitBtnText={<>{isLoading ? <LoadingSpinner className="size-[20px]"/> : "투표하기"}</>}
                         cancenCallback={() => SetIsSubmit(false)}
