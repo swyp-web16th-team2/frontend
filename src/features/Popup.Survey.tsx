@@ -9,7 +9,7 @@ import { SvgClose } from "@/shared/icon/svg.close"
 
 import img from "@/assets/character-message.png"
 import { useStorageHook } from "@/shared/hooks/useStorageHook"
-import { useParams } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 
 export const PopupSurvey = () => {
 
@@ -59,7 +59,7 @@ export const PopupSurvey = () => {
                         <img className="inline-block w-[140px] h-[120px] my-[40px]" src={img} alt="의견 작성 이미지" />
                         {/* <p className="text-gray600 text-body">소중한 의견으로 모잇이 더 좋아져요!</p> */}
                         <Button data-ga-button="오늘 하루 보지 않기" onClick={OnClickTodayNotOpenCallback} className="w-full rounded-none">오늘 하루 보지 않기</Button>
-                        <Button data-ga-button="의견 작성하기" className="w-full h-[53px] mt-[8px] text-text-brand text-body bg-bg-surface rounded-[16px]">의견 작성하기</Button>
+                        <Button as={Link} target="_blank" to={`https://share.formgrid.com/mOR55aEarnM2qjU0`} data-ga-button="의견 작성하기" className="w-full h-[53px] mt-[8px] text-text-brand text-body bg-bg-surface rounded-[16px]">의견 작성하기</Button>
                     </section>
                 </BackgroundLayer>
             </Portal>
