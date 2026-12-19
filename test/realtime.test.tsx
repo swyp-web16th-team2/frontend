@@ -18,12 +18,12 @@ const socket = vi.hoisted(() => ({
   emit: vi.fn((_event: string, _room: string, ack: (status: { subscribed: boolean }) => void) => ack({ subscribed: true })),
 }))
 type Tally = Partial<Pick<ReturnType<typeof import('@/entities/voting/hooks/useVotingCandidatesHook').useVotingCandidatesHook>,
-  'submittedBallotCount' | 'canCloseVoting' | 'allMembersVoted' | 'votingEndsAt'>>
+  'submittedBallotCount' | 'canCloseVoting' | 'allMembersVoted' | 'votingEndsAt' | 'meetingStatus'>>
 
 const api = vi.hoisted(() => ({
   navigation: vi.fn(), refetch: vi.fn(), start: vi.fn(), ballot: vi.fn(), confirm: vi.fn(),
   collection: { completedMembers: 0, expectedMembers: 4, meetingStatus: 'COLLECTING', meetingId: 'm', votingAutoStartAt: '' },
-  isHost: true, members: 4, tally: {} as Tally, close: vi.fn(),
+  isHost: true, members: 4, tally: {} as Tally, close: vi.fn(), applyVotingClose: vi.fn(),
 }))
 vi.mock('@/features/invitation/Button.SpaceFormHeaderShare', () => ({
   BtnSpaceFormHeaderShare: () => <button>공유하기</button>,
@@ -47,7 +47,7 @@ vi.mock('@/entities/taste/hooks/useVotingTasteCollectionHook', () => ({
   }),
 }))
 vi.mock('@/entities/voting/hooks/useVotingCandidatesHook', () => ({
-  useVotingCandidatesHook: () => ({ ...api.tally, candidates: [], RefetchCandidates: api.refetch, winningCandidates: [{ id: 'winner' }] }),
+  useVotingCandidatesHook: () => ({ ...api.tally, applyVotingClose: api.applyVotingClose, candidates: [], RefetchCandidates: api.refetch, winningCandidates: [{ id: 'winner' }] }),
 }))
 vi.mock('@/entities/voting/api/api.post.voting.close', () => ({ API_POST_VOTING_CLOSE: api.close }))
 vi.mock('@/entities/voting/api/api.post.voting.start', () => ({ API_POST_VOTING_START: api.start }))
@@ -156,9 +156,10 @@ test('멤버는 취향 입력 갱신 후 투표 시작 신호로 입장한다', 
   api.isHost = false
   api.collection = { ...api.collection, completedMembers: 0, votingAutoStartAt: "" }
   const { unmount } = render(<VotingWating />)
+  receive('connect')
   expect(socket.emit).toHaveBeenCalledWith('meeting:collecting:subscribe', 'r', expect.any(Function))
   update('input_updated')
-  expect(api.refetch).toHaveBeenCalledOnce()
+  expect(api.refetch).toHaveBeenCalledTimes(2)
   update('voting_started')
   expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/entrance/m')
   unmount()
@@ -187,9 +188,10 @@ test.each([true, false])('투표 완료 후 대기방과 역할별 소켓 이동
   expect(screen.getByRole('link', { name: '확인' }).getAttribute('href')).toBe('/space/voting/r/result/m/wating')
   render(<VotingCompleteWating />)
   if (!isHost) expect(screen.getByText('다른 멤버들의 투표를 기다리고 있어요!')).toBeTruthy()
+  receive('connect')
   expect(socket.emit).toHaveBeenCalledWith('meeting:collecting:subscribe', 'r', expect.any(Function))
   update('ballot_updated')
-  expect(api.refetch).toHaveBeenCalledOnce()
+  expect(api.refetch).toHaveBeenCalledTimes(2)
   expect(api.navigation).not.toHaveBeenCalled()
   update('voting_closed')
   if (isHost) expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/result/m/confirm')
@@ -315,4 +317,50 @@ test('최초 공유 후에도 카카오톡과 URL 복사를 선택할 수 있다
 test('주변 추천 장소에는 시안의 카테고리 문구가 표시된다', () => {
   render(<CardTitle sourceType="AI" aiCategory="NEARBY" proposerNicknames={[]} />)
   expect(screen.getByText('지금 제일 HOT한')).toBeTruthy()
+})
+
+test('재연결 시 다시 구독하고 다른 회차 이벤트를 무시한 뒤 마감 상태를 복구한다', () => {
+  const view = render(<VotingCompleteWating />)
+  receive('connect')
+  receive('connect')
+  expect(socket.emit).toHaveBeenCalledTimes(2)
+  expect(api.refetch).toHaveBeenCalledTimes(2)
+  receive('meeting:collecting:updated', { spaceId: 'r', meetingId: 'old', trigger: 'voting_closed' })
+  expect(api.navigation).not.toHaveBeenCalled()
+  api.tally = { meetingStatus: 'VOTE_CLOSED' }
+  view.rerender(<VotingCompleteWating />)
+  update('voting_closed')
+  expect(api.navigation).toHaveBeenCalledExactlyOnceWith('/space/voting/r/result/m/confirm')
+})
+
+test('9개 후보 중 남은 선택 수를 표시하고 투표 요청 중에는 재제출을 막는다', async () => {
+  const store = useVotingProgressStore.getState()
+  store.SetVotingTotal(9)
+  store.SelectedVoting(0, 'a')
+  render(<ButtonSubmitVoting />)
+  expect(screen.getByText(/2개 더 투표/)).toBeTruthy()
+  act(() => store.SelectedVoting(1, 'b'))
+  expect(screen.getByText(/1개 더 투표/)).toBeTruthy()
+  fireEvent.click(button('이렇게 투표할게요'))
+  expect(screen.getByText('2개만 투표할까요?')).toBeTruthy()
+  let finish!: () => void
+  api.ballot.mockImplementationOnce(() => new Promise<void>(resolve => { finish = resolve }))
+  const submit = button('투표하기')
+  fireEvent.click(submit)
+  expect(submit.disabled).toBe(true)
+  fireEvent.click(submit)
+  expect(api.ballot).toHaveBeenCalledExactlyOnceWith('r', 'm', ['a', 'b'])
+  await act(async () => finish())
+})
+
+test('마감 API와 소켓이 모두 성공해도 결과 페이지로 한 번만 이동한다', async () => {
+  api.tally = { canCloseVoting: true }
+  const closed = { meetingId: 'm', meetingStatus: 'VOTE_CLOSED' }
+  api.close.mockResolvedValueOnce(closed)
+  render(<VotingCompleteWating />)
+  fireEvent.click(await screen.findByRole('button', { name: '투표 종료하기' }))
+  fireEvent.click(button('지금 종료하기'))
+  update('voting_closed')
+  await waitFor(() => expect(api.applyVotingClose).toHaveBeenCalledWith(closed))
+  expect(api.navigation).toHaveBeenCalledExactlyOnceWith('/space/voting/r/result/m/confirm')
 })

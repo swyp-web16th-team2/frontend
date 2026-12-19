@@ -27,7 +27,7 @@ export const CarouselVotingCompleteResult = () => {
                 slidesPerView="auto"
                 spaceBetween={20}
                 centeredSlides={true}
-                onSwiper={swiper => swiperRef.current = swiper}
+                onSwiper={swiper => { swiperRef.current = swiper; SetTargetIdx(swiper.activeIndex) }}
                 onSlideChange={swiper => {
                     SetTargetIdx(swiper.activeIndex);
                     SetSwiperIdx(swiper.activeIndex)
@@ -36,7 +36,7 @@ export const CarouselVotingCompleteResult = () => {
                 {
                     winningCandidates.map((item) => {
                         return (
-                            <SwiperSlide tag="li" className="flex! flex-col items-center w-[254px]!">
+                            <SwiperSlide key={item.id} tag="li" className="flex! flex-col items-center w-[254px]!">
                                 <div className='h-[40px] mb-[18px]'>
                                     {
                                         item.voteStatus &&

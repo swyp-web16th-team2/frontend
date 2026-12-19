@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { TasteInputTimer } from "@/entities/space/ui/TasteInputTimer";
 
@@ -19,7 +19,7 @@ export const VotingWating = () => {
 
     const { me } = useMyProfileHook();
 
-    const { Connect, Disconnect } = useVotingTasteCollectionSocketHook();
+    useVotingTasteCollectionSocketHook();
 
     /** 테스트를 위한 블래그 (true 일시 10초후 타이머 종료) */
     const [isTimerTestMode] = useState(false);
@@ -38,13 +38,6 @@ export const VotingWating = () => {
         && tasteCollection.meetingId === spaceInquery?.meeting.id
         && hasEnoughMembers
         && tasteCollection.completedMembers < tasteCollection.expectedMembers;
-
-    useEffect(() => {
-        Connect();
-        return () => {
-            Disconnect()
-        }
-    },[]);
 
     return (
         <>

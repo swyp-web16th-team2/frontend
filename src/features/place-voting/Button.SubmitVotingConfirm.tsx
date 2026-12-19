@@ -13,6 +13,7 @@ import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 
 export const ButtonSubmitVotingConfirm = () => {
 
+    const [pending, setPending] = useState(false);
     const [ isPopup, SetIsPopup ] = useState(false);
 
     const { roomId, meetingId } = useParams();
@@ -24,15 +25,19 @@ export const ButtonSubmitVotingConfirm = () => {
     const targetIdx = useConfirmVotingStore(state => state.targetIdx);
 
     async function OnClickSubmitCallback() {
+        const target = winningCandidates[targetIdx];
+        if (!roomId || !meetingId || !target || pending) return;
+        setPending(true);
         try {
             SetIsPopup(false);
 
-            await API_POST_VOTING_CONFIRM(roomId as string, meetingId as string, winningCandidates[targetIdx].id);
+            await API_POST_VOTING_CONFIRM(roomId, meetingId, target.id);
 
             navigation(`/space/room/${roomId}/${meetingId}`)
 
         }
         catch(err) {
+            setPending(false);
             if(err instanceof HTTPError) {
                 alert(`${err.data.code}\n\n${err.data.message}`);
             }
@@ -41,7 +46,7 @@ export const ButtonSubmitVotingConfirm = () => {
 
     return (
         <>
-            <Button data-ga-button="약속 장소 확정하기" onClick={() => SetIsPopup(true)} className="w-full text-text-on-brand bg-brand600">이 장소로 확정할게요!</Button>
+            <Button data-ga-button="약속 장소 확정하기" disabled={pending || !winningCandidates[targetIdx]} onClick={() => SetIsPopup(true)} className="w-full text-text-on-brand bg-brand600">이 장소로 확정할게요!</Button>
 
             {
                 isPopup && 

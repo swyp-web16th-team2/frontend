@@ -9,9 +9,9 @@ import { Alert } from "@/shared/ui/Alert";
 import { useVotingCandidatesHook } from "@/entities/voting/hooks/useVotingCandidatesHook";
 import { VotingLoadingView } from "@/entities/voting/ui/VotingLoadingView";
 import { API_POST_VOTING_CLOSE } from "@/entities/voting/api/api.post.voting.close";
-import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 
-export const ButtonSubmitVotingClose = () => {
+
+export const ButtonSubmitVotingClose = ({ onClosed }: { onClosed: () => void }) => {
 
     const { roomId, meetingId } = useParams();
 
@@ -19,18 +19,18 @@ export const ButtonSubmitVotingClose = () => {
 
     const [ isLoadingView, SetIsLoadingView ] = useState(false);
 
-    const { canCloseVoting } = useVotingCandidatesHook();
+    const { canCloseVoting, applyVotingClose } = useVotingCandidatesHook();
 
-    const { navigation} = useNavigateHook();
 
     async function OnClickSubmitCallback() {
+        if (!roomId || !meetingId || !canCloseVoting || isLoadingView) return;
         try {
             SetIsPopup(false);
             SetIsLoadingView(true);
 
-            await API_POST_VOTING_CLOSE(roomId as string, meetingId as string);
-
-            navigation(`/space/voting/${roomId}/result/${meetingId}/confirm`)
+            const closed = await API_POST_VOTING_CLOSE(roomId, meetingId);
+            await applyVotingClose(closed);
+            onClosed();
         }
         catch(err) {
             SetIsLoadingView(false);
@@ -42,7 +42,7 @@ export const ButtonSubmitVotingClose = () => {
 
     return (
         <>
-            <Button data-ga-button="투표 종료하기" onClick={() => SetIsPopup(true)} disabled={!canCloseVoting} className="w-full text-text-on-brand bg-brand600">투표 종료하기</Button>
+            <Button data-ga-button="투표 종료하기" onClick={() => SetIsPopup(true)} disabled={!canCloseVoting || isLoadingView} className="w-full text-text-on-brand bg-brand600">투표 종료하기</Button>
 
             {
                 isPopup && 

@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { API_GET_VOTING_CANDIDATES } from '@/entities/voting/api/api.get.voting.candidates';
 
@@ -8,10 +8,31 @@ export const useVotingCandidatesHook = () => {
 
     const { roomId, meetingId } = useParams();
 
-    const { data, isLoading, refetch } = useQuery({
-        queryKey : [import.meta.env.VITE_SPACE_QUERY_KEY, roomId, meetingId, "candidates"],
+    const client = useQueryClient();
+    const queryKey = [import.meta.env.VITE_SPACE_QUERY_KEY, roomId, meetingId, "candidates"];
+    const { data, isLoading, isFetching, refetch } = useQuery({
+        queryKey,
         queryFn : () => API_GET_VOTING_CANDIDATES(roomId as string)
     })
+
+    async function applyVotingClose(closed: API_SUCCESS.API_POST_VOTING_CLOSE) {
+        if (closed.meetingId !== meetingId || !closed.result) {
+            await refetch();
+            return;
+        }
+        // 마감 전에 시작한 조회가 최종 집계를 덮어쓰지 않게 한다.
+        await client.cancelQueries({ queryKey, exact: true });
+        const updated = client.setQueryData<API_SUCCESS.API_GET_SPACE_CANDIDATES>(queryKey, previous =>
+            previous?.meetingId === meetingId ? {
+                ...previous,
+                meetingStatus: closed.meetingStatus,
+                votingEndedAt: closed.votingEndedAt,
+                result: closed.result,
+                canCloseVoting: false,
+            } : undefined
+        );
+        if (!updated) await refetch();
+    }
 
     const result = data?.result;
     const winningCandidates = (data?.candidates ?? [])
@@ -31,6 +52,9 @@ export const useVotingCandidatesHook = () => {
         : '최다 득표';
 
     return {
+        applyVotingClose,
+        isFetching,
+        meetingStatus: data?.meetingId === meetingId ? data?.meetingStatus : undefined,
         candidates : data?.candidates??[],
         votingEndsAt: data?.votingEndsAt,
         allMembersVoted : data?.allMembersVoted,

@@ -1,5 +1,4 @@
 import { HeaderMeetingShare } from "@/widgets/Room/Header.MeetingShare";
-import { useEffect } from "react";
 
 import { CarouselVotingCompleteWating } from "@/features/place-voting/VotingCompleteWating";
 import { NotifyText } from "@/entities/voting/ui/NotifyText";
@@ -21,13 +20,7 @@ export const VotingCompleteWating = () => {
 
     const { spaceInquery } = useSpaceInqueryHook();
 
-    const { Connect, Disconnect } = useVotingCompleteSocketHook();
-
-    useEffect(() => {
-        Connect();
-
-        return () => { Disconnect() }
-    },[])
+    const onClosed = useVotingCompleteSocketHook();
 
     const { votingEndsAt: candidateDeadline, allMembersVoted } = useVotingCandidatesHook();
     const votingEndsAt = candidateDeadline ?? spaceInquery?.meeting.votingEndsAt;
@@ -51,7 +44,7 @@ export const VotingCompleteWating = () => {
                     me?.profile.isHost ? 
                     <div className="relative h-full">
                         <NotifyText/>
-                        <ButtonSubmitVotingClose/>
+                        <ButtonSubmitVotingClose onClosed={onClosed}/>
                     </div>
                     :
                     <p className="text-text-secondary text-center text-body" aria-live="polite">

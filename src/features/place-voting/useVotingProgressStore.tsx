@@ -1,5 +1,9 @@
 import { create } from 'zustand'
 
+export function votingLimit(count: number) {
+    return count >= 9 ? 3 : count >= 5 ? 2 : 1
+}
+
 interface USE_VOTING_PROGRESS_STORE {
     currentVoting : Map<number, string>;
     votingTotal : number
@@ -17,14 +21,7 @@ export const useVotingProgressStore = create<USE_VOTING_PROGRESS_STORE>(( set ) 
         set(prev => {
             const obj = {...prev};
 
-            /** 9개 이상 일시 최대 3개 */
-            if(obj.votingTotal >= 9 && obj.currentVoting.size === 3) return obj
-
-            /** 5개 이상 8개 이하 일시 최대 2개 */
-            if(obj.votingTotal >= 5 && obj.votingTotal <= 8 && obj.currentVoting.size === 2) return obj
-
-            /** 4개 이하 일시 최대 1개 */
-            if(obj.votingTotal <= 4 && obj.currentVoting.size === 1) return obj
+            if (obj.currentVoting.size >= votingLimit(obj.votingTotal)) return prev
 
             obj.currentVoting.set(i, id);
 

@@ -8,7 +8,7 @@ import { SectionSpaceInfo } from "@/widgets/Room/Section.SpaceInfo"
 
 const SpaceRoomPageView = () => {
 
-    const { roomInfo } = useSpaceHomeHook();
+    const { roomInfo } = useSpaceHomeHook(true);
 
     return (
         <main className="h-full">
@@ -16,7 +16,12 @@ const SpaceRoomPageView = () => {
             <HeaderSpaceRoom/>
             <div className="h-[calc(100%-48px)] pb-[20px] overflow-y-auto">
                 {
-                    roomInfo?.status === "ENDED" ? 
+                    roomInfo?.status === "VOTE_CLOSED" ?
+                    <section className="flex h-full flex-col items-center justify-center text-center" role="status">
+                        <h2 className="text-title-b">투표가 종료됐어요!</h2>
+                        <p className="mt-[12px] text-text-secondary">리더가 장소를 확정하면 결과를 확인할 수 있어요!</p>
+                    </section>
+                    : roomInfo?.status === "ENDED" ?
                     <section className="flex flex-col h-full justify-center items-center text-center">
                         <SvgCalrendarDefault2/>
                         {

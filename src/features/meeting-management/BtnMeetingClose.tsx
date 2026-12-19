@@ -13,17 +13,19 @@ export const BtnMeetingClose = () => {
 
     const { roomInfo } = useSpaceHomeHook();
 
-    const { CloseMeeting } = useMutationMeeting();
+    const { CloseMeeting, isPending } = useMutationMeeting();
 
     async function OnClickMeetingCloseCallback() {
         try {
-            if (!roomInfo?.isHost || !roomInfo.canEnd) return
+            if (isPending || !roomInfo?.isHost || !roomInfo.canEnd) return
             await CloseMeeting(roomInfo)
             SetIspopup(false)
         }
         catch(err) {
             if(err instanceof HTTPError) {
-                alert(`${err.data.code}\n\n${err.data.message}`);
+                alert(err.data?.message ?? "약속 종료에 실패했어요.");
+            } else {
+                alert(err instanceof Error ? err.message : "약속 종료에 실패했어요.");
             }
         }
     }
@@ -34,7 +36,7 @@ export const BtnMeetingClose = () => {
             {
                 isPopup && 
                 <BackgroundLayer>
-                    <Alert 
+                    <Alert pending={isPending}
                         title="이번 약속을 종료할까요?" 
                         contents={`종료하면 멤버 홈에서도 약속 정보가 사라져요.\n오늘 약속은 다음 날 부터 히스토리에서 확인할 수 있어요!`}
                         cancelBtnText="취소"

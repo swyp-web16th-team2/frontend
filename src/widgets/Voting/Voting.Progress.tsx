@@ -1,6 +1,6 @@
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 import { CarouselVotingProgress } from "@/features/place-voting/VotingProgress";
-import { useVotingProgressStore } from "@/features/place-voting/useVotingProgressStore";
+import { useVotingProgressStore, votingLimit } from "@/features/place-voting/useVotingProgressStore";
 import { ProgressTimer } from "@/entities/space/ui/ProgressTimer";
 import { useVotingCandidatesHook } from "@/entities/voting/hooks/useVotingCandidatesHook";
 
@@ -16,17 +16,7 @@ export const VotingProgress = () => {
 
     const { candidates, votingEndsAt: candidateDeadline } = useVotingCandidatesHook();
 
-    const max = (() => {
-        /** 9개 이상 일시 최대 3개 */
-        if(candidates.length >= 9) return 3
-
-        /** 5개 이상 8개 이하 일시 최대 2개 */
-        if(candidates.length >= 5 && candidates.length <= 8) return 2
-
-        /** 4개 이하 일시 최대 1개 */
-        if(candidates.length <= 4) return 1
-        
-    })()
+    const max = votingLimit(candidates.length);
 
     const votingEndsAt = candidateDeadline ?? spaceInquery?.meeting.votingEndsAt;
 

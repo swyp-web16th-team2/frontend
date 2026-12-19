@@ -1,3 +1,6 @@
+import SpaceRoomPageView from '@/pages/Room/SpaceRoomPageView'
+import { API_GET_SPACE_HOME } from '@/entities/space/api/api.get.space.home'
+import { API_GET_MY_PROFILE } from "@/entities/profile/api/api.get.my.profile"
 import { beforeEach, expect, test, vi } from 'vitest'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
@@ -15,6 +18,11 @@ vi.mock('@/entities/profile/api/api.patch.my.profile', () => ({ API_PATCH_MY_PRO
 vi.mock('@/entities/space/api/api.patch.space', () => ({ API_PATCH_SPACE: vi.fn() }))
 vi.mock('@/entities/space/api/api.post.space.meeting.close', () => ({ API_POST_SPACE_MEETING_CLOSE: vi.fn() }))
 vi.mock('@/entities/space/api/api.get.space.history', () => ({ API_GET_SPACE_HISTORY: vi.fn() }))
+
+vi.mock('@/entities/profile/api/api.get.my.profile', () => ({ API_GET_MY_PROFILE: vi.fn() }))
+
+vi.mock('@/entities/space/api/api.get.space.home', () => ({ API_GET_SPACE_HOME: vi.fn() }))
+vi.mock('@/entities/places/hooks/useSearchPlaceAroundHook', () => ({ useSearchPlaceAroundHook: () => ({}) }))
 
 const key = [import.meta.env.VITE_SPACE_QUERY_KEY, 'r', 'm']
 const profileKey = [import.meta.env.VITE_PROFILE_QUERY_KEY, 'r']
@@ -45,7 +53,7 @@ beforeEach(() => {
   client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
 })
 
-function room(children: React.ReactNode, overrides: Partial<Pick<ITEM.HOME, "isHost" | "canEnd">> = {}, profileHost = !!overrides.isHost) {
+function room(children: React.ReactNode, overrides: Partial<Pick<ITEM.HOME, "isHost" | "canEnd" | "status">> = {}, profileHost = !!overrides.isHost) {
   const home = { meetingId: 'm', spaceId: 'r', meetingName: '저녁', scheduledAt, dDay: 9, ...overrides }
   client.setQueryData([...key, 'home'], home)
   client.setQueryData(profileKey, profileFixture(profileHost))
@@ -122,10 +130,23 @@ test.each([false, true])('모임원은 canEnd가 true여도 종료할 수 없다
   expect(screen.queryByText(/약속을 종료해 주세요/)).toBeNull()
 })
 
+test('종료 확인 직전에 세션이 모임원으로 바뀌면 종료 요청을 보내지 않는다', async () => {
+  vi.mocked(API_GET_MY_PROFILE).mockResolvedValueOnce(profileFixture(false))
+  const notify = vi.fn()
+  vi.stubGlobal('alert', notify)
+  room(<SectionSpaceInfo />, { isHost: true, canEnd: true })
+  fireEvent.click(button('오늘의 약속 종료'))
+  fireEvent.click(button('약속 종료하기'))
+  await waitFor(() => expect(notify).toHaveBeenCalled())
+  expect(API_POST_SPACE_MEETING_CLOSE).not.toHaveBeenCalled()
+  await waitFor(() => expect(screen.queryByText('오늘의 약속 종료')).toBeNull())
+})
+
 // 약속 종료 후 홈에서 종료 버튼이 사라지고 히스토리를 다시 조회해 다음 날 공개 안내가 표시되는지 확인한다.
 test('모임장이 약속을 종료하면 홈 상태와 히스토리를 갱신한다', async () => {
   vi.setSystemTime(new Date(endedAt))
   vi.mocked(API_GET_SPACE_HISTORY).mockResolvedValueOnce({ spaceId: 'r', items: [] }).mockResolvedValueOnce({ spaceId: 'r', items: [meeting] })
+  vi.mocked(API_GET_MY_PROFILE).mockResolvedValueOnce(profileFixture(true))
   vi.mocked(API_POST_SPACE_MEETING_CLOSE).mockResolvedValue({ meetingId: 'm', status: 'ENDED', endedAt })
   room(<><SectionSpaceInfo /><SpaceRoomHistoryPageView /></>, { isHost: true, canEnd: true })
   await screen.findByText('아직 종료된 약속이 없어요')
@@ -149,4 +170,21 @@ test('종료일에는 숨기고 한국 시간 다음날 자정에 히스토리 �
   act(() => vi.advanceTimersByTime(1000))
   expect(screen.getByText('저녁')).toBeTruthy()
   expect(screen.getByText('3명 참여')).toBeTruthy()
+})
+
+test('신규 모임원의 홈에서 장소 확정 전까지만 10초마다 상태를 확인한다', async () => {
+  vi.useFakeTimers()
+  const confirmed: ITEM.HOME = {
+    meetingId: 'm', spaceId: 'r', spaceName: '친구들', meetingName: '저녁', memberCount: 3,
+    status: 'CONFIRMED', scheduledAt, dDay: 9, isHost: false, canEnd: false, endedAt: null,
+    confirmedPlace: meeting.confirmedPlace,
+  }
+  vi.mocked(API_GET_SPACE_HOME).mockResolvedValueOnce(confirmed)
+  room(<SpaceRoomPageView />, { isHost: false, status: 'VOTE_CLOSED' })
+  expect(screen.getByText(/리더가 장소를 확정하면/)).toBeTruthy()
+  expect(screen.queryByText(/주변에 이런 곳/)).toBeNull()
+  await act(async () => { await vi.advanceTimersByTimeAsync(10020) })
+  expect(screen.getByText(/서울역 에서 만나/)).toBeTruthy()
+  await act(async () => { await vi.advanceTimersByTimeAsync(20000) })
+  expect(API_GET_SPACE_HOME).toHaveBeenCalledExactlyOnceWith('r')
 })
