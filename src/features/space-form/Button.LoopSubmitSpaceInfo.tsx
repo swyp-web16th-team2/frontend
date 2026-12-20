@@ -1,5 +1,5 @@
 import { isAvailableSchedule, scheduleError } from "@/model/model.space"
-import { HTTPError } from "ky";
+import { showSubmitError } from "@/shared/util/submitError"
 import { useState } from "react"
 import { useParams } from "react-router-dom"
 
@@ -58,9 +58,7 @@ export const BtnLoopSubmitSpaceInfo = () => {
             navigation(`/space/create/${newSpace?.spaceId}/complete?isLoop=true`);
         }
         catch(err) {
-            if(err instanceof HTTPError) {
-                alert(`${err.data.code}\n\n${err.data.message}`);
-            }
+            showSubmitError(err)
         }
     }
 

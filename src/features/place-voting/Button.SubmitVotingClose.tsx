@@ -1,4 +1,4 @@
-import { HTTPError } from "ky";
+import { showSubmitError } from "@/shared/util/submitError"
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -34,9 +34,7 @@ export const ButtonSubmitVotingClose = ({ onClosed }: { onClosed: () => void }) 
         }
         catch(err) {
             SetIsLoadingView(false);
-            if(err instanceof HTTPError) {
-                alert(`${err.data.code}\n\n${err.data.message}`);
-            }
+            showSubmitError(err)
         }
     }
 

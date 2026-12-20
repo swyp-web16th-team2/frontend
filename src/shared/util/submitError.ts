@@ -6,11 +6,14 @@ export const useSubmitError = create<{ message: string; revision: number }>(() =
     revision: 0,
 }))
 
+export class MeetingCloseError extends Error {}
+
 export function showSubmitError(error: unknown) {
     const data = error instanceof HTTPError ? error.data : undefined
-    const message = data && typeof data === "object" && "message" in data &&
+    const message = error instanceof MeetingCloseError ? error.message
+        : data && typeof data === "object" && "message" in data &&
         typeof data.message === "string" && data.message.trim()
         ? data.message
-        : "저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요."
+        : "잠시 후 다시 시도해 주세요."
     useSubmitError.setState(state => ({ message, revision: state.revision + 1 }))
 }

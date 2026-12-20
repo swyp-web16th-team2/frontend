@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { HTTPError } from "ky";
+import { showSubmitError } from "@/shared/util/submitError"
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useParams } from "react-router-dom";
@@ -66,12 +66,7 @@ export const LayerInputReportError = ({hideCallback} : { hideCallback : () => vo
             });
             SetIsReportComplete(true);
         } catch (err) {
-            if (err instanceof HTTPError) {
-                const errorData = err.data as { code?: string; message?: string } | undefined;
-                alert(`${errorData?.code ?? "ERROR"}\n\n${errorData?.message ?? "잠시 후 다시 시도해 주세요."}`);
-                return;
-            }
-            alert("잠시 후 다시 시도해 주세요.");
+            showSubmitError(err)
         }
     }
 

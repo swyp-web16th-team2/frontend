@@ -1,3 +1,4 @@
+import { SubmitErrorToast } from "@/shared/ui/SubmitErrorToast"
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { HTTPError } from 'ky'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
@@ -17,6 +18,7 @@ beforeEach(() => {
 function renderReportLayer(initialEntry: string, hideCallback = vi.fn()) {
   return render(
     <MemoryRouter initialEntries={[initialEntry]}>
+      <SubmitErrorToast/>
       <Routes>
         <Route
           path="/space/voting/:roomId/progress/:meetingId"
@@ -142,7 +144,6 @@ test('API 요청이 실패하면 오류를 알리고 완료 화면으로 전환�
     },
   )
   vi.spyOn(CLIENT_API, 'post').mockRejectedValue(httpError)
-  const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
 
   renderReportLayer('/space/create')
 
@@ -158,11 +159,7 @@ test('API 요청이 실패하면 오류를 알리고 완료 화면으로 전환�
     fireEvent.click(submitButton)
   })
 
-  await waitFor(() => {
-    expect(alertSpy).toHaveBeenCalledWith(
-      'TOO_MANY_REQUESTS\n\n요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',
-    )
-  })
+  expect((await screen.findByRole('alert')).textContent).toBe('요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.')
   expect(screen.queryByRole('button', { name: '계속해서 모잇 이용하기' })).toBeNull()
 })
 
