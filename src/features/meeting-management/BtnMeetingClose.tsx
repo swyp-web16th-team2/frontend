@@ -1,4 +1,4 @@
-import { HTTPError } from "ky";
+import { showSubmitError } from "@/shared/util/submitError"
 import { useState } from "react";
 
 import { useSpaceHomeHook } from "@/entities/space/hooks/useSpaceHomeHook";
@@ -22,11 +22,7 @@ export const BtnMeetingClose = () => {
             SetIspopup(false)
         }
         catch(err) {
-            if(err instanceof HTTPError) {
-                alert(err.data?.message ?? "약속 종료에 실패했어요.");
-            } else {
-                alert(err instanceof Error ? err.message : "약속 종료에 실패했어요.");
-            }
+            showSubmitError(err)
         }
     }
 

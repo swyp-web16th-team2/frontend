@@ -1,4 +1,4 @@
-import { HTTPError } from "ky";
+import { showSubmitError } from "@/shared/util/submitError"
 import { useState } from "react"
 import { useParams } from "react-router-dom";
 
@@ -38,9 +38,7 @@ export const ButtonSubmitVotingConfirm = () => {
         }
         catch(err) {
             setPending(false);
-            if(err instanceof HTTPError) {
-                alert(`${err.data.code}\n\n${err.data.message}`);
-            }
+            showSubmitError(err)
         }
     }
 

@@ -1,4 +1,4 @@
-import { HTTPError } from "ky";
+import { showSubmitError } from "@/shared/util/submitError"
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { BackgroundLayer } from "@/shared/ui/BacgroundLayer";
@@ -44,9 +44,7 @@ export const BtnStartVoting = ({ autoStart }: { autoStart: boolean }) => {
         catch(err) {
             starting.current = false;
             SetIsLoading(false);
-            if(err instanceof HTTPError) {
-                alert(`${err.data.code}\n\n${err.data.message}`);
-            }
+            showSubmitError(err)
         }
     }
     

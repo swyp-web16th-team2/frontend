@@ -1,3 +1,4 @@
+import { SubmitErrorToast } from "@/shared/ui/SubmitErrorToast"
 import { meetingDDay } from "@/entities/space/mutation/usePatchSpaceMutation"
 import SpaceRoomPageView from '@/pages/Room/SpaceRoomPageView'
 import { API_GET_SPACE_HOME } from '@/entities/space/api/api.get.space.home'
@@ -61,6 +62,7 @@ function room(children: React.ReactNode, overrides: Partial<Pick<ITEM.HOME, "isH
   return render(
     <QueryClientProvider client={client}>
       <MemoryRouter initialEntries={['/space/room/r/m']}>
+        <SubmitErrorToast/>
         <Routes><Route path="/space/room/:roomId/:meetingId" element={children} /></Routes>
       </MemoryRouter>
     </QueryClientProvider>,
@@ -139,12 +141,10 @@ test.each([false, true])('모임원은 canEnd가 true여도 종료할 수 없다
 
 test('종료 확인 직전에 세션이 모임원으로 바뀌면 종료 요청을 보내지 않는다', async () => {
   vi.mocked(API_GET_MY_PROFILE).mockResolvedValueOnce(profileFixture(false))
-  const notify = vi.fn()
-  vi.stubGlobal('alert', notify)
   room(<SectionSpaceInfo />, { isHost: true, canEnd: true })
   fireEvent.click(button('오늘의 약속 종료'))
   fireEvent.click(button('약속 종료하기'))
-  await waitFor(() => expect(notify).toHaveBeenCalled())
+  expect((await screen.findByRole('alert')).textContent).toBe('현재 약속의 모임장만 종료할 수 있어요.')
   expect(API_POST_SPACE_MEETING_CLOSE).not.toHaveBeenCalled()
   await waitFor(() => expect(screen.queryByText('오늘의 약속 종료')).toBeNull())
 })
