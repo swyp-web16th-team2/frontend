@@ -22,9 +22,9 @@ function mapData(items: ITEM.ROAD_CONTROL_ITEM[], level?: NonNullable<API_SUCCES
   const checkedAt = '2030-05-01T00:00:00Z'
   return {
     spaceId: 'r', meetingId: 'm', status: 'CONFIRMED', isHost: false, available: true, supported: true, center,
-    roadControl: { items, count: items.length, hasControl: items.length > 0, radiusM: 500, checkedAt },
+    roadControl: { items, count: items.length, hasControl: items.length > 0, radiusM: 500, checkedAt, isStale: false },
     congestion: level ? {
-      level, areaCode: '1', areaName: center.name, distanceM: 100, measuredAt: checkedAt,
+      level, areaCode: '1', areaName: center.name, distanceM: 100, measuredAt: checkedAt, isStale: false,
       message: null, populationMin: null, populationMax: null,
     } : null,
   }
@@ -88,6 +88,20 @@ test('주변 둘러보기에서 지도를 열고 각 카테고리의 장소를 �
   expect(button('주변 지도 닫기')).toBeTruthy()
 })
 
+test.each([[true, false], [false, true], [true, true]])(
+  '도로통제(%s)와 혼잡도(%s)의 지연 여부에 따라 서울 기준 시각을 표시한다',
+  async (roadStale, congestionStale) => {
+    const data = mapData([], 'NORMAL')
+    Object.assign(data.roadControl!, { isStale: roadStale, checkedAt: '2030-05-01T04:04:00Z' })
+    Object.assign(data.congestion!, { isStale: congestionStale, measuredAt: '2030-05-01T04:05:00Z' })
+    vi.mocked(API_GET_SPACE_MAP).mockResolvedValue(data)
+    renderForm(<MeetingPlaceMapInfo />)
+    await screen.findByText('보통')
+    expect(screen.getByText('도로통제').textContent?.includes('13:04 기준')).toBe(roadStale)
+    expect(screen.getByText('혼잡도').textContent?.includes('13:05 기준')).toBe(congestionStale)
+  },
+)
+
 // 서버의 혼잡도 네 단계가 각각 올바른 한글 문구로 표시되고 통제 건수가 0이면 목록이 열리지 않아야 한다.
 test.each([
   ['RELAXED', '여유'], ['NORMAL', '보통'], ['SLIGHTLY_CROWDED', '약간 붐빔'], ['CROWDED', '붐빔'],
@@ -95,6 +109,7 @@ test.each([
   vi.mocked(API_GET_SPACE_MAP).mockResolvedValue(mapData([], level))
   renderForm(<MeetingPlaceMapInfo />)
   await screen.findByText(label)
+  expect(screen.queryByText(/기준$/)).toBeNull()
   expect(API_GET_SPACE_MAP).toHaveBeenCalledWith('r')
   fireEvent.click(screen.getByText('도로통제'))
   expect(screen.getByText('정보 없음')).toBeTruthy()

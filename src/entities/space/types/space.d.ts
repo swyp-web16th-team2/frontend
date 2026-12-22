@@ -197,7 +197,7 @@ declare global {
                 longitude: number;
             } | null;
 
-            /** 확정 장소에서 가장 가까운 서울시 혼잡도 장소(2km 이내)의 혼잡도. 근처 장소가 없거나 서울시 조회에 실패하면 null("혼잡도 정보 없음") */
+            /** 확정 장소에서 가장 가까운 서울시 혼잡도 장소(2km 이내)의 혼잡도. 근처 장소가 없거나 마지막 수집 후 1시간이 지나면 null("혼잡도 정보 없음") */
             congestion: {
                 /** 서울시 혼잡도 장소 코드 */
                 areaCode: string;
@@ -217,12 +217,15 @@ declare global {
                 /** 서울시가 측정한 시각 (5분 단위로 갱신) */
                 measuredAt: string;
 
+                /** 서울시 API 장애로 마지막 수집 데이터를 제공하는지 여부 */
+                isStale: boolean;
+
                 populationMin: number | null;
 
                 populationMax: number | null;
             } | null;
 
-            /** 확정 장소 반경 1km 도로통제. 수집이 30분 넘게 멈췄거나 조회에 실패하면 null("도로통제 정보 없음")이고, 통제가 없으면 hasControl=false */
+            /** 확정 장소 반경 1km 도로통제. 마지막 수집 후 1시간이 지나면 null("도로통제 정보 없음")이고, 통제가 없으면 hasControl=false */
             roadControl: {
                 /** 통제 조회 반경(m */
                 radiusM: number;
@@ -234,6 +237,9 @@ declare global {
 
                 /** 도로통제를 마지막으로 수집한 시각 (10분 주기) */
                 checkedAt: string;
+
+                /** 서울시 API 장애로 마지막 수집 데이터를 제공하는지 여부 */
+                isStale: boolean;
 
                 /** 가까운 순으로 정렬한 진행 중인 통제 */
                 items: ITEM.ROAD_CONTROL_ITEM[];

@@ -32,6 +32,20 @@ function formatRoadTime(value: string | null) {
     return Number.isNaN(date.getTime()) ? "미정" : roadTimeFormatter.format(date).replace(",", "");
 }
 
+const referenceTimeFormatter = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+});
+
+function ReferenceTime({ value }: { value: string }) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return null;
+
+    return <time className="text-label text-text-secondary whitespace-nowrap" dateTime={value}>{referenceTimeFormatter.format(date)} 기준</time>;
+}
+
 const roadControlTypes = {
     ACCIDENT: { Icon: SvgCar, label: "사고" },
     CONSTRUCTION: { Icon: SvgAlert, label: "공사" },
@@ -74,6 +88,9 @@ export const MeetingPlaceMapInfo = () => {
 
     const { mapData, isLoading } = useSpaceMapHook();
     const center = mapData?.center;
+    const roadTime = !isLoading && mapData?.roadControl?.isStale && (
+        <ReferenceTime value={mapData.roadControl.checkedAt} />
+    );
     const radiusM = mapData?.congestion?.distanceM;
     const { map, mapRef, mapLoadFailed } = useMapHook({
         x: center?.longitude,
@@ -147,7 +164,7 @@ export const MeetingPlaceMapInfo = () => {
                             <div className="flex justify-center items-center size-[48px] bg-bg-error rounded-[8px]">
                                 <detailType.Icon fill="#E23939" />
                             </div>
-                            <p className="my-[16px_4px]">{detailType.label}</p>
+                            <p className="my-[16px_4px]">{detailType.label} {roadTime}</p>
                             <h2 className="text-text-primary text-title-m">{isRoadInfoDetail.roadName}</h2>
                             
                             <ul className="mt-[18px] space-y-[12px] [&>li]:flex [&>li]:gap-[8px] [&>li>svg]:mt-[3px]">
@@ -169,7 +186,7 @@ export const MeetingPlaceMapInfo = () => {
                             <h2 className="text-title-m">
                                 {center?.name}
                             </h2>
-                            <p className="mt-[4px] text-text-secondary">도로통제 {mapData?.roadControl?.count}건</p>
+                            <p className="mt-[4px] text-text-secondary">도로통제 {mapData?.roadControl?.count}건 {roadTime}</p>
                             <ul className="max-h-[240px] mt-[16.5px] overflow-y-auto space-y-[16px]">
                                 {
                                     mapData?.roadControl?.items.map(el => {
@@ -204,7 +221,12 @@ export const MeetingPlaceMapInfo = () => {
 
                         <div className="flex justify-between mt-[16px] [&>dl]:flex [&>dl]:flex-col [&>dl]:justify-center [&>dl]:w-[calc(50%-4px)] [&>dl]:h-[83px] [&>dl]:px-[12px] [&>dl]:rounded-[8px] [&_dt]:text-text-secondary [&_dd]:mt-[8px] [&_dd]:text-sub-title">
                             <dl className="bg-bg-canvas">
-                                <dt>혼잡도</dt>
+                                <dt className="flex flex-wrap items-center justify-between">
+                                    혼잡도
+                                    {!isLoading && mapData?.congestion?.isStale && (
+                                        <ReferenceTime value={mapData.congestion.measuredAt} />
+                                    )}
+                                </dt>
                                 <dd className="flex items-center gap-[10px]">
                                 {
                                     isLoading ? (
@@ -222,11 +244,11 @@ export const MeetingPlaceMapInfo = () => {
                                 </dd>
                             </dl>
                             <dl data-ga-button="도로통제 목록 보기" className="bg-bg-canvas cursor-pointer" onClick={OnClickRoadInfoCallback}>
-                                <dt>도로통제</dt>
+                                <dt className="flex flex-wrap items-center justify-between">도로통제 {roadTime}</dt>
                                 <dd className="flex items-center">
                                     {isLoading ? (
                                         <span role="status" aria-label="도로통제 불러오는 중"><LoadingSpinner className="size-[20px]" /></span>
-                                    ) : mapData?.roadControl && mapData.roadControl.items.length > 0 ? (
+                                    ) : mapData?.roadControl && (mapData.roadControl.isStale || mapData.roadControl.items.length > 0) ? (
                                         `${mapData.roadControl.count}건`
                                     ) : (
                                         <span className="text-text-secondary">정보 없음</span>
