@@ -23,6 +23,7 @@ type Tally = Partial<Pick<ReturnType<typeof import('@/entities/voting/hooks/useV
   'submittedBallotCount' | 'canCloseVoting' | 'allMembersVoted' | 'votingEndsAt' | 'meetingStatus'>>
 
 const api = vi.hoisted(() => ({
+  shareStatus: vi.fn<() => Promise<{ sharedAt: string | null }>>(),
   navigation: vi.fn(), refetch: vi.fn(), start: vi.fn(), ballot: vi.fn(), confirm: vi.fn(),
   collection: { completedMembers: 0, expectedMembers: 4, meetingStatus: 'COLLECTING', meetingId: 'm', votingAutoStartAt: '' },
   isHost: true, members: 4, tally: {} as Tally, close: vi.fn(), applyVotingClose: vi.fn(),
@@ -55,9 +56,10 @@ vi.mock('@/entities/voting/api/api.post.voting.close', () => ({ API_POST_VOTING_
 vi.mock('@/entities/voting/api/api.post.voting.start', () => ({ API_POST_VOTING_START: api.start }))
 vi.mock('@/entities/voting/api/api.put.voting.ballot', () => ({ API_PUT_VOTING_BALLOT: api.ballot }))
 vi.mock('@/entities/voting/api/api.post.voting.confirm', () => ({ API_POST_VOTING_CONFIRM: api.confirm }))
-vi.mock('@/entities/kakaoShared/api/api.get.isKakaoShared', () => ({ API_GET_IS_KAKAO_SHARED: async () => ({ sharedAt: null }) }))
+vi.mock('@/entities/kakaoShared/api/api.get.isKakaoShared', () => ({ API_GET_IS_KAKAO_SHARED: api.shareStatus }))
 
 beforeEach(() => {
+  api.shareStatus.mockResolvedValue({ sharedAt: null })
   vi.mocked(useParams).mockReturnValue({ roomId: 'r', meetingId: 'm' })
   api.isHost = true
   api.tally = {}
@@ -87,8 +89,7 @@ function sharePopup() {
   return { successCallback, popupHideCallback }
 }
 
-// 카카오 SDK에 초대장을 전달한 시점과 서버가 공유 성공을 알린 시점을 구분해 완료 처리를 확인한다.
-test('카카오톡 공유 요청 후 성공 소켓을 받아야 팝업을 닫는다', async () => {
+function stubKakaoShare() {
   const sendDefault = vi.fn()
   vi.stubGlobal('Kakao', {
     isInitialized: () => true,
@@ -98,9 +99,23 @@ test('카카오톡 공유 요청 후 성공 소켓을 받아야 팝업을 닫는
     files: File[] = []
     items = { add: (file: File) => { this.files.push(file) } }
   })
+  return sendDefault
+}
+
+test('반복 재연결마다 방을 재구독하고 공유 성공 시 한 번만 팝업을 닫는다', async () => {
+  const sendDefault = stubKakaoShare()
   const { successCallback, popupHideCallback } = sharePopup()
+  expect(socket.on.mock.calls.filter(([name]) => name === 'connect_error')).toHaveLength(1)
   receive('connect')
   expect(socket.emit).toHaveBeenCalledWith('kakao:share:subscribe', 'r', expect.any(Function))
+  for (let i = 0; i < 2; i++) {
+    socket.emit.mockClear()
+    receive('connect')
+    expect(socket.emit).toHaveBeenCalledExactlyOnceWith('kakao:share:subscribe', 'r', expect.any(Function))
+  }
+  for (const event of ['connect_error', 'kakao:share:success']) {
+    expect(socket.on.mock.calls.filter(([name]) => name === event)).toHaveLength(1)
+  }
   await waitFor(() => expect(button('카카오톡').disabled).toBe(false))
   fireEvent.click(button('카카오톡'))
   expect(sendDefault).toHaveBeenCalledWith(expect.objectContaining({
@@ -109,6 +124,22 @@ test('카카오톡 공유 요청 후 성공 소켓을 받아야 팝업을 닫는
   }))
   expect(successCallback).not.toHaveBeenCalled()
   receive('kakao:share:success', { sharedAt: new Date().toISOString() })
+  expect(successCallback).toHaveBeenCalledOnce()
+  expect(popupHideCallback).toHaveBeenCalledOnce()
+})
+
+test('재연결 시 첫 공유 기록을 복구하고 뒤늦은 성공 이벤트는 중복 처리하지 않는다', async () => {
+  stubKakaoShare()
+  const { successCallback, popupHideCallback } = sharePopup()
+  receive('connect')
+  await waitFor(() => expect(button('카카오톡').disabled).toBe(false))
+  fireEvent.click(button('카카오톡'))
+  expect(successCallback).not.toHaveBeenCalled()
+  const sharedAt = new Date().toISOString()
+  api.shareStatus.mockResolvedValue({ sharedAt })
+  receive('connect')
+  await waitFor(() => expect(successCallback).toHaveBeenCalledOnce())
+  receive('kakao:share:success', { sharedAt })
   expect(successCallback).toHaveBeenCalledOnce()
   expect(popupHideCallback).toHaveBeenCalledOnce()
 })

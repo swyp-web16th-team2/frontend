@@ -36,6 +36,7 @@ export const useMapHook = ({
 }: MapOptions) => {
     const mapRef = useRef<HTMLDivElement>(null);
     const [map, setMap] = useState<kakao.maps.Map | null>(null);
+    const [mapLoadFailed, setMapLoadFailed] = useState(false);
     const [selectedMarkerContent] = useState(() => {
         const content = document.createElement("div");
         content.className = `flex size-[48px] items-center justify-center [&_svg]:pointer-events-none [&_path]:fill-white ${MARKER_CLASS}`;
@@ -75,9 +76,12 @@ export const useMapHook = ({
                 centerMarker = new maps.Marker({ position: center });
                 centerMarker.setMap(instance);
             }
+            setMapLoadFailed(false);
             setMap(instance);
         }).catch((error: unknown) => {
-            if (active) console.error(error);
+            if (!active) return;
+            setMapLoadFailed(true);
+            console.error(error);
         });
 
         return () => {
@@ -195,5 +199,5 @@ export const useMapHook = ({
         };
     }, [map, around, onPlaceSelect, selectedPlaceId, selectedMarkerContent]);
 
-    return { map, mapRef, selectedMarkerContent };
+    return { map, mapRef, selectedMarkerContent, mapLoadFailed };
 };

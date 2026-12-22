@@ -14,6 +14,7 @@ import { SvgArrowLeft } from "@/shared/icon/svg.arrow.left";
 import { SvgClock } from "@/shared/icon/svg.clock";
 import { SvgInfo } from "@/shared/icon/svg.info";
 import { SvgLocation2 } from "@/shared/icon/svg.location";
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 
 
 const roadTimeFormatter = new Intl.DateTimeFormat("en-US", {
@@ -71,10 +72,10 @@ export const MeetingPlaceMapInfo = () => {
     const [ isRoadInfoDetail, SetIsRoadInfoDetail ] = useState<ITEM.ROAD_CONTROL_ITEM | null>(null)
     const detailType = isRoadInfoDetail && roadControlTypes[isRoadInfoDetail.type];
 
-    const { mapData } = useSpaceMapHook();
+    const { mapData, isLoading } = useSpaceMapHook();
     const center = mapData?.center;
     const radiusM = mapData?.congestion?.distanceM;
-    const { map, mapRef } = useMapHook({
+    const { map, mapRef, mapLoadFailed } = useMapHook({
         x: center?.longitude,
         y: center?.latitude,
         draggable: true,
@@ -100,7 +101,16 @@ export const MeetingPlaceMapInfo = () => {
 
     return (
         <div className="relative flex size-full flex-col bg-white">
-            <div ref={mapRef} className="min-h-0 flex-1 bg-bg-canvas" aria-label={center ? `${center.name} 지도` : "모임 장소 지도"} />
+            <div className="relative min-h-0 flex-1 bg-bg-canvas">
+                <div ref={mapRef} className="size-full" aria-label={center ? `${center.name} 지도` : "모임 장소 지도"} />
+                {!map && (
+                    <div role="status" className="absolute inset-0 grid place-items-center text-body text-text-secondary">
+                        {isLoading || (!mapLoadFailed && Number.isFinite(center?.longitude) && Number.isFinite(center?.latitude)) ? (
+                            <span aria-label="지도 불러오는 중" role="img"><LoadingSpinner /></span>
+                        ) : "지도를 불러올 수 없어요."}
+                    </div>
+                )}
+            </div>
             {map && mapData?.roadControl?.items.map(item => {
                 const { id, latitude, longitude, type } = item;
                 if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
@@ -197,7 +207,9 @@ export const MeetingPlaceMapInfo = () => {
                                 <dt>혼잡도</dt>
                                 <dd className="flex items-center gap-[10px]">
                                 {
-                                    mapData?.congestion ? 
+                                    isLoading ? (
+                                        <span role="status" aria-label="혼잡도 불러오는 중"><LoadingSpinner className="size-[20px]" /></span>
+                                    ) : mapData?.congestion ?
                                     <>
                                         { mapData.congestion.level === "RELAXED" && <><SvgSmileGreen/> 여유</> }
                                         { mapData.congestion.level === "NORMAL" && <><SvgSmileYellow/> 보통</> }
@@ -211,7 +223,15 @@ export const MeetingPlaceMapInfo = () => {
                             </dl>
                             <dl data-ga-button="도로통제 목록 보기" className="bg-bg-canvas cursor-pointer" onClick={OnClickRoadInfoCallback}>
                                 <dt>도로통제</dt>
-                                <dd>{mapData?.roadControl && mapData?.roadControl.items.length > 0 ? `${mapData.roadControl.count}건` : <span className="text-text-secondary">정보 없음</span>}</dd>
+                                <dd className="flex items-center">
+                                    {isLoading ? (
+                                        <span role="status" aria-label="도로통제 불러오는 중"><LoadingSpinner className="size-[20px]" /></span>
+                                    ) : mapData?.roadControl && mapData.roadControl.items.length > 0 ? (
+                                        `${mapData.roadControl.count}건`
+                                    ) : (
+                                        <span className="text-text-secondary">정보 없음</span>
+                                    )}
+                                </dd>
                             </dl>
                         </div>
                     </article>
