@@ -1,8 +1,9 @@
-import { SvgCircleCheckedBrand } from "@/shared/icon/svg.circle.checked"
 import { Button } from "@/shared/ui/Button";
 import { useSpaceInqueryHook } from "@/entities/space/hooks/useSpaceInqueryHook";
 import { useMyProfileHook } from "@/entities/profile/hooks/useMyProfileHook";
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
+
+import character from "@/assets/character-checked.png"
 
 export const LayerMyTasteSave = () => {
 
@@ -39,7 +40,9 @@ export const LayerMyTasteSave = () => {
     return (
         <>
             <section className="flex flex-col justify-center items-center w-full h-[calc(100dvh-80px)] text-center">
-                <SvgCircleCheckedBrand className="inline-block size-[60px]"/>
+                
+                {/* <SvgCircleCheckedBrand className="inline-block size-[60px]"/> */}
+                <img className="w-[160px] h-[120px]" src={character} alt="취향 저장 이미지" />
                 <h2 className="my-[24px_8px] text-text-primary text-title-b">취향을 저장했어요!</h2>
                 <p className="text-text-secondary text-body">
                     다른 멤버들도 취향을 입력할 때까지 <br/>

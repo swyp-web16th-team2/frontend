@@ -4,6 +4,10 @@ import { Link, useParams } from "react-router-dom"
 import { useSpaceHistoryHook } from "@/entities/space/hooks/useSpaceHistoryHook"
 import { SvgCalrendarDefault2 } from "@/shared/icon/svg.calendar"
 import { Button } from "@/shared/ui/Button"
+import { LoadingView } from "@/shared/ui/LoadingView"
+
+import character from "@/assets/character-bag-right-color.png"
+import { ButtonReportError } from "@/features/Report-Error/Button.Report.Error"
 
 type SpaceMeeting = API_SUCCESS.API_GET_SPACE_HISTORY["items"][number]
 
@@ -69,7 +73,13 @@ const SpaceRoomHistoryPageView = () => {
 
     return (
         <div className="flex h-full flex-col">
-            <h1 className="h-[48px] shrink-0 text-center text-section leading-[48px]">히스토리</h1>
+            <h1 className="relative h-[48px] shrink-0 text-center text-section leading-[48px]">히스토리
+
+                <ButtonReportError className="absolute top-1/2 right-0 -translate-y-1/2"/>
+            </h1>
+            {
+                isLoading && <LoadingView img={character} title="지난 약속을 찾고 있어요!" contents={`멤버들과 함께한 추억을 확인할 때 까지\n잠시만 기다려주세요!`} />
+            }
             
             <section className="min-h-0 flex-1 space-y-[20px] overflow-y-auto py-[20px]">
                 <h2 className="sr-only">약속 리스트</h2>

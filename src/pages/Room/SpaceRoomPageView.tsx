@@ -1,10 +1,11 @@
 import { useSpaceHomeHook } from "@/entities/space/hooks/useSpaceHomeHook"
-import { SvgCalrendarDefault2 } from "@/shared/icon/svg.calendar"
 import { HeaderSpaceRoom } from "@/widgets/Room/Header.SpaceRoom"
 import { LayerHost, LayerMember } from "@/widgets/Room/Layer.CloseMeeting"
 
 import { SectionPlaceAround } from "@/widgets/Room/Section.PlaceAround"
 import { SectionSpaceInfo } from "@/widgets/Room/Section.SpaceInfo"
+
+import character from "@/assets/character-bag-left.png"
 
 const SpaceRoomPageView = () => {
 
@@ -23,7 +24,7 @@ const SpaceRoomPageView = () => {
                     </section>
                     : roomInfo?.status === "ENDED" ?
                     <section className="flex flex-col h-full justify-center items-center text-center">
-                        <SvgCalrendarDefault2/>
+                        <img className="w-[160px] h-[120px]" src={character} alt="예정된 약속이 없을때 케릭터 이미지" />
                         {
                             roomInfo.isHost ? <LayerHost/> : <LayerMember/>
                         }

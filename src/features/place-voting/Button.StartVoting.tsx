@@ -11,6 +11,8 @@ import { API_POST_VOTING_START } from "@/entities/voting/api/api.post.voting.sta
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook";
 import { useVotingTasteCollectionHook } from "@/entities/taste/hooks/useVotingTasteCollectionHook";
 
+import character from "@/assets/character-right.png"
+
 export const BtnStartVoting = ({ autoStart }: { autoStart: boolean }) => {
     const starting = useRef(false);
     const attemptedAutoStart = useRef(false);
@@ -78,7 +80,7 @@ export const BtnStartVoting = ({ autoStart }: { autoStart: boolean }) => {
         {
             isLoading &&
             <Portal>
-                <LoadingView title="추천 장소를 찾고 있어요"/>
+                <LoadingView img={character} title="추천 장소를 찾고 있어요" contents={`취향에 딱 맞는 장소를 찾을 때 까지\n잠시만 기다려주세요!`}/>
             </Portal>
         }
         </>

@@ -1,8 +1,10 @@
-import { SvgSiren } from "@/shared/icon/svg.siren"
+// import { SvgSiren } from "@/shared/icon/svg.siren"
 import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Button } from "@/shared/ui/Button"
 import { Inner } from "@/shared/ui/Inner"
 import { Link, useParams } from "react-router-dom"
+
+import character from "@/assets/character-fire.png"
 
 const SpaceVotingConfirmationPageView = () => {
 
@@ -15,7 +17,8 @@ const SpaceVotingConfirmationPageView = () => {
                 <Inner>
                     <main className="w-full">
                         <div className="flex flex-col justify-center items-center text-center h-[calc(100dvh-80px)]">
-                            <SvgSiren className="inline-block size-[60px]"/>
+                            {/* <SvgSiren className="inline-block size-[60px]"/> */}
+                            <img className="w-[160px] h-[120px]" src={character} alt="약속 장소 확정 케릭터 이미지" />
                             <dl>
                                 <dt className="my-[24px_8px] text-text-secondary text-body">
                                     약속 장소가 정해졌어요!
