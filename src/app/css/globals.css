@@ -102,6 +102,10 @@ button {
     z-index: 1000;
 }
 
+#promise-schedule-picker .react-datepicker__time-list-item--disabled {
+    display: none;
+}
+
 .unknownBox {
     width: 24px;
     height: 24px;
