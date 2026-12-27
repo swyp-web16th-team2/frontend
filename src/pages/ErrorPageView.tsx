@@ -24,7 +24,7 @@ const ErrorPageView = ({ reload = false }: { reload?: boolean }) => {
                 </dl>
                 <div className="flex gap-[8px]">
                     <Button data-ga-button="다시 시도" onClick={retry} className="w-[86px] border-border-default">다시 시도</Button>
-                    <Button data-ga-button="에러 홈 이동" onClick={() => navigation("/")} className="w-[86px] text-text-on-brand bg-brand600">홈으로</Button>
+                    {/* <Button data-ga-button="에러 홈 이동" onClick={() => navigation("/")} className="w-[86px] text-text-on-brand bg-brand600">홈으로</Button> */}
                 </div>
             </main>
         </>
