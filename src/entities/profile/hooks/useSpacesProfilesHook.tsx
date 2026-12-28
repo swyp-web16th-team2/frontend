@@ -8,6 +8,8 @@ export const useSpacesProfilesHook = () => {
 
     const { data, refetch } = useQuery({
         queryKey : [import.meta.env.VITE_SPACE_PROFILES_QUERY_KEY, roomId],
+        refetchOnMount: "always",
+        refetchOnWindowFocus: "always",
         queryFn : () => API_GET_SPACE_PROFILES(roomId as string)
     })
 

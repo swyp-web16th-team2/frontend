@@ -1,3 +1,4 @@
+import SpacePresenceLayout from "@/app/components/SpacePresenceLayout"
 import { VotingProgress } from "@/widgets/Voting/Voting.Progress"
 import { SubmitErrorToast } from "@/shared/ui/SubmitErrorToast"
 import { BtnLetterShare } from "@/features/invitation/Button.LetterShare"
@@ -31,7 +32,13 @@ const api = vi.hoisted(() => ({
 vi.mock('@/features/invitation/Button.SpaceFormHeaderShare', () => ({
   BtnSpaceFormHeaderShare: () => <button>공유하기</button>,
 }))
-vi.mock('socket.io-client', () => ({ io: () => socket }))
+const presenceSocket = vi.hoisted(() => ({
+  on: vi.fn<(event: string, listener: (payload?: unknown) => void) => void>(),
+  off: vi.fn(), disconnect: vi.fn(), emit: vi.fn(),
+}))
+vi.mock('socket.io-client', () => ({
+  io: (_url: string, options: { path: string }) => options.path === '/api/socket.io' ? presenceSocket : socket,
+}))
 vi.mock('react-router-dom', async original => ({ ...await original(), useParams: vi.fn() }))
 vi.mock('@/shared/hooks/useNavigateHook', () => ({ useNavigateHook: () => api }))
 vi.mock('@/entities/space/hooks/useSpaceInqueryHook', () => ({
@@ -41,7 +48,7 @@ vi.mock('@/entities/space/hooks/useSpaceInqueryHook', () => ({
   }),
 }))
 vi.mock('@/entities/profile/hooks/useMyProfileHook', () => ({
-  useMyProfileHook: () => ({ me: { profile: { isHost: api.isHost } } }),
+  useMyProfileHook: () => ({ sessionVerified: true, me: { profile: { id: "a", spaceId: "r", isHost: api.isHost } } }),
 }))
 vi.mock('@/entities/taste/hooks/useVotingTasteCollectionHook', () => ({
   useVotingTasteCollectionHook: () => ({
@@ -188,7 +195,18 @@ test('모임원은 두 번째 멤버가 입력을 완료하면 모임장의 투�
 test('멤버는 취향 입력 갱신 후 투표 시작 신호로 입장한다', () => {
   api.isHost = false
   api.collection = { ...api.collection, completedMembers: 0, votingAutoStartAt: "" }
-  const { unmount } = render(<VotingWating />)
+  const { unmount } = render(
+    <MemoryRouter initialEntries={["/space/voting/r/wating"]}>
+      <Routes>
+        <Route path="/space/voting/:roomId" element={<SpacePresenceLayout />}>
+          <Route path="wating" element={<VotingWating />} />
+        </Route>
+      </Routes>
+    </MemoryRouter>
+  )
+  const connect = presenceSocket.on.mock.calls.find(([event]) => event === 'connect')![1]
+  act(() => connect())
+  expect(presenceSocket.emit).toHaveBeenCalledWith('space:presence:subscribe', 'r', expect.any(Function))
   receive('connect')
   expect(socket.emit).toHaveBeenCalledWith('meeting:collecting:subscribe', 'r', expect.any(Function))
   update('input_updated')
@@ -196,6 +214,7 @@ test('멤버는 취향 입력 갱신 후 투표 시작 신호로 입장한다', 
   update('voting_started')
   expect(api.navigation).toHaveBeenCalledWith('/space/voting/r/entrance/m')
   unmount()
+  expect(presenceSocket.disconnect).toHaveBeenCalledOnce()
   expect(socket.disconnect).toHaveBeenCalledOnce()
 })
 

@@ -211,3 +211,8 @@ test('약속 이름 변경 시 공백만 입력하면 저장 버튼이 비활성
   fireEvent.input(input, { target: { value: '   ' } })
   expect((screen.getByRole('button', { name: '이걸로 할래요' }) as HTMLButtonElement).disabled).toBe(true)
 })
+
+test('종료된 약속의 멤버 화면은 홈 응답의 약속명을 표시한다', () => {
+  room(<SpaceRoomPageView />, { status: 'ENDED', isHost: false })
+  expect(screen.getByText(/저녁 약속은 즐거우셨나요/)).toBeTruthy()
+})

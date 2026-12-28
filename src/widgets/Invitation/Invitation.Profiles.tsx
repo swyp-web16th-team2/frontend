@@ -1,3 +1,5 @@
+import { PresenceDot } from "@/entities/space/ui/PresenceDot"
+import { useSpaceAccessSocketHook } from "@/entities/space/hooks/useSpaceAccessSocketHook"
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -16,7 +18,15 @@ export const InvitationProfiles = () => {
 
     const { spaceInquery } = useSpaceInqueryHook();
 
-    const { profiles } = useSpacesProfilesHook();
+    const { profiles, RefetchspaceProfiles } = useSpacesProfilesHook();
+    const online = useSpaceAccessSocketHook({
+        profileId: "guest",
+        onPresence(ids) {
+            if (ids.some(id => !profiles.some(profile => profile.id === id))) {
+                void RefetchspaceProfiles({ cancelRefetch: false });
+            }
+        }
+    });
 
     return (
             <>
@@ -31,12 +41,16 @@ export const InvitationProfiles = () => {
                         {
                             profiles.map(el => {
                                 return <li key={`${el.id}-${el.nickname}`}>
-                                    <div data-ga-button="프로필 선택" onClick={() => SetSelectedProfile(el)} className="relative inline-flex justify-center items-center size-[80px] text-text-secondary text-[2rem] font-bold bg-gray50 border border-border-default rounded-[16px] overflow-hidden">
-                                        {
-                                            el.photoUrl ? <img className="w-full h-full" src={el.photoUrl} alt={`${el.nickname} 프로필 이미지`} /> : el.nickname[0]
-                                        }
+                                    <div data-ga-button="프로필 선택" onClick={() => SetSelectedProfile(el)} className="relative inline-block">
+                                        <div className="inline-flex justify-center items-center size-[80px] text-text-secondary text-center text-[2rem] font-bold bg-gray50 border border-border-default rounded-[16px] overflow-hidden">
+                                            {
+                                                el.photoUrl ? <img className="size-full" src={el.photoUrl} alt={`${el.nickname} 프로필 이미지`} /> : el.nickname[0]
+                                            }
+                                        </div>
+                                        <PresenceDot online={online.has(el.id)} />
                                     </div>
                                     <h3 className="mt-[16px] text-body">{el.nickname}</h3>
+                                    {el.isHost && <p className="inline-block text-text-secondary text-body">리더</p>}
                                 </li>
                             })
                         }

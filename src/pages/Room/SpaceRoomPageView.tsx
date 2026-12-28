@@ -26,7 +26,7 @@ const SpaceRoomPageView = () => {
                     <section className="flex flex-col h-full justify-center items-center text-center">
                         <img className="w-[160px] h-[120px]" src={character} alt="예정된 약속이 없을때 케릭터 이미지" />
                         {
-                            roomInfo.isHost ? <LayerHost/> : <LayerMember/>
+                            roomInfo.isHost ? <LayerHost/> : <LayerMember meetingName={roomInfo.meetingName}/>
                         }
                     </section>
                     :

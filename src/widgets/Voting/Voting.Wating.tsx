@@ -1,3 +1,4 @@
+import { useOnlineProfiles } from "@/entities/space/hooks/useSpaceAccessSocketHook"
 import { useState } from "react";
 
 import { TasteInputTimer } from "@/entities/space/ui/TasteInputTimer";
@@ -15,6 +16,7 @@ export const VotingWating = () => {
 
     const { mambers, tasteCollection } = useVotingTasteCollectionHook();
 
+    const online = useOnlineProfiles();
     const { spaceInquery } = useSpaceInqueryHook();
 
     const { me } = useMyProfileHook();
@@ -61,7 +63,7 @@ export const VotingWating = () => {
                         </h3>
                         <ul className="my-[20px] space-y-[20px]">
                             {
-                                mambers.map(el => <EnteredMember key={`${el.nickname}-${el.profileId}`} isLeader={el.isHost} profileImg={el.photoUrl??""} isMy={el.profileId === me?.profile.id} nickname={el.nickname} startingPoint={el.startingPointName} />)
+                                mambers.map(el => <EnteredMember isOnline={online.has(el.profileId)} key={`${el.nickname}-${el.profileId}`} isLeader={el.isHost} profileImg={el.photoUrl??""} isMy={el.profileId === me?.profile.id} nickname={el.nickname} startingPoint={el.startingPointName} />)
                             }
                         </ul>
                     </article>

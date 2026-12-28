@@ -4,14 +4,10 @@ import { BackgroundWrapper } from "@/shared/ui/BackgroundWrapper"
 import { Inner } from "@/shared/ui/Inner"
 
 import { FooterSpaceRoom } from "@/widgets/Room/Footer.SpaceRoom"
-import { useIndexedDBHook } from "@/entities/space/hooks/useIndexedDBHook"
 
 import { PopupSurvey } from "@/features/Popup.Survey"
 
-
 export const SpaceRoomWrapper = () => {
-
-    const {} = useIndexedDBHook();
 
     return (
         <BackgroundWrapper>

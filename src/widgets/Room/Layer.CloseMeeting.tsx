@@ -1,24 +1,13 @@
-import { useQuery } from "@tanstack/react-query"
 import { Link, useParams } from "react-router-dom"
 
-import { useIndexedDBHook } from "@/entities/space/hooks/useIndexedDBHook"
 import { Button } from "@/shared/ui/Button"
 
-export const LayerMember = () => {
-
-    const { roomId, meetingId } = useParams()
-    const { GetSpaceMeetingHistory } = useIndexedDBHook();
-
-    const { data } = useQuery({
-        queryKey : [import.meta.env.VITE_SPACE_QUERY_KEY, roomId, meetingId, "home", "close"],
-        queryFn : () => GetSpaceMeetingHistory(roomId as string, meetingId as string)
-    })
-
+export const LayerMember = ({ meetingName }: { meetingName: string }) => {
     return (
         <>
             <h2 className="my-[24px_8px] text-title-b">리더가 약속을 종료했어요</h2>
             <p className="text-text-secondary text-body">
-                {data?.meetingName} 약속은 즐거우셨나요?<br/>
+                {meetingName} 약속은 즐거우셨나요?<br/>
                 멤버들과 새로운 약속을 만들어 보세요!
             </p>
         </>

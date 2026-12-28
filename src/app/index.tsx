@@ -1,6 +1,6 @@
-import type { ComponentType } from 'react'
+import { useEffect, type ComponentType } from 'react'
 import { LoadingSpinner } from '@/shared/ui/LoadingSpinner'
-import { RouterProvider, createBrowserRouter } from 'react-router-dom'
+import { RouterProvider, createBrowserRouter, useLocation, useRouteError } from 'react-router-dom'
 
 import "./css/globals.css"
 
@@ -18,12 +18,24 @@ const lazyPage = (load: () => Promise<{ default: ComponentType }>) => ({
     Component: async () => (await load()).default,
 })
 
+// React Router가 로드한 lazy 속성을 비우므로 라우트마다 새 객체를 만든다.
+const lazyPresenceLayout = () => lazyPage(() => import('./components/SpacePresenceLayout'))
+
+function RouteErrorPage() {
+    const error = useRouteError()
+    const { pathname } = useLocation()
+    useEffect(() => {
+        if (import.meta.env.DEV) console.error("라우트 오류", pathname, error)
+    }, [pathname, error])
+    return <ErrorPageView reload />
+}
+
 const App = () => {
     return (
         <RouterProvider router={createBrowserRouter([
             {
                 path : "/",
-                errorElement: <ErrorPageView reload/>,
+                errorElement: <RouteErrorPage/>,
                 hydrateFallbackElement : (
                     <div className="grid min-h-dvh place-items-center" role="status" aria-label="로딩 중">
                         <LoadingSpinner/>
@@ -81,6 +93,7 @@ const App = () => {
                             /** 약속 장소 투표방 관련 */
                             {
                                 path : "voting/:roomId",
+                                lazy : lazyPresenceLayout(),
                                 loader : spaceLoader('voting'),
                                 children : [
                                     /** 취향 수집중 */
@@ -175,6 +188,7 @@ const App = () => {
                             /** 모임 홈 관련 */
                             {
                                 path : "room/:roomId/:meetingId",
+                                lazy : lazyPresenceLayout(),
                                 children : [
                                     {
                                         lazy : { Component: async () => (await import("./components/SpaceRoomWrapper")).SpaceRoomWrapper },

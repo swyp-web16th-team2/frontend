@@ -14,7 +14,6 @@ import { LoadingView } from "@/shared/ui/LoadingView"
 import { useNavigateHook } from "@/shared/hooks/useNavigateHook"
 import { API_POST_SPACE_CREATE } from "@/entities/space/api/api.post.create.space"
 import { API_POST_PROFILE_IMG } from "@/entities/upload/api/api.profile.img"
-// import { useIndexedDBHook } from "@/entities/space/hooks/useIndexedDBHook"
 
 export const BtnSubmitSpaceInfo = () => {
 
@@ -27,8 +26,6 @@ export const BtnSubmitSpaceInfo = () => {
     const { isNextSpaceInfo } = useSpaceFormValidataHook();
 
     const { navigation, pathname } = useNavigateHook();
-
-    // const { AddSpaceHistory } = useIndexedDBHook();
 
     function OnClickSubmitCallback() {
         if(isNextSpaceInfo) SetIsAlert(true);
@@ -62,8 +59,6 @@ export const BtnSubmitSpaceInfo = () => {
             }
 
             const newSpace = await  API_POST_SPACE_CREATE(data);
-
-            // await AddSpaceHistory(newSpace);
 
             navigation(`${pathname}/${newSpace?.spaceId}/complete`);
         }

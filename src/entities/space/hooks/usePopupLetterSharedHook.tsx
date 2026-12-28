@@ -403,7 +403,7 @@ export const usePopupLetterSharedHook = ({ popupHideCallback, successCallback, i
             socket.current = io(import.meta.env.VITE_LETTER_SHARED_SOCKET_URL, {
                 path : "/socket.io",
                 transports : ["websocket", "polling"],
-                 withCredentials: true,
+                withCredentials: true,
             });
 
             socket.current.on("connect_error", (err) => {

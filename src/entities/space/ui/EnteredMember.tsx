@@ -1,4 +1,7 @@
+import { PresenceDot } from "./PresenceDot"
+
 interface ENTERED_MEMBER {
+    isOnline: boolean
     profileImg? : string
     isLeader? : boolean
     isMy? : boolean
@@ -6,13 +9,16 @@ interface ENTERED_MEMBER {
     startingPoint : string
 }
 
-export const EnteredMember = ({ profileImg, isLeader, isMy, nickname, startingPoint } : ENTERED_MEMBER) => {
+export const EnteredMember = ({ isOnline, profileImg, isLeader, isMy, nickname, startingPoint } : ENTERED_MEMBER) => {
     return (
         <li className="flex items-center gap-[12px]">
-            <div className="flex justify-center items-center size-[56px] text-text-secondary text-title-b bg-gray50 border border-border-default rounded-[8px] overflow-hidden">
-                {
-                    profileImg ? <img className="w-full h-full" src={profileImg} alt={`${nickname} 프로필 이미지`}/> : nickname[0]
-                }
+            <div className="relative shrink-0">
+                <div className="flex justify-center items-center size-[56px] text-text-secondary text-title-b bg-gray50 border border-border-default rounded-[8px] overflow-hidden">
+                    {
+                        profileImg ? <img className="w-full h-full" src={profileImg} alt={`${nickname} 프로필 이미지`}/> : nickname[0]
+                    }
+                </div>
+                <PresenceDot online={isOnline} compact />
             </div>
             <dl>
                 <dt className="text-body">
