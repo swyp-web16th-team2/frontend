@@ -5,8 +5,18 @@ import { Fetch, io } from "socket.io-client"
 import { act, render, screen, within } from "@testing-library/react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { MemoryRouter, Route, Routes } from "react-router-dom"
-import { expect, test, vi } from "vitest"
+import { afterEach, beforeEach, expect, test, vi } from "vitest"
 import { InvitationProfiles } from "@/widgets/Invitation/Invitation.Profiles"
+
+const socketUrl = "https://socket.example.test"
+
+beforeEach(() => {
+    vi.stubEnv("VITE_LETTER_SHARED_SOCKET_URL", socketUrl)
+})
+
+afterEach(() => {
+    vi.unstubAllEnvs()
+})
 
 const socket = vi.hoisted(() => ({
     on: vi.fn(), emit: vi.fn(), off: vi.fn(), connect: vi.fn(), disconnect: vi.fn(),
@@ -35,7 +45,7 @@ test("프로필 선택 화면에서 접속 목록을 교체하고 새 멤버를 
         </MemoryRouter>
     </QueryClientProvider>)
     await screen.findByText(first.nickname)
-    expect(io).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
+    expect(io).toHaveBeenCalledWith(socketUrl, expect.objectContaining({
         transports: [Fetch], upgrade: false, withCredentials: false, forceNew: true,
     }))
     const handler = (name: string) => socket.on.mock.calls.find(([event]) => event === name)![1]
@@ -77,7 +87,7 @@ test("같은 모임의 투표와 홈은 연결을 공유하고 방 변경과 이
     await navigate("/space/room/r/m/map")
     expect(screen.getByText("접속 중")).toBeTruthy()
     expect(io).toHaveBeenCalledTimes(1)
-    expect(io).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ withCredentials: true }))
+    expect(io).toHaveBeenCalledWith(socketUrl, expect.objectContaining({ withCredentials: true }))
     expect(socket.disconnect).not.toHaveBeenCalled()
     session.me.profile.spaceId = "other"
     await navigate("/space/room/other/m")
